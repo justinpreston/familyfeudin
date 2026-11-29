@@ -92,10 +92,19 @@ If anything fails, switch to the printed answer sheets. The host phone always sh
 ## Buzzers (optional)
 Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results & Setup → Buzzers** can learn them, and pressing one shows a fun "LEFT buzzer works ✓" on the TV.
 
+## Windows
+**Build** (on a Windows PC with Python 3): run `.\build_windows.ps1` in PowerShell. It runs the tests and creates `dist\FamilyFeudin-Windows.zip`.
+
+**Play:** unzip the folder anywhere (e.g. Documents), open it and double-click **`FamilyFeudin.exe`**. The connect page opens in the browser; keep the black window open all party.
+- Windows may say *"Windows protected your PC"* (the app isn't code-signed): click **More info → Run anyway**.
+- When Windows Firewall asks, allow **Private networks** so the phone can connect.
+- Saved games, the PIN and the answer key live in the `data` folder next to the `.exe`. Run `FamilyFeudin.exe --reset` from a terminal to clear scores.
+
 ## Files
 | Path | What it is |
 |---|---|
 | `START_GAME.command` | Mac double-click launcher |
+| `build_windows.ps1` | Builds the Windows app (`dist\FamilyFeudin-Windows.zip`) |
 | `server.py` | Local web server and clock (Python 3 standard library only) |
 | `engine.py` | All game rules and scoring |
 | `public/` | `board.html`, `host.html`, `editor.html`, `setup.html`, `theme.css`, `client.js`, `icon.png` |

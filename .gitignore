@@ -4,3 +4,7 @@ data/*.tmp
 __pycache__/
 data/buzzers.json
 .DS_Store
+build/
+dist/
+.build-venv/
+*.spec
