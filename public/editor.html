@@ -80,7 +80,7 @@ td.x{grid-row:2;grid-column:4;width:auto}
 </header>
 
 <main class="wrap">
-  <p class="intro">All the questions below form <b>one shared pool</b>: the team headings are just for organising. When a team starts, it gets <b>7 random questions</b>, at least <b>3 about Sasha</b> (category or question mentions Sasha), with questions nobody has played yet coming first. For every answer enter <b>how many people said it</b>; answers rank themselves. Points work like the TV show ("we surveyed 100 people"): the survey is scaled to 100, so 5 of 22 people = <b>23 points</b>. A team's score is the total points it finds. Press <b>Save</b> to send changes to the game; a team already playing keeps the version it started with.</p>
+  <p class="intro">All the questions below form <b>one shared pool</b>: the team headings are just for organising. When a team starts, it gets <b>7 random questions</b>, at least <b>3 about Sasha</b> (category or question mentions Sasha), with questions nobody has played yet coming first. For every answer enter <b>how many people said it</b>; answers rank themselves. Points work like the TV show: <b>every question is worth 100 points</b>, shared out by each answer's share of the votes on that board (5 of the 15 votes = <b>33 points</b>). The "Worth" column updates as you type. A team's score is the total points it finds. Press <b>Save</b> to send changes to the game; a team already playing keeps the version it started with.</p>
 
   <section class="card settings">
     <label><span>People surveyed</span><input type="number" id="survey" min="1" inputmode="numeric"></label>
@@ -125,7 +125,20 @@ Team: Team ASMR
   var pin = Feud.getPin(), K = null, played = [], MAXA = 8, MAXQ = 5, dirty = false;
 
   function int(v) { return parseInt(v, 10) || 0; }
-  function pct(v) { var n = int(K.surveySize); return n ? Math.floor((200 * int(v) + n) / (2 * n)) : 0; }
+  // Same split as engine.board_points: each board is worth 100, shared by votes (largest remainder).
+  function boardPoints(q) {
+    var list = q.answers.map(function (a, i) { return { a: a, i: i, v: String(a.text || "").trim() ? Math.max(0, int(a.votes)) : 0 }; });
+    var n = list.reduce(function (s, x) { return s + x.v; }, 0), out = new Map();
+    if (!n) return out;
+    var ranked = list.slice().sort(function (x, y) { return y.v - x.v || x.i - y.i; });
+    var left = 100;
+    ranked.forEach(function (x) { x.p = Math.floor(100 * x.v / n); x.r = (100 * x.v) % n; left -= x.p; });
+    ranked.slice().sort(function (x, y) { return y.r - x.r || ranked.indexOf(x) - ranked.indexOf(y); })
+      .slice(0, left).forEach(function (x) { x.p += 1; });
+    ranked.forEach(function (x) { if (x.v) out.set(x.a, x.p); });
+    return out;
+  }
+  function ptsLabel(m, a) { return m.has(a) ? m.get(a) + " pts" : "–"; }
   function qVotes(q) { return q.answers.reduce(function (s, a) { return s + int(a.votes); }, 0); }
   function rank(q) {
     q.answers.forEach(function (a, i) { a._o = i; });
@@ -208,18 +221,21 @@ Team: Team ASMR
     var tbl = el("table"), hr = el("tr");
     ["#", "Answer", "People", "Worth", ""].forEach(function (x) { hr.appendChild(el("th", null, x)); });
     tbl.appendChild(hr);
+    var cells = [], bp = boardPoints(q);
+    function refreshPts() { bp = boardPoints(q); cells.forEach(function (c) { c.td.textContent = ptsLabel(bp, c.a); }); }
     q.answers.forEach(function (a, ai) {
       var tr = el("tr");
       tr.appendChild(el("td", "rank", String(ai + 1)));
       var td = el("td"), at = el("input"); at.type = "text"; at.value = a.text || ""; at.placeholder = "Answer"; at.maxLength = 80;
-      at.addEventListener("input", function () { a.text = at.value; setDirty(true); });
+      at.addEventListener("input", function () { a.text = at.value; refreshPts(); setDirty(true); });
       var ac = el("input", "accept"); ac.type = "text"; ac.value = a.accept || ""; ac.maxLength = 160; ac.placeholder = "Also accept (host only): other wordings";
       ac.addEventListener("input", function () { a.accept = ac.value; setDirty(true); });
       td.appendChild(at); td.appendChild(ac); tr.appendChild(td);
       var tv = el("td", "votes"), vi = el("input"); vi.type = "number"; vi.min = "1"; vi.inputMode = "numeric"; vi.value = a.votes;
       vi.setAttribute("aria-label", "Votes");
-      var tp = el("td", "pct", pct(a.votes) + " pts");
-      vi.addEventListener("input", function () { a.votes = vi.value; tp.textContent = pct(a.votes) + " pts"; foot.textContent = summary(); onVotes(); setDirty(true); });
+      var tp = el("td", "pct", ptsLabel(bp, a));
+      cells.push({ a: a, td: tp });
+      vi.addEventListener("input", function () { a.votes = vi.value; refreshPts(); foot.textContent = summary(); onVotes(); setDirty(true); });
       vi.addEventListener("change", function () {
         var before = q.answers.slice();
         rank(q);

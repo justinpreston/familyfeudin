@@ -34,11 +34,60 @@ def started(team=BLAZE):
     return s
 
 
+class BoardPoints(unittest.TestCase):
+    def test_every_question_in_key_sums_to_100(self):
+        for t in KEY["teams"]:
+            for q in t["questions"]:
+                pts = E.board_points([a["votes"] for a in q["answers"]])
+                self.assertEqual(sum(pts), 100, q["text"])
+
+    def test_rank_order_preserved(self):
+        """More votes never earns fewer points, on every board in the key and on awkward splits."""
+        cases = [[a["votes"] for a in q["answers"]] for t in KEY["teams"] for q in t["questions"]]
+        cases += [[1] * 7, [2, 2, 2], [5, 4, 4, 2], [99, 1], [1, 1, 1, 1, 1, 1, 1, 1], [3, 3, 1]]
+        for v in cases:
+            p = E.board_points(v)
+            self.assertEqual(sum(p), 100, v)
+            for i in range(len(v) - 1):
+                self.assertGreaterEqual(p[i], p[i + 1], v)
+                if v[i] > v[i + 1]:
+                    self.assertGreater(p[i], p[i + 1], v)
+
+    def test_largest_remainder_examples(self):
+        self.assertEqual(E.board_points([5, 4, 4, 2]), [33, 27, 27, 13])   # 33.3, 26.7, 26.7, 13.3
+        self.assertEqual(E.board_points([2, 2, 2]), [34, 33, 33])          # leftover point goes to the top answer
+        self.assertEqual(E.board_points([3]), [100])
+        self.assertEqual(E.board_points([1, 1]), [50, 50])
+        self.assertEqual(E.board_points([15, 2, 2]), [79, 11, 10])         # 78.9, 10.5, 10.5
+
+    def test_board_shows_scaled_points(self):
+        s = started()
+        act(s, "reveal", index=0)
+        act(s, "end_question")
+        act(s, "reveal_rest")
+        board = E.board_view(s, KEY, T0)["run"]
+        self.assertEqual([a["points"] for a in board["answers"]], [33, 27, 27, 13])
+        self.assertEqual(board["pips"][0]["max"], 100)
+        self.assertEqual(board["max"], 300)
+        host = E.host_view(s, KEY, T0)["run"]
+        self.assertEqual([(a["points"], a["votes"]) for a in host["answers"]], [(33, 5), (27, 4), (27, 4), (13, 2)])
+
+    def test_key_keeps_raw_votes(self):
+        s = started()
+        self.assertNotIn("points", KEY["teams"][0]["questions"][0]["answers"][0])
+        self.assertEqual(s["run"]["questions"][0]["answers"][0]["votes"], 5)
+
+    def test_fixed_order_max_is_100_per_question(self):
+        s = act(game(), "start_team", team=BLAZE)
+        self.assertEqual(s["run"]["max"], 300)
+        self.assertIsNone(next(t for t in E.host_view(E.new_state(), SHUFFLED, T0)["teams"])["max"])
+
+
 class AnswerKey(unittest.TestCase):
     def test_matches_director_guide_totals(self):
         maxes = {t["name"]: E.team_max(t["questions"]) for t in KEY["teams"]}
-        self.assertEqual(maxes, {"Team Blaze": 46, "Team Tzatziki Sauce": 39, "Team Malcolm Todd": 39,
-                                 "Team Anime": 39, "Team ASMR": 33})
+        self.assertEqual(maxes, {"Team Blaze": 300, "Team Tzatziki Sauce": 300, "Team Malcolm Todd": 300,
+                                 "Team Anime": 300, "Team ASMR": 300})  # 3 boards x 100 points
         self.assertEqual([len(t["questions"]) for t in KEY["teams"]], [3, 3, 3, 3, 3])
         self.assertEqual(KEY["surveySize"], 22)
 
@@ -120,7 +169,7 @@ class Clock(unittest.TestCase):
                     self.assertEqual(q["found"], [0] if credit else [])
                     self.assertEqual(q["late"], [0] if credit else [])
                     self.assertEqual(q["shown"], [] if credit else [0])
-                    self.assertEqual(E.run_score(s["run"]), 23 if credit else 0)
+                    self.assertEqual(E.run_score(s["run"]), 33 if credit else 0)
 
     def test_late_credit_only_after_time_up(self):
         s = started()
@@ -128,7 +177,7 @@ class Clock(unittest.TestCase):
         act(s, "reveal", now=T0 + 61000, index=0, credit=True)
         self.assertIn(0, s["run"]["q"]["found"])
         self.assertIn(0, s["run"]["q"]["late"])
-        self.assertEqual(s["run"]["lastGain"], 23)  # 5 of 22 people, scaled to 100 -> 23 points
+        self.assertEqual(s["run"]["lastGain"], 33)  # 5 of the 15 votes on a 100-point board -> 33 points
 
 
 class Play(unittest.TestCase):
@@ -136,8 +185,8 @@ class Play(unittest.TestCase):
         s = started()
         act(s, "reveal", index=0)  # Cranberry sauce 5 votes
         v = E.board_view(s, KEY, T0)["run"]
-        self.assertEqual(v["score"], 23)
-        self.assertEqual(v["answers"][0], {"n": 1, "state": "found", "text": "Cranberry sauce", "points": 23})
+        self.assertEqual(v["score"], 33)
+        self.assertEqual(v["answers"][0], {"n": 1, "state": "found", "text": "Cranberry sauce", "points": 33})
         self.assertEqual(v["answers"][1], {"n": 2, "state": "hidden"})
 
     def test_three_strikes_ends_question(self):
@@ -169,7 +218,7 @@ class Play(unittest.TestCase):
         act(s, "reveal", index=1)  # host reveals for fun after the question
         act(s, "reveal_rest")
         r = E.board_view(s, KEY, T0)["run"]
-        self.assertEqual(r["score"], 23)
+        self.assertEqual(r["score"], 33)
         self.assertEqual([a["state"] for a in r["answers"]], ["found", "shown", "shown", "shown"])
 
     def test_no_late_credit_after_strikes(self):
@@ -180,23 +229,23 @@ class Play(unittest.TestCase):
         self.assertEqual(s["run"]["q"]["found"], [])
 
     def test_guide_example_full_team(self):
-        """Blaze finds 35 of 46 survey votes -> 159 of 209 points (each answer scaled to 100 people)."""
+        """Blaze finds 35 of 46 survey votes -> 228 of 300 points (every board is worth 100)."""
         s = started()
-        for i in range(4):                      # Q1: all 15
+        for i in range(4):                      # Q1: all 15 votes = 100 points
             act(s, "reveal", index=i)
         act(s, "next_question"); act(s, "start_clock")
-        for i in (0, 1, 2, 4):                  # Q2: 4+3+3+2 = 12 of 17
+        for i in (0, 1, 2, 4):                  # Q2: 23+18+18+12 = 71 of 100
             act(s, "reveal", index=i)
         act(s, "end_question"); act(s, "next_question"); act(s, "start_clock")
-        act(s, "reveal", index=0)               # Q3: 8 of 14
+        act(s, "reveal", index=0)               # Q3: 8 of 14 votes = 57
         for _ in range(3):
             act(s, "wrong")
         act(s, "next_question")
         self.assertEqual(s["phase"], "final")
         r = s["results"][BLAZE]
-        self.assertEqual((r["votes"], r["max"], r["score"]), (159, 209, 159))
-        self.assertEqual([q["votes"] for q in r["questions"]], [68, 55, 36])
-        self.assertEqual([q["max"] for q in r["questions"]], [68, 78, 63])
+        self.assertEqual((r["votes"], r["max"], r["score"]), (228, 300, 228))
+        self.assertEqual([q["votes"] for q in r["questions"]], [100, 71, 57])
+        self.assertEqual([q["max"] for q in r["questions"]], [100, 100, 100])
         act(s, "finish_team")
         self.assertEqual(s["phase"], "idle")
 
@@ -215,21 +264,21 @@ class Station(unittest.TestCase):
 
     def test_leaderboard_ranks_and_ties(self):
         s = game()
-        self.play_team(s, "team-blaze", [[0], [0], []])          # 5 + 4 = 9 points
-        self.play_team(s, "team-asmr", [[0], [], []])            # 3
-        self.play_team(s, "team-anime", [[], [], [3]])           # 2
-        self.play_team(s, "team-malcolm-todd", [[0], [], []])    # 4
+        self.play_team(s, "team-blaze", [[0], [0], []])          # 33 + 23 = 56 points
+        self.play_team(s, "team-asmr", [[0], [], []])            # 23
+        self.play_team(s, "team-anime", [[], [], [3]])           # 15
+        self.play_team(s, "team-malcolm-todd", [[0], [], []])    # 37
         lb = E.leaderboard(s, KEY)
         self.assertEqual([(r["name"], r["score"], r["rank"]) for r in lb[:4]],
-                         [("Team Blaze", 41, 1), ("Team Malcolm Todd", 18, 2), ("Team ASMR", 14, 3), ("Team Anime", 9, 4)])
+                         [("Team Blaze", 56, 1), ("Team Malcolm Todd", 37, 2), ("Team ASMR", 23, 3), ("Team Anime", 15, 4)])
         self.assertEqual(lb[4]["status"], "waiting")
 
     def test_shared_rank_on_tie(self):
         s = game()
-        self.play_team(s, "team-tzatziki-sauce", [[], [0], []])   # 5
-        self.play_team(s, "team-anime", [[], [], [0]])            # 5
+        self.play_team(s, "team-malcolm-todd", [[0], [], []])     # 4 of 11 votes -> 37
+        self.play_team(s, "team-asmr", [[], [0], []])             # 4 of 11 votes -> 37
         lb = E.leaderboard(s, KEY)
-        self.assertEqual([(r["score"], r["rank"]) for r in lb[:2]], [(23, 1), (23, 1)])
+        self.assertEqual([(r["score"], r["rank"]) for r in lb[:2]], [(37, 1), (37, 1)])
 
     def test_team_plays_once_unless_reset(self):
         s = game()
@@ -265,7 +314,7 @@ class Station(unittest.TestCase):
         key2 = json.loads(json.dumps(KEY))
         key2["teams"][0]["questions"][0]["answers"][0]["votes"] = 1
         E.apply(s, key2, "reveal", {"index": 0}, T0)
-        self.assertEqual(s["run"]["lastGain"], 23, "uses the snapshot taken at start")
+        self.assertEqual(s["run"]["lastGain"], 33, "uses the snapshot taken at start")
 
     def test_new_game_works_mid_team(self):
         s = started()
@@ -317,10 +366,11 @@ class RandomRounds(unittest.TestCase):
                 self.finish(s)
             self.assertEqual(seen, pool, "5 rounds x 7 covers the %d-question pool" % len(pool))
 
-    def test_points_scaled_to_100_people(self):
-        self.assertEqual(E.answer_points(5, 22), 23)
-        self.assertEqual(E.answer_points(12, 22), 55)   # 54.5 rounds up
-        self.assertEqual(E.answer_points(15, 22), 68)
+    def test_every_round_question_is_worth_100(self):
+        for seed in range(20):
+            qs = self.start(E.new_state(), BLAZE, seed)
+            self.assertEqual([E.q_points(q) for q in qs], [100] * len(qs))
+
 
     def test_sasha_questions_detected(self):
         self.assertEqual(len(E.question_pool(SHUFFLED)), 24)

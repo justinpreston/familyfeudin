@@ -422,7 +422,7 @@ details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:1
     var g = card();
     g.appendChild(el("h3", null, "Game settings"));
     g.appendChild(el("p", "muted", "Survey size: " + S.key.surveySize + " people · Clock: " + S.key.seconds + " seconds per question · " + S.key.strikes +
-      " strikes. Points are TV-show style: the " + S.key.surveySize + "-person survey is scaled to 100 people. A team's score is its total points. " + (S.pool && S.pool.shuffle ? "Each team gets " + Math.min(S.pool.roundSize, S.pool.total) + " random questions (at least " + S.pool.sashaMin + " about Sasha) from " + S.pool.total + " in the answer key, unplayed ones first · " + S.pool.unplayed + " not played yet. " : "") + "Change settings and questions in the Answer key editor."));
+      " strikes. Points are TV-show style: every question is worth 100 points, split by each answer's share of the votes. A team's score is its total points. " + (S.pool && S.pool.shuffle ? "Each team gets " + Math.min(S.pool.roundSize, S.pool.total) + " random questions (at least " + S.pool.sashaMin + " about Sasha) from " + S.pool.total + " in the answer key, unplayed ones first · " + S.pool.unplayed + " not played yet. " : "") + "Change settings and questions in the Answer key editor."));
     var ng = btn("New game (clear every team's score)", "red wide", function (b) {
       if (confirm((S.phase === "playing" ? S.run.name + " is playing right now - their game stops too.\n\n" : "") + "Clear EVERY team's score and start the station over? This can't be undone.")) send("new_game", {}, b);
     });

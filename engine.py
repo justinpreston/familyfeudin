@@ -10,9 +10,12 @@ preferring questions no team has played yet this game, so the whole pool gets us
 Rounds may repeat questions once the pool runs out of unplayed ones.
 (Set "shuffle": false in the key to give each team its own listed questions instead.)
 
-Scoring is in points, TV-show style ("we surveyed 100 people"): the real survey is
-scaled to 100, so an answer is worth round(votes / survey size x 100) points, halves
-up (5 of 22 people -> 23 points). A team's score is the total points it found.
+Scoring is in points, TV-show style: every question's board is worth exactly 100
+points, split by its answers' share of the votes on that board (largest-remainder
+rounding, so the board adds up to 100 and more votes never earns fewer points).
+Cranberry sauce, 5 of the 15 votes on its board -> 33 points. The answer key keeps
+the raw vote counts; points are worked out when a team starts. A team's score is
+the total points it found.
 
 No networking here; times are passed in as milliseconds, so it's easy to test.
 """
@@ -137,12 +140,36 @@ def normalize_key(raw):
 
 
 def team_max(questions):
-    return sum(a["votes"] for q in questions for a in q["answers"])
+    return BOARD_POINTS * len(questions)
 
 
-def answer_points(votes, survey):
-    """Survey votes scaled to "out of 100 people surveyed"."""
-    return round_half_up(100 * votes, survey)
+BOARD_POINTS = 100
+
+
+def board_points(votes, total=BOARD_POINTS):
+    """Split `total` points across answers in proportion to their votes.
+
+    `votes` is in rank order (most votes first). Each answer gets the whole part of
+    its share; the points left over go to the biggest fractions, ties to the higher
+    rank. The result always adds up to `total`, and an answer never gets fewer
+    points than one ranked below it with fewer votes.
+    """
+    n = sum(votes)
+    if n <= 0:
+        return [0] * len(votes)
+    base = [total * v // n for v in votes]
+    left = total - sum(base)
+    order = sorted(range(len(votes)), key=lambda i: (-(total * votes[i] % n), i))
+    for i in order[:left]:
+        base[i] += 1
+    return base
+
+
+def score_question(q):
+    """Give each answer of a (ranked) question its share of the 100-point board."""
+    for a, p in zip(q["answers"], board_points([a["votes"] for a in q["answers"]])):
+        a["points"] = p
+    return q
 
 
 def pts(a):
@@ -299,8 +326,7 @@ def apply(state, key, action, p, now, rng=None):
         src = pick_round(key, used, rng) if key.get("shuffle", True) else t["questions"]
         qs = copy.deepcopy(src)  # later edits to the key don't change a running game
         for qq in qs:
-            for a in qq["answers"]:
-                a["points"] = answer_points(a["votes"], key["surveySize"])
+            score_question(qq)
         used.extend(q["text"] for q in qs if q["text"] not in used)
         state["run"] = run = {"team": t["id"], "name": t["name"], "questions": qs, "done": [],
                               "max": sum(q_points(q) for q in qs), "seconds": key["seconds"], "strikesMax": key["strikes"],
