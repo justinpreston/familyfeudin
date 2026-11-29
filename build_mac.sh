@@ -10,10 +10,14 @@
 #   PYTHON               interpreter; a python.org "universal2" Python makes an Apple Silicon + Intel app
 #   APP_VERSION          e.g. 1.2.0 (default: highest v* git tag, else 1.0.0)
 #   BUILD_NUMBER         CFBundleVersion (default: 1)
-#   SIGN_IDENTITY        "Developer ID Application: Name (TEAMID)". Unset = ad-hoc signature, which runs
-#                        on this Mac but makes other Macs show the "Open Anyway" warning.
+#   SIGN_IDENTITY        "Developer ID Application: Name (TEAMID)". Unset = use the Developer ID Application
+#                        certificate in your keychain (e.g. one Xcode created) if there is exactly one;
+#                        "-" or none found = ad-hoc signature, which runs on this Mac but makes other
+#                        Macs show the "Open Anyway" warning.
+#   NOTARY_PROFILE       notarytool keychain profile, made once with `xcrun notarytool store-credentials`
+#                        (easiest on your own Mac). Set = notarize + staple.
 #   NOTARY_KEY_PATH, NOTARY_KEY_ID, NOTARY_ISSUER
-#                        App Store Connect API key (.p8) for notarytool. All three = notarize + staple.
+#                        Or an App Store Connect API key (.p8), as used by GitHub Actions.
 set -euo pipefail
 cd "$(dirname "$0")"
 PYTHON="${PYTHON:-python3}"
@@ -31,9 +35,21 @@ if [ -z "${APP_VERSION:-}" ]; then
   APP_VERSION="${APP_VERSION:-1.0.0}"
 fi
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
+if [ -z "${SIGN_IDENTITY+set}" ]; then
+  IDS=$(security find-identity -v -p codesigning 2>/dev/null | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | sort -u || true)
+  if [ "$(printf '%s' "$IDS" | grep -c .)" = 1 ]; then SIGN_IDENTITY="$IDS"
+  elif [ -n "$IDS" ]; then echo "Several Developer ID certificates found; set SIGN_IDENTITY to one of:"; echo "$IDS"; exit 1
+  fi
+fi
 SIGN_IDENTITY="${SIGN_IDENTITY:-}"
+[ "$SIGN_IDENTITY" = "-" ] && SIGN_IDENTITY=""
 NOTARIZE=""
-if [ -n "${NOTARY_KEY_PATH:-}" ] && [ -n "${NOTARY_KEY_ID:-}" ] && [ -n "${NOTARY_ISSUER:-}" ]; then
+if [ -n "${NOTARY_PROFILE:-}" ]; then
+  NOTARY_AUTH=(--keychain-profile "$NOTARY_PROFILE")
+elif [ -n "${NOTARY_KEY_PATH:-}" ] && [ -n "${NOTARY_KEY_ID:-}" ] && [ -n "${NOTARY_ISSUER:-}" ]; then
+  NOTARY_AUTH=(--key "$NOTARY_KEY_PATH" --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER")
+fi
+if [ -n "${NOTARY_AUTH+set}" ]; then
   [ -n "$SIGN_IDENTITY" ] || { echo "Notarization needs SIGN_IDENTITY (a Developer ID certificate)."; exit 1; }
   NOTARIZE=1
 fi
@@ -96,8 +112,7 @@ done < <(find "$APP_PATH/Contents" -type f ! -path "$APP_PATH/Contents/MacOS/$AP
 codesign --verify --deep --strict --verbose=2 "$APP_PATH"
 
 notarize() {  # $1 = file to submit (.zip or .dmg)
-  xcrun notarytool submit "$1" --key "$NOTARY_KEY_PATH" --key-id "$NOTARY_KEY_ID" \
-    --issuer "$NOTARY_ISSUER" --wait --timeout 30m
+  xcrun notarytool submit "$1" "${NOTARY_AUTH[@]}" --wait --timeout 30m
 }
 
 # --- 4. Notarize and staple the app ---------------------------------------------------------

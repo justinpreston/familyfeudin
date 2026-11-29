@@ -122,7 +122,12 @@ To get builds that open with no warning, you need a paid [Apple Developer Progra
 | `NOTARY_KEY_ID` | That key's Key ID |
 | `NOTARY_ISSUER` | The Issuer ID shown above the keys list |
 
-After that, every build is signed and notarized automatically. Pushing a tag such as `v1.1.0` makes a release with version 1.1.0 and attaches the DMG and zip to it. To sign locally instead, set `SIGN_IDENTITY="Developer ID Application: …"` and the three `NOTARY_*` variables (with `NOTARY_KEY_PATH` pointing at the `.p8`) before running `./build_mac.sh`.
+After that, every build is signed and notarized automatically. Pushing a tag such as `v1.1.0` makes a release with version 1.1.0 and attaches the DMG and zip to it. **Signing on your own Mac** (with Xcode signed in to your developer team): `./build_mac.sh` picks up the **Developer ID Application** certificate from your keychain automatically. If you don't have one yet, create it in Xcode → Settings → Accounts → Manage Certificates → **+** → Developer ID Application. To notarize too, save your credentials once with an [app-specific password](https://account.apple.com):
+```
+xcrun notarytool store-credentials familyfeudin --apple-id you@example.com --team-id YOURTEAMID
+NOTARY_PROFILE=familyfeudin ./build_mac.sh
+```
+The finished DMG in `dist/` then opens on any Mac with no warning.
 
 ## Files
 | Path | What it is |
