@@ -102,12 +102,12 @@ Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results 
 - Saved games, the PIN and the answer key live in the `data` folder next to the `.exe`. Launcher logs are in `%LOCALAPPDATA%\SashasFamilyFeudin\logs`.
 
 ## Mac app
-**Get it:** download `FamilyFeudin-Mac.zip` from the GitHub release (or the **Build Mac app** run under Actions), or build it yourself on a Mac with `./build_mac.sh`. It runs on Apple Silicon and Intel Macs and doesn't need Python.
+**Get it:** download `FamilyFeudin-Mac.zip` from the GitHub release (or from the **Build Mac app** run under the repo's Actions tab), or build it yourself on a Mac with `./build_mac.sh`. It runs on Apple Silicon and Intel Macs and doesn't need Python.
 
-**Play:** double-click the zip, drag **Family Feudin** into Applications, and open it. A Terminal window opens with the PIN and links, and the connect page opens in the browser. Keep that Terminal window open all party; close it (or press Control+C) to stop.
-- The first time, macOS may say the app "can't be opened" because it isn't from the App Store or code-signed. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. If it still refuses, run `xattr -dr com.apple.quarantine "/Applications/Family Feudin.app"` once in Terminal.
+**Play:** double-click the zip, drag **Family Feudin** into Applications, and open it. The same launcher window as on Windows appears, with buttons for the TV board, phone setup and QR, host controls and the question editor. Keep it open while playing. Quit with the Quit button or Cmd+Q.
+- The first time, macOS may say the app "can't be opened" because it isn't code-signed by Apple. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. If that option doesn't appear, run `xattr -dr com.apple.quarantine "/Applications/Family Feudin.app"` once in Terminal.
 - When macOS asks whether to accept incoming network connections, click **Allow** so the phone can connect.
-- Saved games, the PIN and the answer key live in `~/Library/Application Support/Family Feudin`. Run `"/Applications/Family Feudin.app/Contents/MacOS/Family Feudin" --reset` in Terminal to clear scores.
+- Saved games, the PIN and the answer key live in `~/Library/Application Support/Family Feudin`. Launcher logs are in `~/Library/Logs/Family Feudin`.
 
 ## Files
 | Path | What it is |

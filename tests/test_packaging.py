@@ -1,20 +1,10 @@
-"""Where the packaged apps keep their data, and when the Mac app reopens itself in Terminal."""
-import io
+"""Where the packaged Windows and Mac apps keep their data and logs."""
 import pathlib
 import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 import server as S  # noqa: E402
-
-
-class FakeTTY(io.StringIO):
-    def __init__(self, tty):
-        super().__init__()
-        self._tty = tty
-
-    def isatty(self):
-        return self._tty
 
 
 class DataDirTests(unittest.TestCase):
@@ -32,20 +22,27 @@ class DataDirTests(unittest.TestCase):
         self.assertNotIn(".app", str(d))
 
 
-class MacRelaunchTests(unittest.TestCase):
-    def test_double_clicked_mac_app_reopens_in_terminal(self):
-        self.assertTrue(S.mac_terminal_relaunch_needed(True, "darwin", FakeTTY(False), ["FamilyFeudin"]))
-        self.assertTrue(S.mac_terminal_relaunch_needed(True, "darwin", None, ["FamilyFeudin"]))
+class LauncherLogDirTests(unittest.TestCase):
+    def test_mac_logs_go_to_library_logs(self):
+        import launcher
+        self.assertEqual(launcher.log_dir("darwin", {}, home="/Users/sasha"),
+                         pathlib.Path("/Users/sasha/Library/Logs/Family Feudin"))
 
-    def test_already_in_terminal_runs_directly(self):
-        self.assertFalse(S.mac_terminal_relaunch_needed(True, "darwin", FakeTTY(True), ["FamilyFeudin"]))
+    def test_windows_logs_go_to_local_app_data(self):
+        import launcher
+        self.assertEqual(launcher.log_dir("win32", {"LOCALAPPDATA": "/appdata"}),
+                         pathlib.Path("/appdata/SashasFamilyFeudin/logs"))
 
-    def test_opt_out_flag(self):
-        self.assertFalse(S.mac_terminal_relaunch_needed(True, "darwin", FakeTTY(False), ["x", "--no-terminal"]))
 
-    def test_never_relaunches_outside_the_mac_app(self):
-        self.assertFalse(S.mac_terminal_relaunch_needed(False, "darwin", FakeTTY(False), ["server.py"]))
-        self.assertFalse(S.mac_terminal_relaunch_needed(True, "win32", FakeTTY(False), ["x.exe"]))
+class FastBindTests(unittest.TestCase):
+    def test_bind_skips_dns_name_lookup(self):
+        from unittest.mock import patch
+        with patch("socket.getfqdn", side_effect=AssertionError("DNS lookup")):
+            srv = S.QuietServer(("127.0.0.1", 0), S.Handler)
+        try:
+            self.assertEqual(srv.server_port, srv.server_address[1])
+        finally:
+            srv.server_close()
 
 
 if __name__ == "__main__":

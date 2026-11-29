@@ -17,6 +17,7 @@ import os
 import pathlib
 import random
 import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -47,25 +48,6 @@ def data_dir(frozen=FROZEN, platform=sys.platform, executable=sys.executable, ro
         return pathlib.Path(home or pathlib.Path.home()) / "Library" / "Application Support" / "Family Feudin"
     return pathlib.Path(executable).resolve().parent / "data"
 
-
-def mac_terminal_relaunch_needed(frozen=FROZEN, platform=sys.platform, stdin=sys.stdin, argv=sys.argv):
-    """True when the Mac app was double-clicked in Finder (no Terminal window to show the PIN in)."""
-    if not (frozen and platform == "darwin") or "--no-terminal" in argv:
-        return False
-    try:
-        return not (stdin and stdin.isatty())
-    except (AttributeError, ValueError, OSError):
-        return True
-
-
-# A double-clicked Mac app has no window. Reopen this same program in Terminal so the PIN and
-# links are visible and closing that window stops the game, just like the Windows console.
-if mac_terminal_relaunch_needed():
-    try:
-        subprocess.run(["open", "-a", "Terminal", sys.executable], check=True, timeout=15)
-        sys.exit(0)
-    except (OSError, subprocess.SubprocessError):
-        pass  # no Terminal: run without a window; the browser setup page still works
 
 DATA = data_dir()
 KEY_FILE = DATA / "answer_key.json"
@@ -572,6 +554,13 @@ def connect_info():
 
 
 class QuietServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer.server_bind looks up the machine's full DNS name, which can stall for
+        # several seconds on a Mac. Nothing here uses that name, so skip the lookup.
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name, self.server_port = host, port
+
     def handle_error(self, request, client_address):
         # A browser dropping a long-poll is normal: stay quiet. Anything else still prints.
         if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):

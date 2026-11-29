@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds "dist/Family Feudin.app" plus dist/FamilyFeudin-Mac.zip (no Python needed on the target Mac).
+# Builds the launcher app "dist/Family Feudin.app" plus dist/FamilyFeudin-Mac.zip (no Python needed on the target Mac).
 # Usage (Terminal, from this folder):  ./build_mac.sh
 # Mac counterpart of build_windows.ps1. Set PYTHON to choose the interpreter; a python.org
 # "universal2" Python gives an app that runs on both Apple Silicon and Intel Macs.
@@ -24,7 +24,7 @@ rm -rf build "dist/$APP.app" dist/FamilyFeudin-Mac.zip
     --icon public/icon.png \
     --add-data "public:public" \
     --add-data "data/answer_key.json:data" \
-    server.py
+    launcher.py
 
 # ditto keeps the app's internal symlinks and signature intact (plain zip can break them).
 ditto -c -k --sequesterRsrc --keepParent "dist/$APP.app" dist/FamilyFeudin-Mac.zip
