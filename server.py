@@ -10,6 +10,8 @@ Usage:
   python3 server.py --reset    clear all team results (answer key is kept)
 """
 import copy
+import hmac
+import ipaddress
 import json
 import os
 import pathlib
@@ -47,9 +49,37 @@ COND = threading.Condition()
 BOOT_ID = "%x" % random.getrandbits(48)
 
 
+PIN_DIGITS = 6
+PIN_LOCK = threading.Lock()  # guards the counters below (requests run on many threads)
 PIN_FAILS = {}  # ip -> [wrong count, locked-until time]
 PIN_MAX_FAILS = 8
 PIN_LOCK_SECONDS = 60
+# One limit for the whole network, so guessing from many devices doesn't help: after
+# GLOBAL_MAX_FAILS wrong PINs inside GLOBAL_WINDOW seconds, only devices that already
+# entered the right PIN (the host phone) get in until the window clears.
+GLOBAL_FAILS = []  # times of recent wrong PINs from any device
+GLOBAL_MAX_FAILS = 30
+GLOBAL_WINDOW = 600
+TRUSTED_IPS = set()  # devices that have given the right PIN since the game started
+
+
+def host_allowed(host_header):
+    """Block DNS rebinding: only answer requests addressed to this Mac by IP, localhost or its .local name.
+    A website can't point its own domain at us and read the replies, because its Host header won't match."""
+    host = (host_header or "").strip().lower()
+    if not host:
+        return False
+    if host.startswith("["):  # [::1]:8765
+        name = host[1:host.find("]")] if "]" in host else ""
+    else:
+        name = host.rsplit(":", 1)[0] if host.count(":") == 1 else host
+    if name in ("localhost",) or name.endswith(".local"):
+        return True
+    try:
+        ipaddress.ip_address(name)
+        return True
+    except ValueError:
+        return False
 
 
 def now_ms():
@@ -105,11 +135,11 @@ def load_game(reset):
 def load_pin():
     try:
         pin = PIN_FILE.read_text(encoding="utf-8").strip()
-        if pin.isdigit() and len(pin) == 4:
+        if pin.isdigit() and len(pin) == PIN_DIGITS:
             return pin
     except OSError:
         pass
-    pin = "%04d" % random.SystemRandom().randint(0, 9999)
+    pin = "%0*d" % (PIN_DIGITS, random.SystemRandom().randint(0, 10 ** PIN_DIGITS - 1))
     PIN_FILE.parent.mkdir(parents=True, exist_ok=True)
     PIN_FILE.write_text(pin + "\n", encoding="utf-8")
     return pin
@@ -229,30 +259,55 @@ class Handler(BaseHTTPRequestHandler):
 
     def pin_ok(self, given):
         """Check a PIN. Sends the 403/429 reply itself and returns False when it isn't accepted.
-        Eight wrong PINs from one address lock that address out for a minute (this Mac is exempt)."""
+        Eight wrong PINs from one address lock that address out for a minute, and too many wrong
+        PINs across the whole network lock out every device that hasn't unlocked yet (this Mac is exempt)."""
         ip = self.client_address[0]
+        right = hmac.compare_digest(str(given or "").strip().encode(), HOST_PIN.encode())
         if ip in LOOPBACK:
-            if str(given or "") == HOST_PIN:
+            if right:
                 return True
             self.send_json(403, {"error": "bad_pin"})
             return False
         t = time.time()
-        fails = PIN_FAILS.setdefault(ip, [0, 0.0])
-        if fails[1] > t:
+        with PIN_LOCK:
+            fails = PIN_FAILS.setdefault(ip, [0, 0.0])
+            GLOBAL_FAILS[:] = [x for x in GLOBAL_FAILS if x > t - GLOBAL_WINDOW]
+            wait = 0
+            if fails[1] > t:
+                wait = fails[1] - t
+            elif len(GLOBAL_FAILS) >= GLOBAL_MAX_FAILS and ip not in TRUSTED_IPS:
+                wait = GLOBAL_FAILS[0] + GLOBAL_WINDOW - t
+            if not wait and right:
+                PIN_FAILS.pop(ip, None)
+                TRUSTED_IPS.add(ip)
+                return True
+            if not wait:
+                if fails[1]:  # lock expired: start counting again
+                    fails[0], fails[1] = 0, 0.0
+                fails[0] += 1
+                GLOBAL_FAILS.append(t)
+                if fails[0] >= PIN_MAX_FAILS:
+                    fails[1] = t + PIN_LOCK_SECONDS
+                    fails[0] = 0
+        if wait:
             self.send_json(429, {"error": "locked", "message": "Too many wrong PINs. Wait %d seconds and try again."
-                                                              % (int(fails[1] - t) + 1)})
-            return False
-        if str(given or "") == HOST_PIN:
-            PIN_FAILS.pop(ip, None)
-            return True
-        if fails[1]:  # lock expired: start counting again
-            fails[0], fails[1] = 0, 0.0
-        fails[0] += 1
-        if fails[0] >= PIN_MAX_FAILS:
-            fails[1] = t + PIN_LOCK_SECONDS
-            fails[0] = 0
-        self.send_json(403, {"error": "bad_pin"})
+                                                              % (int(wait) + 1)})
+        else:
+            self.send_json(403, {"error": "bad_pin"})
         return False
+
+    def request_allowed(self, post=False):
+        """Refuse requests aimed at us through someone else's domain, and POSTs sent by other websites."""
+        if not host_allowed(self.headers.get("Host")):
+            self.send_body(421, b"Unknown host. Open the game by the Mac's address.", "text/plain")
+            return False
+        if post:
+            # Our own pages send Origin equal to the address they were opened at. Anything else is another site.
+            origin = self.headers.get("Origin")
+            if origin is not None and urlparse(origin).netloc.lower() != (self.headers.get("Host") or "").lower():
+                self.send_json(403, {"error": "bad_origin"})
+                return False
+        return True
 
     def log_message(self, *a):
         pass
@@ -278,6 +333,8 @@ class Handler(BaseHTTPRequestHandler):
         return msg
 
     def do_GET(self):
+        if not self.request_allowed():
+            return
         u = urlparse(self.path)
         qs = {k: v[0] for k, v in parse_qs(u.query).items()}
         if u.path == "/api/state":
@@ -324,6 +381,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         global KEY, STATE
+        if not self.request_allowed(post=True):
+            return
         path = urlparse(self.path).path
         try:
             msg = self.read_json()

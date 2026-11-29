@@ -29,8 +29,8 @@
     return new Promise(function (resolve) {
       var gate = Feud.el("div", "pin-gate");
       gate.innerHTML = '<form><h1 class="gold-text">Host PIN</h1>' +
-        '<p>Enter the 4-digit PIN shown in the Terminal window on the Mac.</p>' +
-        '<input inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Host PIN">' +
+        '<p>Enter the 6-digit PIN shown in the Terminal window on the Mac.</p>' +
+        '<input inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Host PIN">' +
         '<div class="err"></div><button class="btn gold" style="width:100%" type="submit">Unlock</button></form>';
       gate.querySelector(".err").textContent = message || "";
       document.body.appendChild(gate);

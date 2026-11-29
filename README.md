@@ -7,10 +7,10 @@ A Family Feud–style station. **Each team plays alone**: **7 random questions**
 |---|---|---|
 | **Game board** | TV in the movie room (Mac browser, full screen) | `http://localhost:8765` |
 | **Connect your phone** | The Mac only (QR code setup) | `http://localhost:8765/setup` |
-| **Host controls** | The station host's phone | Scan the QR code (or `http://<mac-wifi-ip>:8765/host?pin=####`; iPhones can also use `http://<mac-name>.local:8765/...`) |
-| **Answer-key editor** | Laptop, before the party | `http://localhost:8765/editor?pin=####` |
+| **Host controls** | The station host's phone | Scan the QR code (or `http://<mac-wifi-ip>:8765/host?pin=######`; iPhones can also use `http://<mac-name>.local:8765/...`) |
+| **Answer-key editor** | Laptop, before the party | `http://localhost:8765/editor?pin=######` |
 
-Terminal prints the exact addresses and the 4-digit PIN when the game starts. Everything runs on your Wi-Fi only: no internet, accounts or installs beyond Python 3, which comes with macOS.
+Terminal prints the exact addresses and the 6-digit PIN when the game starts. Everything runs on your Wi-Fi only: no internet, accounts or installs beyond Python 3, which comes with macOS.
 
 ---
 
@@ -22,7 +22,7 @@ Terminal prints the exact addresses and the 4-digit PIN when the game starts. Ev
 3. Click **Open the TV board →**. Press **F** for full screen and **click once** for sound.
 4. Keep the Terminal window open all party. **Control+C** stops the game.
 
-The connect page and the PIN only open **on the Mac itself**; guests' phones get "only opens on the Mac". It also has a **Print the day-of checklist** button. The printout has no QR code or PIN on it.
+The connect page and the PIN only open **on the Mac itself**; guests' phones get "only opens on the Mac". The server also only answers requests sent to the Mac's own address (its IP, `localhost` or its `.local` name), so a website can't read the PIN through your browser. Wrong PINs lock a device out for a minute after 8 tries, and after 30 wrong PINs in 10 minutes from anywhere, only devices that already unlocked (the host phone) can get in. It also has a **Print the day-of checklist** button. The printout has no QR code or PIN on it.
 
 **If the phone won't connect:** make sure it's on the **same Wi-Fi** as the Mac and that you clicked **Allow**. On guest or venue Wi-Fi, turn on the iPhone's **Personal Hotspot**, join the Mac to it, and reload the connect page; new codes appear.
 
