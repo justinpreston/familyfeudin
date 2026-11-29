@@ -198,7 +198,7 @@ class Launcher:
         try:
             while True:
                 kind, value = self.messages.get_nowait()
-                if kind == "ready":
+                if kind == "ready" and not self.closing:
                     self.ready = True
                     self.status.configure(text=f"Game server running · port {PORT}", foreground="#247a3d")
                     for button in self.action_buttons:
@@ -228,12 +228,11 @@ class Launcher:
         except queue.Empty:
             pass
 
-        if self.single_instance.consume_show_request():
+        if not self.closing and self.single_instance.consume_show_request():
             self.root.deiconify()
             self.root.lift()
             self.root.focus_force()
-        if not self.closing:
-            self.root.after(150, self._poll)
+        self.root.after(150, self._poll)
 
     def _pin(self):
         return self.server_module.HOST_PIN if self.server_module else ""
@@ -265,6 +264,9 @@ class Launcher:
                 parent=self.root):
             return
         self.closing = True
+        self.ready = False
+        for button in self.action_buttons:
+            button.configure(state="disabled")
         self.status.configure(text="Stopping game server…")
         self.stop_event.set()
         if not self.server_thread or not self.server_thread.is_alive():
