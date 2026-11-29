@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#050407">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="Feud Host">
+<link rel="apple-touch-icon" href="/static/icon.png">
+<link rel="icon" href="/static/icon.png">
+<title>Host · Sasha's Family Is Feuding</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{min-height:100vh;background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba(76,29,149,.55),transparent 70%) fixed,#050407;
+  padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
+.wrap{max-width:640px;margin:0 auto;padding:0 12px 20px}
+.top{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;background:rgba(5,4,7,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2a2135}
+.top-in{max-width:640px;margin:0 auto}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#connTxt{min-width:13ch}
+#conn.sending{color:var(--gold-300)}
+.brand b{font-family:var(--font-display);font-weight:900;font-size:17px;letter-spacing:.03em;text-transform:uppercase}
+.tabs{display:flex;gap:4px;margin-top:8px}
+.tab{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;padding:10px 4px;border:0;background:none;color:var(--muted);font-weight:800;font-size:14px;border-bottom:3px solid transparent;cursor:pointer;text-align:center;text-decoration:none}
+.tab.on{color:var(--gold-300);border-bottom-color:var(--gold-400)}
+.card{margin-top:12px;border-radius:16px;padding:14px;background:linear-gradient(180deg,#140e1d,#0c0912);border:1.5px solid #2a2135}
+.card.hero{border-color:var(--gold-500);background:linear-gradient(180deg,#24103f,#0e0818)}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-300)}
+.eyebrow.gold{color:var(--gold-400)}
+h2{margin:4px 0 0;font-size:19px;line-height:1.3}
+h3{margin:0 0 8px;font-size:16px}
+.row{display:flex;gap:8px;align-items:center}
+.row > *{flex:1}
+.spread{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.muted{color:var(--muted);font-size:13px;line-height:1.45}
+.stack{display:grid;gap:8px;margin-top:10px}
+.btn.wide{width:100%}
+.btn.big{min-height:60px;font-size:19px}
+
+/* live card */
+.clock{font-family:var(--font-display);font-size:46px;font-weight:900;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.clock small{display:block;font-family:var(--font);font-size:11px;letter-spacing:.14em;color:var(--plum-300);margin-top:4px}
+.clock.hurry{color:#ff6b7d}
+.clock.paused,.clock.ready{color:var(--plum-200)}
+.chips{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.chip{font-size:12px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#050407;border:1.5px solid var(--gold-500);color:var(--gold-300);white-space:nowrap}
+.qread{font-size:20px;line-height:1.3;margin:10px 0 2px;font-weight:800}
+.now{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.4;color:var(--plum-200)}
+.now b{color:var(--gold-300)}
+.card.hero .row{margin-top:12px}
+.strikes{display:inline-flex;gap:5px;vertical-align:middle}
+.strikes i{width:22px;height:22px;border-radius:6px;border:1.5px solid #3b2a52;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;color:transparent}
+.strikes i.on{background:var(--red);border-color:#ffb3bd;color:#fff}
+
+/* answers */
+.answers{display:grid;gap:7px;margin-top:8px}
+.ans{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 10px;border-radius:12px;text-align:left;cursor:pointer;
+  border:1.5px solid #4c1d95;background:linear-gradient(180deg,#2a1050,#1c0b33);color:#fff}
+.ans .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold-btn);color:#1a1005;font-weight:900}
+.ans .t{flex:1;font-size:16.5px;font-weight:750;line-height:1.2}
+.ans .t small{display:block;font-size:12px;font-weight:600;color:var(--plum-300);margin-top:2px}
+.ans .t small.acc{color:var(--gold-200);font-style:italic}
+.ans .v{flex:none;text-align:right;font-weight:900;font-size:18px;color:var(--gold-300);line-height:1.1;font-variant-numeric:tabular-nums}
+.ans .v small{display:block;font-size:10.5px;font-weight:700;color:var(--plum-300)}
+.ans.found{background:#0c0912;border-color:#2a2135;color:var(--muted)}
+.ans.found .k{background:#2a2135;color:var(--gold-300)}
+.ans.found .t small{color:var(--gold-400);font-style:normal}
+.ans.shown{background:#0c0912;border-color:#2a2135;color:#6f6385}
+.ans.shown .k{background:#1b1325;color:#6f6385}
+.ans:disabled{cursor:default}
+.ans:disabled:not(.found):not(.shown){opacity:.5}
+.ans:active:not(:disabled){transform:scale(.985);filter:brightness(1.2)}
+.peek{flex:none;min-height:44px;padding:4px 12px;border-radius:999px;border:1.5px solid #3b2a52;background:#0c0912;color:var(--plum-200);font-weight:900;font-size:13px;cursor:pointer}
+.peek.on{border-color:var(--gold-500);color:var(--gold-300)}
+.answers.veiled .ans.hidden .t,.answers.veiled .ans.hidden .v{filter:blur(7px);-webkit-user-select:none;user-select:none}
+.veil-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
+
+/* team list */
+.team{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#0c0912;border:1.5px solid #2a2135;margin-top:8px}
+.team .n{font-weight:900;font-size:17px}
+.team .n small{display:block;font-weight:700;font-size:12.5px;color:var(--muted);margin-top:2px}
+.team .sc{font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--gold-300);text-align:right}
+.team.done{opacity:.8}
+.team .btn{min-height:46px}
+.brk{display:grid;gap:6px;margin-top:10px}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#0c0912;font-size:14.5px;font-weight:700}
+.brk b{color:var(--gold-300);white-space:nowrap}
+.bigscore{font-family:var(--font-display);font-size:64px;font-weight:900;line-height:1;color:var(--gold-300)}
+.bigscore small{font-size:22px;color:var(--plum-300)}
+details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:15px;padding:4px 0}
+.buzz-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:#0c0912}
+.buzz-row .lbl{font-weight:800}.buzz-row .lbl small{display:block;font-weight:700;font-size:12.5px;color:var(--muted)}
+.buzz-row .lbl small.set{color:var(--green)}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1.5px solid #3b2a52}
+.seg button{flex:1;min-height:42px;border:0;background:#0c0912;color:var(--muted);font-weight:900;cursor:pointer}
+.seg button.on{background:var(--gold-btn);color:#1a1005}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);
+  background:rgba(5,4,7,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #3b2a52}
+.dock-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.dock .btn{min-height:62px;font-size:19px}
+.dock.no-wrong .dock-in{grid-template-columns:1fr}
+.kbd{display:none}
+@media (hover:hover) and (min-width:700px){.kbd{display:block}}
+#loading{text-align:center;padding:50px 0;color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="top-in">
+    <div class="brand"><b class="gold-text">Sasha's Family Is Feuding</b><span class="conn bad" id="conn" role="status"><span class="dot"></span><span id="connTxt">Connecting</span></span></div>
+    <nav class="tabs">
+      <button class="tab on" data-tab="game">Station</button>
+      <button class="tab" data-tab="setup">Results &amp; Setup</button>
+      <a class="tab" id="editorLink" href="/editor" target="_blank" rel="noopener">Answer key ↗</a>
+    </nav>
+  </div>
+</div>
+
+<main class="wrap">
+  <div id="loading">Connecting to the game server…</div>
+  <section id="tab-game"></section>
+  <section id="tab-setup" hidden></section>
+  <p class="muted kbd" style="text-align:center;margin-top:18px">Keyboard: <b>Space</b> start / pause · <b>1–8</b> answer · <b>X</b> strike · <b>Z</b> undo</p>
+</main>
+
+<div class="dock" id="dock" hidden>
+  <div class="dock-in">
+    <button class="btn red" id="btnWrong">✕ Strike</button>
+    <button class="btn" id="btnUndo">↶ Undo</button>
+  </div>
+</div>
+
+<script src="/static/client.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = Feud.$, el = Feud.el;
+  var S = null, connected = false, pending = false, tab = "game", clock = null;
+
+  function renderConnection() {
+    $("conn").className = "conn " + (connected ? "ok" : "bad") + (pending ? " sending" : "");
+    $("connTxt").textContent = pending ? "Sending…" : connected ? "Live" : "Reconnecting";
+  }
+
+  var game = Feud.connect({
+    role: "host",
+    onPending: function (value) { pending = value; renderConnection(); },
+    onState: function (s) { S = s; render(); },
+    onConn: function (ok) {
+      connected = ok;
+      renderConnection();
+      if (S) render();
+    }
+  });
+  function send(action, payload, b) { return game.send(action, payload, b); }
+  Feud.listenForBuzzers({ config: function () { return S && S.buzzers; }, pin: function () { return game.pin(); } });
+
+  document.querySelectorAll("button.tab").forEach(function (b) {
+    b.addEventListener("click", function () {
+      tab = b.dataset.tab;
+      document.querySelectorAll("button.tab").forEach(function (x) { x.classList.toggle("on", x === b); });
+      $("tab-game").hidden = tab !== "game"; $("tab-setup").hidden = tab !== "setup";
+      if (S) render();
+    });
+  });
+
+  function btn(label, cls, onClick, sub) {
+    var b = el("button", "btn " + (cls || "")); b.type = "button";
+    b.appendChild(document.createTextNode(label));
+    if (sub) b.appendChild(el("small", null, sub));
+    b.addEventListener("click", function () { onClick(b); });
+    b.disabled = !connected;
+    return b;
+  }
+  function card(cls) { return el("div", "card " + (cls || "")); }
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+
+  function render() {
+    $("loading").hidden = true;
+    $("editorLink").href = "/editor?pin=" + encodeURIComponent(game.pin());
+    var vk = S.run && S.phase === "playing" ? S.run.team + "|" + S.run.qi : "";
+    if (vk !== veilKey) { veilKey = vk; showAnswers = false; }
+    if (S.run) clock = { phase: S.run.qphase, ms: S.run.remainingMs, at: performance.now() };
+    renderGame();
+    if (tab === "setup") renderSetup();
+    renderDock();
+  }
+
+  function renderDock() {
+    var r = S.run, dock = $("dock"), w = $("btnWrong");
+    var canWrong = S.phase === "playing" && r && (r.qphase === "live" || r.qphase === "paused");
+    dock.hidden = S.phase === "idle";
+    // Keep both columns so Undo never moves under the Strike button's spot.
+    w.textContent = canWrong ? "✕ Strike " + (r.strikes + 1) + " of " + r.strikesMax : "✕ Strike";
+    w.disabled = !connected || !canWrong;
+    $("btnUndo").disabled = !connected || !S.canUndo || S.phase === "idle";
+  }
+  var lastStrikeAt = 0;
+  $("btnWrong").addEventListener("click", function () {
+    var now = Date.now();
+    if (now - lastStrikeAt < 700) return;
+    lastStrikeAt = now;
+    send("wrong", {}, this);
+  });
+  $("btnUndo").addEventListener("click", function () { send("undo", {}, this); });
+
+  function renderGame() {
+    var box = $("tab-game"); box.innerHTML = "";
+    if (S.phase === "idle") return box.appendChild(pickTeam());
+    if (S.phase === "final") return box.appendChild(finalCard());
+    var r = S.run;
+    box.appendChild(liveCard(r));
+    box.appendChild(answersCard(r));
+    box.appendChild(teamMenu(r));
+  }
+
+  // ---------- between teams
+  function pickTeam() {
+    var c = card("hero");
+    var waiting = S.teams.filter(function (t) { return !t.played; });
+    c.appendChild(el("div", "eyebrow gold", waiting.length ? "Who's up?" : "All teams have played"));
+    c.appendChild(el("h2", null, waiting.length ? "Tap the team that just walked in" : "Every team has a score. 🎉"));
+    S.teams.forEach(function (t) {
+      var res = S.results[t.id], row = el("div", "team" + (res ? " done" : ""));
+      var n = el("div", "n", t.name);
+      n.appendChild(el("small", null, res ? "Done · " + res.score + " points" : t.max === null ? t.questions + " random questions" : t.questions + " questions · " + t.max + " points available"));
+      row.appendChild(n);
+      if (res) row.appendChild(el("div", "sc", String(res.score)));
+      else row.appendChild(btn("Start ▶", "gold", function (b) { send("start_team", { team: t.id }, b); }));
+      c.appendChild(row);
+    });
+    c.appendChild(el("p", "muted", "The TV shows the leaderboard between teams. Need a redo? Results & Setup → Reset."));
+    return c;
+  }
+
+  // ---------- a team is playing
+  function fmt(ms) { var s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  function liveCard(r) {
+    var c = card("hero");
+    var top = el("div", "spread");
+    var left = el("div");
+    left.appendChild(el("div", "eyebrow gold", r.name + " · Q" + (r.qi + 1) + " of " + r.qCount + (r.category ? " · " + r.category : "")));
+    var ck = el("div", "clock " + r.qphase, fmt(r.remainingMs)); ck.id = "clock";
+    ck.appendChild(el("small", null, { ready: "READY · NOT STARTED", live: "SECONDS LEFT", paused: "PAUSED", over: "QUESTION OVER" }[r.qphase]));
+    left.appendChild(ck);
+    top.appendChild(left);
+    var chips = el("div", "chips");
+    chips.appendChild(el("span", "chip", "SCORE " + r.score + " PTS"));
+    chips.appendChild(el("span", "chip", "THIS Q " + r.pips[r.qi].votes + " / " + r.pips[r.qi].max));
+    var sd = el("span", "strikes");
+    for (var i = 0; i < r.strikesMax; i++) sd.appendChild(el("i", i < r.strikes ? "on" : "", "✕"));
+    chips.appendChild(sd);
+    top.appendChild(chips);
+    c.appendChild(top);
+    c.appendChild(el("div", "qread", r.question));
+
+    var p = el("p", "now"), row = el("div", "row");
+    if (r.qphase === "ready") {
+      p.innerHTML = "Read the question aloud, then say <b>“There are " + r.answerCount + " answers on the board.”</b> Start the clock when they're ready.";
+      row.appendChild(btn("▶ Start " + r.seconds + "-second clock", "gold big", function (b) { send("start_clock", {}, b); }));
+    } else if (r.qphase === "live" || r.qphase === "paused") {
+      p.innerHTML = r.qphase === "live" ? "Clock running · <b>tap each correct answer</b>, ✕ for a wrong one. A repeat isn't a strike."
+                                        : "Clock paused. Settle the dispute, then resume.";
+      row.appendChild(r.qphase === "live" ? btn("⏸ Pause", "", function (b) { send("pause", {}, b); })
+                                           : btn("▶ Resume", "gold", function (b) { send("resume", {}, b); }));
+      row.appendChild(btn("End question", "ghost", function (b) {
+        if (confirm("End this question now? Unfound answers won't score.")) send("end_question", {}, b);
+      }));
+    } else {
+      var why = { time: "Time's up.", strikes: Feud.strikeCount(r.strikesMax) + ".", all: "Board cleared! 🎉", host: "Question ended." }[r.end] || "";
+      p.innerHTML = "<b>" + why + "</b> " + r.pips[r.qi].votes + " of " + r.pips[r.qi].max + " points found." +
+        (r.end === "time" ? " If they said an answer just before the buzzer, tap it to credit it." : "") +
+        " Reveal the rest for fun (no points).";
+      var hidden = r.answers.some(function (a) { return a.state === "hidden"; });
+      var rr = btn("Reveal the rest", "plum", function (b) { send("reveal_rest", {}, b); }, "no points");
+      rr.disabled = !connected || !hidden;
+      row.appendChild(rr);
+      var last = r.qi + 1 >= r.qCount;
+      row.appendChild(btn(last ? "Final score →" : "Next question →", "gold", function (b) { send("next_question", {}, b); },
+        last ? "reveal on TV" : "Q" + (r.qi + 2) + " of " + r.qCount));
+    }
+    c.appendChild(p);
+    c.appendChild(row);
+    return c;
+  }
+
+  // Answers are blurred on this phone by default; the choice is remembered on this phone only.
+  // It resets to blurred for every new team and every new question.
+  var showAnswers = false, veilKey = "";
+  function setShowAnswers(on) {
+    showAnswers = on;
+    if (S && S.run && S.phase !== "idle" && S.phase !== "final") renderGame();
+  }
+
+  function answersCard(r) {
+    var c = card();
+    var head = el("div", "spread");
+    var found = r.answers.filter(function (a) { return a.state === "found"; }).length;
+    head.appendChild(el("div", "eyebrow", "Answers · private"));
+    var right = el("div", "spread");
+    right.appendChild(el("div", "eyebrow gold", found + " of " + r.answerCount + " found"));
+    var peek = el("button", "peek" + (showAnswers ? " on" : ""), showAnswers ? "🙈 Hide answers" : "👁 Show answers");
+    peek.type = "button";
+    peek.addEventListener("click", function () { setShowAnswers(!showAnswers); });
+    right.appendChild(peek);
+    head.appendChild(right);
+    c.appendChild(head);
+    var list = el("div", "answers" + (showAnswers ? "" : " veiled"));
+    if (!showAnswers) c.appendChild(el("p", "veil-note", "Answers are blurred so nearby players can't peek. Tap Show answers when you're ready."));
+    r.answers.forEach(function (a, i) {
+      var b = el("button", "ans " + a.state); b.type = "button";
+      b.appendChild(el("span", "k", String(a.n)));
+      var t = el("span", "t", a.text);
+      var sub = a.state === "found" ? (a.late ? "✓ credited after the buzzer" : "✓ found") : a.state === "shown" ? "shown · no points"
+              : a.accept ? "also: " + a.accept : "";
+      if (sub) t.appendChild(el("small", a.state === "hidden" && a.accept ? "acc" : null, sub));
+      b.appendChild(t);
+      var v = el("span", "v", a.points + (a.points === 1 ? " pt" : " pts")); v.appendChild(el("small", null, a.votes + " of " + S.key.surveySize + " surveyed"));
+      b.appendChild(v);
+      b.disabled = !connected || a.state !== "hidden" || r.qphase === "ready";
+      b.addEventListener("click", function () {
+        if (!game.canSend()) return;
+        // A blurred answer can't be read, so tapping it only un-blurs the list (never scores by accident).
+        if (!showAnswers && a.state === "hidden") return setShowAnswers(true);
+        if (r.qphase === "over") {
+          if (r.end === "time") {
+            if (!confirm("Time is up.\n\nDid they say “" + a.text + "” BEFORE time ran out?\n\nOK = count it (+points)\nCancel = do nothing")) return;
+            send("reveal", { index: i, credit: true }, b);
+          } else send("reveal", { index: i, credit: false }, b);
+        } else send("reveal", { index: i }, b);
+      });
+      list.appendChild(b);
+    });
+    c.appendChild(list);
+    return c;
+  }
+
+  var openPanels = {};
+  function teamMenu(r) {
+    var d = el("details", "card");
+    d.open = !!openPanels.team;
+    d.addEventListener("toggle", function () { openPanels.team = d.open; });
+    d.appendChild(el("summary", null, "Team options"));
+    var st = el("div", "stack");
+    st.appendChild(el("p", "muted", "Undo steps back one tap at a time (answers, strikes, clock). If you undo while the clock was running, it comes back paused — tap Resume."));
+    st.appendChild(btn("Stop " + r.name + " (discard their progress)", "ghost", function (b) {
+      if (confirm("Stop " + r.name + "? Their progress is thrown away and they can start again later.")) send("abandon_team", {}, b);
+    }));
+    d.appendChild(st);
+    return d;
+  }
+
+  function finalCard() {
+    var r = S.result || {}, run = S.run, c = card("hero");
+    c.appendChild(el("div", "eyebrow gold", "Final score — on the TV now"));
+    c.appendChild(el("h2", null, run ? run.name : ""));
+    var bs = el("div", "bigscore", String(r.score)); bs.appendChild(el("small", null, " points")); c.appendChild(bs);
+    var brk = el("div", "brk");
+    (r.questions || []).forEach(function (q, i) {
+      var d = el("div"); d.appendChild(el("span", null, "Q" + (i + 1) + " · " + q.strikes + " strike" + (q.strikes === 1 ? "" : "s")));
+      d.appendChild(el("b", null, q.votes + " / " + q.max + " pts")); brk.appendChild(d);
+    });
+    var tot = el("div"); tot.appendChild(el("span", null, "Total points")); tot.appendChild(el("b", null, r.votes + " of " + r.max + " possible"));
+    brk.appendChild(tot);
+    c.appendChild(brk);
+    c.appendChild(el("p", "muted", "Copy these onto the traveling scorecard, then send the team off."));
+    var st = el("div", "stack");
+    st.appendChild(btn("Done → show leaderboard", "gold big", function (b) { send("finish_team", {}, b); }));
+    c.appendChild(st);
+    return c;
+  }
+
+  // live clock on the phone, counted locally from the server's remaining time
+  function tickClock() {
+    requestAnimationFrame(tickClock);
+    var ck = document.getElementById("clock");
+    if (!ck || !clock) return;
+    var ms = clock.phase === "live" ? Math.max(0, clock.ms - (performance.now() - clock.at)) : clock.ms;
+    var txt = fmt(ms);
+    if (ck.firstChild.nodeValue !== txt) ck.firstChild.nodeValue = txt;
+    ck.classList.toggle("hurry", clock.phase === "live" && ms <= 10000);
+  }
+  requestAnimationFrame(tickClock);
+
+  // ---------- results & setup tab
+  var learnTimer = null;
+  function postBuzzers(body, b) {
+    if (b) b.classList.add("busy");
+    body.pin = game.pin();
+    return fetch("/api/buzzers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .catch(function () { Feud.toast("Couldn't reach the game server", true); })
+      .finally(function () { if (b) b.classList.remove("busy"); });
+  }
+  function renderSetup() {
+    var box = $("tab-setup"); box.innerHTML = "";
+    var c = card();
+    c.appendChild(el("h3", null, "Leaderboard"));
+    S.leaderboard.forEach(function (row) {
+      var d = el("div", "team" + (row.status === "done" ? "" : " done"));
+      var n = el("div", "n", (row.rank ? "#" + row.rank + "  " : "") + row.name);
+      var res = S.results[row.team];
+      n.appendChild(el("small", null, res ? res.score + " points · " + res.questions.map(function (q) { return q.votes; }).join(" + ") : row.status === "playing" ? "playing now" : "not played"));
+      d.appendChild(n);
+      if (res) {
+        var right = el("div", "row"); right.style.gap = "8px";
+        right.appendChild(el("div", "sc", String(res.score)));
+        var rb = btn("Reset", "ghost", function (b) {
+          if (confirm("Reset " + row.name + "? Their score (" + res.score + ") is deleted so they can play again.")) send("reset_team", { team: row.team }, b);
+        });
+        rb.disabled = !connected || S.phase !== "idle";
+        right.appendChild(rb);
+        d.appendChild(right);
+      } else d.appendChild(el("div"));
+      c.appendChild(d);
+    });
+    box.appendChild(c);
+
+    var g = card();
+    g.appendChild(el("h3", null, "Game settings"));
+    g.appendChild(el("p", "muted", "Survey size: " + S.key.surveySize + " people · Clock: " + S.key.seconds + " seconds per question · " + S.key.strikes +
+      " strikes. Points are TV-show style: the " + S.key.surveySize + "-person survey is scaled to 100 people. A team's score is its total points. " + (S.pool && S.pool.shuffle ? "Each team gets " + Math.min(S.pool.roundSize, S.pool.total) + " random questions (at least " + S.pool.sashaMin + " about Sasha) from " + S.pool.total + " in the answer key, unplayed ones first · " + S.pool.unplayed + " not played yet. " : "") + "Change settings and questions in the Answer key editor."));
+    var ng = btn("New game (clear every team's score)", "red wide", function (b) {
+      if (confirm((S.phase === "playing" ? S.run.name + " is playing right now - their game stops too.\n\n" : "") + "Clear EVERY team's score and start the station over? This can't be undone.")) send("new_game", {}, b);
+    });
+    ng.disabled = !connected;
+    g.appendChild(ng);
+    box.appendChild(g);
+
+    // buzzers: optional in station mode
+    var b = S.buzzers || {}, d = el("details", "card");
+    d.open = !!openPanels.buzz;
+    d.addEventListener("toggle", function () { openPanels.buzz = d.open; });
+    d.appendChild(el("summary", null, "🔔 Buzzers (optional — not needed for the station)"));
+    d.appendChild(el("p", "muted", "Station mode doesn't use buzzers. You can still set them up and press one for a fun “buzzer works” test on the TV."));
+    var seg = el("div", "seg");
+    [[true, "On"], [false, "Off"]].forEach(function (o) {
+      var x = el("button", b.enabled === o[0] ? "on" : "", o[1]); x.type = "button";
+      x.addEventListener("click", function () { postBuzzers({ enabled: o[0] }, x); });
+      seg.appendChild(x);
+    });
+    d.appendChild(seg);
+    ["left", "right"].forEach(function (side) {
+      var row = el("div", "buzz-row"), lbl = el("div", "lbl", side === "left" ? "Left buzzer" : "Right buzzer");
+      lbl.appendChild(el("small", b[side] ? "set" : "", b[side] ? "✓ " + b[side].label : "Not set"));
+      row.appendChild(lbl);
+      row.appendChild(btn(b[side] ? "Change" : "Set", "ghost", function (x) { postBuzzers({ learn: side }, x); }));
+      d.appendChild(row);
+    });
+    if (b.learning) {
+      d.open = true;
+      d.appendChild(el("p", "now", "Press the " + b.learning.toUpperCase() + " buzzer now (plugged into the Mac)…"));
+      clearTimeout(learnTimer);
+      learnTimer = setTimeout(function () { if (S && S.buzzers) { S.buzzers.learning = null; render(); } }, (b.learnLeft || 0) * 1000 + 300);
+    }
+    box.appendChild(d);
+  }
+
+  // ---------- keyboard (laptop host)
+  document.addEventListener("keydown", function (e) {
+    if (!S || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (document.activeElement || {}).tagName;
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+    var r = S.run;
+    if (/^[1-8]$/.test(e.key) && r && S.phase === "playing") {
+      var a = document.querySelectorAll("#tab-game .ans")[Number(e.key) - 1];
+      if (a && !a.disabled) a.click();
+    } else if ((e.key === "x" || e.key === "X") && !$("btnWrong").hidden && !$("btnWrong").disabled) $("btnWrong").click();
+    else if ((e.key === "z" || e.key === "Z") && !$("btnUndo").disabled) $("btnUndo").click();
+    else if (e.key === " " && r && S.phase === "playing") {
+      e.preventDefault();
+      if (r.qphase === "ready") send("start_clock", {}); else if (r.qphase === "live") send("pause", {}); else if (r.qphase === "paused") send("resume", {});
+    }
+  });
+})();
+</script>
+</body>
+</html>

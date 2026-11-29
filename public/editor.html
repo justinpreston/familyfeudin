@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Answer Key · Sasha's Family Is Feuding</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{min-height:100vh;background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(76,29,149,.5),transparent 70%) fixed,#050407;padding-bottom:60px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:20;background:rgba(5,4,7,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2a2135}
+.top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.top h1{margin:0;flex:1;min-width:220px;font-family:var(--font-display);font-size:22px;text-transform:uppercase}
+.top h1 small{display:block;font-family:var(--font);font-size:12px;letter-spacing:.12em;color:var(--plum-300)}
+.top .btn{min-height:42px;font-size:14px}
+.dirty{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold-400);margin-right:6px;box-shadow:0 0 8px var(--gold-400)}
+.intro{margin:16px 0 4px;color:var(--muted);font-size:14px;line-height:1.55}
+.intro b{color:var(--gold-300)}
+.card{margin-top:14px;border-radius:16px;padding:14px;background:linear-gradient(180deg,#140e1d,#0c0912);border:1.5px solid #2a2135}
+.settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.settings label span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-300);margin-bottom:5px}
+.team{margin-top:18px;border-radius:18px;padding:14px;background:linear-gradient(180deg,#1c0b33,#0c0912);border:2px solid var(--gold-600)}
+.thead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.thead .tname{flex:1;min-width:200px;font-family:var(--font-display);font-size:22px;font-weight:900;text-transform:uppercase}
+.badge{font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;background:#2a2135;color:var(--plum-200);white-space:nowrap}
+.badge.gold{background:var(--gold-btn);color:#1a1005}
+.q{margin-top:12px;border-radius:14px;padding:12px;background:#0c0912;border:1.5px solid #2a2135}
+.q.bad{border-color:var(--red)}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.num{font-family:var(--font-display);font-weight:900;font-size:18px;color:var(--gold-300);min-width:30px}
+.spacer{flex:1}
+.mini{min-height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1.5px solid #3b2a52;background:#0c0912;color:var(--plum-200);font-weight:800;cursor:pointer}
+.mini:disabled{opacity:.3;cursor:default}
+.mini.del{color:#ffb3bd}
+textarea,input[type=text],input[type=number]{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #3b2a52;background:#0a0710;font-size:15px;font-weight:600}
+textarea:focus,input:focus{outline:none;border-color:var(--gold-400)}
+.qtext{margin-top:8px;font-size:17px;font-weight:700;resize:vertical;min-height:46px}
+.qcat{margin-top:6px;max-width:320px;font-size:13.5px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-300);text-align:left;padding:0 6px;font-weight:800}
+td{padding:0 3px;vertical-align:top}
+td.rank{width:34px;text-align:center;font-family:var(--font-display);font-weight:900;font-size:17px;color:var(--gold-300);padding-top:9px}
+td.votes{width:90px}td.votes input{text-align:center}
+td.pct{width:76px;text-align:center;font-weight:900;font-size:17px;color:#fff;padding-top:9px;font-variant-numeric:tabular-nums}
+td.x{width:42px}
+input.accept{margin-top:4px;padding:6px 10px;font-size:13px;font-weight:500;font-style:italic;color:var(--gold-200);border-color:#2a2135}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--muted)}
+.err{color:#ffb3bd;font-weight:700;font-size:13px;margin-top:6px}
+.panel{margin-top:16px;border-radius:16px;padding:16px;background:#120c1a;border:1.5px solid var(--gold-500)}
+.panel textarea{min-height:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
+.panel pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:#0c0912;color:var(--plum-200);font-size:13px;overflow:auto}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:600px){
+.top{position:static}
+table,tbody{display:block}
+tr:has(th){display:none}
+tr{display:grid;grid-template-columns:28px 1fr auto auto;column-gap:4px;margin-bottom:10px}
+td{min-width:0}
+td.rank{grid-row:1;grid-column:1;width:auto}
+tr>td:nth-child(2){grid-row:1;grid-column:2/-1}
+td.votes{grid-row:2;grid-column:2;width:auto}
+td.pct{grid-row:2;grid-column:3;width:auto;min-width:48px}
+td.x{grid-row:2;grid-column:4;width:auto}
+}
+@media (max-width:640px){.settings{grid-template-columns:1fr}td.votes{width:64px}td.pct{width:48px;font-size:14px}td.rank{width:24px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1 class="gold-text">Answer Key<small>Sasha's Family Is Feuding · Movie Room Station</small></h1>
+    <button class="btn ghost" id="btnPaste">Paste</button>
+    <button class="btn ghost" id="btnImport">Import JSON</button>
+    <button class="btn ghost" id="btnExport">Export JSON</button>
+    <button class="btn gold" id="btnSave"><span id="saveLbl">Saved</span></button>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">All the questions below form <b>one shared pool</b>: the team headings are just for organising. When a team starts, it gets <b>7 random questions</b>, at least <b>3 about Sasha</b> (category or question mentions Sasha), with questions nobody has played yet coming first. For every answer enter <b>how many people said it</b>; answers rank themselves. Points work like the TV show ("we surveyed 100 people"): the survey is scaled to 100, so 5 of 22 people = <b>23 points</b>. A team's score is the total points it finds. Press <b>Save</b> to send changes to the game; a team already playing keeps the version it started with.</p>
+
+  <section class="card settings">
+    <label><span>People surveyed</span><input type="number" id="survey" min="1" inputmode="numeric"></label>
+    <label><span>Seconds per question</span><input type="number" id="seconds" min="10" max="600" inputmode="numeric"></label>
+    <label><span>Strikes per question</span><input type="number" id="strikes" min="1" max="9" inputmode="numeric"></label>
+  </section>
+
+  <section class="panel" id="pastePanel" hidden>
+    <h3 style="margin:0">Paste an answer key</h3>
+    <p class="intro" style="margin-top:6px">Start each team with a <code>Team:</code> line. Questions are separated by a blank line: question first, then one answer per line ending with its vote count. Optional <code>Category:</code> line and <code>[other wordings to accept]</code>.</p>
+    <pre>Team: Team Blaze
+Category: Thanksgiving
+Name a Thanksgiving dish people pretend to like but secretly don't.
+Cranberry sauce - 5
+Turkey 4
+Stuffing (4)
+
+Name something Blaze might do if left home alone.
+Chew / destroy things [shoes, furniture] - 8
+Sleep / rest - 6
+
+Team: Team ASMR
+…</pre>
+    <textarea id="pasteText" placeholder="Paste here…"></textarea>
+    <div class="err" id="pasteErr"></div>
+    <div class="row">
+      <button class="btn gold" id="pasteReplace">Replace the whole key</button>
+      <button class="btn plum" id="pasteAdd">Add these teams</button>
+      <button class="btn ghost" id="pasteCancel">Cancel</button>
+    </div>
+  </section>
+
+  <div id="teams"></div>
+  <div class="row" style="justify-content:center;margin-top:18px"><button class="btn gold" id="btnAddTeam">+ Add a team</button></div>
+</main>
+
+<script src="/static/client.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = Feud.$, el = Feud.el;
+  var pin = Feud.getPin(), K = null, played = [], MAXA = 8, MAXQ = 5, dirty = false;
+
+  function int(v) { return parseInt(v, 10) || 0; }
+  function pct(v) { var n = int(K.surveySize); return n ? Math.floor((200 * int(v) + n) / (2 * n)) : 0; }
+  function qVotes(q) { return q.answers.reduce(function (s, a) { return s + int(a.votes); }, 0); }
+  function rank(q) {
+    q.answers.forEach(function (a, i) { a._o = i; });
+    q.answers.sort(function (a, b) { return int(b.votes) - int(a.votes) || a._o - b._o; });
+  }
+  function problems(q) {
+    var p = [], filled = q.answers.filter(function (a) { return String(a.text || "").trim(); });
+    if (!String(q.text || "").trim()) p.push("needs question text");
+    if (!filled.length) p.push("needs at least one answer");
+    if (filled.length > MAXA) p.push("max " + MAXA + " answers");
+    if (filled.some(function (a) { return int(a.votes) < 1; })) p.push("every answer needs at least 1 vote");
+    if (filled.some(function (a) { return !/^\d+$/.test(String(a.votes).trim()); })) p.push("votes must be whole numbers");
+    var seen = {}, dup = {};
+    filled.forEach(function (a) { var k = String(a.text).trim().toLowerCase(); if (seen[k]) dup[k] = String(a.text).trim(); seen[k] = 1; });
+    Object.keys(dup).forEach(function (k) { p.push('duplicate answer "' + dup[k] + '"'); });
+    if (qVotes(q) > int(K.surveySize)) p.push("more votes (" + qVotes(q) + ") than people surveyed (" + K.surveySize + ")");
+    return p;
+  }
+  function setDirty(d) { dirty = d; $("saveLbl").innerHTML = d ? '<span class="dirty"></span>Save changes' : "Saved"; }
+  window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+  function mini(label, disabled, fn, title, cls) {
+    var b = el("button", "mini " + (cls || ""), label); b.type = "button"; b.disabled = disabled;
+    if (title) b.title = title;
+    b.addEventListener("click", fn); return b;
+  }
+  function move(arr, i, d) { arr.splice(i + d, 0, arr.splice(i, 1)[0]); setDirty(true); render(); }
+
+  // ---- render
+  function render() {
+    $("survey").value = K.surveySize; $("seconds").value = K.seconds; $("strikes").value = K.strikes;
+    var box = $("teams"); box.innerHTML = "";
+    K.teams.forEach(function (t, ti) { box.appendChild(teamCard(t, ti)); });
+  }
+
+  function teamCard(t, ti) {
+    var c = el("section", "team"), h = el("div", "thead");
+    var name = el("input", "tname"); name.type = "text"; name.value = t.name; name.maxLength = 40; name.placeholder = "Team name";
+    name.addEventListener("input", function () { t.name = name.value; setDirty(true); });
+    h.appendChild(name);
+    var avail = t.questions.reduce(function (s, q) { return s + qVotes(q); }, 0);
+    var badge = el("span", "badge gold", avail + " votes available");
+    h.appendChild(badge);
+    if (t.id && played.indexOf(t.id) >= 0) h.appendChild(el("span", "badge", "ALREADY PLAYED"));
+    h.appendChild(mini("↑", ti === 0, function () { move(K.teams, ti, -1); }, "Move team up"));
+    h.appendChild(mini("↓", ti === K.teams.length - 1, function () { move(K.teams, ti, 1); }, "Move team down"));
+    h.appendChild(mini("Delete team", false, function () {
+      if (confirm("Delete " + (t.name || "this team") + " and all its questions?")) { K.teams.splice(ti, 1); setDirty(true); render(); }
+    }, null, "del"));
+    c.appendChild(h);
+    t.questions.forEach(function (q, qi) { c.appendChild(qCard(t, q, qi, function () { badge.textContent = t.questions.reduce(function (s, x) { return s + qVotes(x); }, 0) + " votes available"; })); });
+    var add = mini("+ Add question", t.questions.length >= MAXQ, function () {
+      t.questions.push({ text: "", category: "", answers: [{ text: "", votes: 1 }, { text: "", votes: 1 }] }); setDirty(true); render();
+    });
+    add.style.marginTop = "10px";
+    c.appendChild(add);
+    return c;
+  }
+
+  function qCard(t, q, qi, onVotes) {
+    var probs = problems(q), c = el("div", "q" + (probs.length ? " bad" : ""));
+    var h = el("div", "qhead");
+    h.appendChild(el("span", "num", "Q" + (qi + 1)));
+    h.appendChild(el("span", "badge", q.answers.length + " answers"));
+    h.appendChild(el("span", "spacer"));
+    h.appendChild(mini("↑", qi === 0, function () { move(t.questions, qi, -1); }, "Move up"));
+    h.appendChild(mini("↓", qi === t.questions.length - 1, function () { move(t.questions, qi, 1); }, "Move down"));
+    h.appendChild(mini("Delete", false, function () {
+      if (confirm("Delete " + t.name + " Q" + (qi + 1) + "?")) { t.questions.splice(qi, 1); setDirty(true); render(); }
+    }, null, "del"));
+    c.appendChild(h);
+    var tx = el("textarea", "qtext"); tx.rows = 1; tx.maxLength = 300; tx.value = q.text || ""; tx.placeholder = "Name something…";
+    function grow() { tx.style.height = "auto"; tx.style.height = tx.scrollHeight + "px"; }
+    tx.addEventListener("input", function () { q.text = tx.value; setDirty(true); grow(); });
+    setTimeout(grow, 0);
+    c.appendChild(tx);
+    var cat = el("input", "qcat"); cat.type = "text"; cat.maxLength = 60; cat.value = q.category || ""; cat.placeholder = "Category (optional)";
+    cat.addEventListener("input", function () { q.category = cat.value; setDirty(true); });
+    c.appendChild(cat);
+
+    var tbl = el("table"), hr = el("tr");
+    ["#", "Answer", "People", "Worth", ""].forEach(function (x) { hr.appendChild(el("th", null, x)); });
+    tbl.appendChild(hr);
+    q.answers.forEach(function (a, ai) {
+      var tr = el("tr");
+      tr.appendChild(el("td", "rank", String(ai + 1)));
+      var td = el("td"), at = el("input"); at.type = "text"; at.value = a.text || ""; at.placeholder = "Answer"; at.maxLength = 80;
+      at.addEventListener("input", function () { a.text = at.value; setDirty(true); });
+      var ac = el("input", "accept"); ac.type = "text"; ac.value = a.accept || ""; ac.maxLength = 160; ac.placeholder = "Also accept (host only): other wordings";
+      ac.addEventListener("input", function () { a.accept = ac.value; setDirty(true); });
+      td.appendChild(at); td.appendChild(ac); tr.appendChild(td);
+      var tv = el("td", "votes"), vi = el("input"); vi.type = "number"; vi.min = "1"; vi.inputMode = "numeric"; vi.value = a.votes;
+      vi.setAttribute("aria-label", "Votes");
+      var tp = el("td", "pct", pct(a.votes) + " pts");
+      vi.addEventListener("input", function () { a.votes = vi.value; tp.textContent = pct(a.votes) + " pts"; foot.textContent = summary(); onVotes(); setDirty(true); });
+      vi.addEventListener("change", function () {
+        var before = q.answers.slice();
+        rank(q);
+        var moved = q.answers.some(function (x, i) { return x !== before[i]; });
+        if (!moved) return; // order unchanged: the live "input" handler already updated everything, so keep focus where it is
+        // order changed: re-render, then put focus back on the same field (by position) so Tab keeps working
+        setTimeout(function () {
+          var sel = "input,textarea,button:not(:disabled)", all = Array.prototype.slice.call(document.querySelectorAll(sel));
+          var idx = all.indexOf(document.activeElement);
+          render();
+          if (idx >= 0) { var n = document.querySelectorAll(sel)[idx]; if (n) n.focus(); }
+        }, 0);
+      });
+      tv.appendChild(vi); tr.appendChild(tv); tr.appendChild(tp);
+      var tdx = el("td", "x"); tdx.appendChild(mini("×", false, function () { q.answers.splice(ai, 1); setDirty(true); render(); }, "Remove answer"));
+      tr.appendChild(tdx);
+      tbl.appendChild(tr);
+    });
+    c.appendChild(tbl);
+    var qf = el("div", "qfoot");
+    qf.appendChild(mini("+ Add answer", q.answers.length >= MAXA, function () { q.answers.push({ text: "", votes: 1 }); setDirty(true); render(); }));
+    var foot = el("span", null, "");
+    function summary() { return qVotes(q) + " votes on this board · " + K.surveySize + " people surveyed"; }
+    foot.textContent = summary();
+    qf.appendChild(foot);
+    c.appendChild(qf);
+    if (probs.length) c.appendChild(el("div", "err", "⚠ " + probs.join(" · ")));
+    return c;
+  }
+
+  ["survey", "seconds", "strikes"].forEach(function (id) {
+    $(id).addEventListener("change", function () {
+      K[id === "survey" ? "surveySize" : id] = int($(id).value); setDirty(true); render();
+    });
+  });
+
+  // ---- load / save
+  async function load() {
+    for (;;) {
+      if (!pin) pin = await Feud.pinGate();
+      try {
+        var r = await fetch("/api/key?pin=" + encodeURIComponent(pin), { cache: "no-store" });
+        if (r.status === 403) { pin = await Feud.pinGate("That PIN didn't work."); continue; }
+        var d = await r.json();
+        K = d.key; played = d.played || []; MAXA = d.maxAnswers || 8; MAXQ = d.maxQuestions || 5;
+        setDirty(false); render(); return;
+      } catch (e) { Feud.toast("Can't reach the game server - is it running?", true); await Feud.sleep(2000); }
+    }
+  }
+  $("btnSave").addEventListener("click", async function () {
+    for (var ti = 0; ti < K.teams.length; ti++) {
+      var t = K.teams[ti];
+      if (!String(t.name || "").trim()) return Feud.toast("Team " + (ti + 1) + " needs a name", true);
+      if (!t.questions.length) return Feud.toast(t.name + " needs at least one question", true);
+      for (var qi = 0; qi < t.questions.length; qi++) {
+        var p = problems(t.questions[qi]);
+        if (p.length) return Feud.toast(t.name + " Q" + (qi + 1) + ": " + p[0], true);
+      }
+    }
+    var payload = { surveySize: int(K.surveySize), seconds: int(K.seconds), strikes: int(K.strikes), shuffle: K.shuffle !== false,
+      teams: K.teams.map(function (t) {
+        return { id: t.id, name: t.name, questions: t.questions.map(function (q) {
+          return { text: q.text, category: q.category, answers: q.answers.filter(function (a) { return String(a.text || "").trim(); })
+            .map(function (a) { return { text: a.text, votes: int(a.votes), accept: a.accept || "" }; }) };
+        }) };
+      }) };
+    try {
+      var r = await fetch("/api/key", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin, key: payload }) });
+      var d = await r.json();
+      if (!r.ok) return Feud.toast(d.error || "Couldn't save", true);
+      K = d.key; setDirty(false); render(); Feud.toast("Saved ✓ " + K.teams.length + " teams");
+    } catch (e) { Feud.toast("Couldn't reach the server - not saved", true); }
+  });
+  $("btnAddTeam").addEventListener("click", function () {
+    K.teams.push({ id: null, name: "Team " + (K.teams.length + 1), questions: [{ text: "", category: "", answers: [{ text: "", votes: 1 }, { text: "", votes: 1 }] }] });
+    setDirty(true); render();
+  });
+
+  // ---- paste
+  function parse(text) {
+    var teams = [], team = null, errs = [];
+    text.replace(/\r/g, "").split(/\n\s*\n/).forEach(function (block) {
+      var lines = block.split("\n").map(function (l) { return l.trim(); }).filter(Boolean), q = null, cat = "";
+      lines.forEach(function (line) {
+        var m;
+        if ((m = line.match(/^team\s*[:\-]\s*(.+)$/i))) { team = { id: null, name: m[1], questions: [] }; teams.push(team); return; }
+        if ((m = line.match(/^category\s*[:\-]\s*(.+)$/i))) { cat = m[1]; if (q) q.category = cat; return; }
+        if (!q) {
+          if (!team) { team = { id: null, name: "Team " + (teams.length + 1), questions: [] }; teams.push(team); }
+          q = { text: line.replace(/^(q(uestion)?\s*\d*\s*[:.)\-]|\d+\s*[.)])\s*/i, ""), category: cat, answers: [] };
+          team.questions.push(q); return;
+        }
+        line = line.replace(/^([-*•☐]|\d+\s*[.)])\s+/, "");
+        var acc = "", am = line.match(/\[([^\]]*)\]/);
+        if (am) { acc = am[1].trim(); line = line.replace(am[0], " ").replace(/\s+/g, " ").trim(); }
+        m = line.match(/^(.*?)\s*\(\s*(\d+)\s*\)\s*$/) || line.match(/^(.*?)\s*(?:[-–—:|=,\t]\s*)?(\d+)\s*(?:votes?|people)?\s*$/i);
+        if (m && m[1].trim()) q.answers.push({ text: m[1].replace(/[-–—:|=,]\s*$/, "").trim(), votes: int(m[2]), accept: acc });
+        else { q.answers.push({ text: line, votes: 0, accept: acc }); errs.push('"' + line + '" has no vote count'); }
+      });
+      if (q) rank(q);
+    });
+    return { teams: teams, errors: errs };
+  }
+  function doPaste(replace) {
+    var r = parse($("pasteText").value);
+    if (!r.teams.length) { $("pasteErr").textContent = "Nothing found."; return; }
+    if (replace && !confirm("Replace all " + K.teams.length + " teams with " + r.teams.length + " pasted team(s)?")) return;
+    K.teams = replace ? r.teams : K.teams.concat(r.teams);
+    setDirty(true); render(); $("pastePanel").hidden = true; $("pasteText").value = "";
+    Feud.toast("Loaded " + r.teams.length + " team(s). Check the ⚠ notes, then Save.");
+  }
+  $("btnPaste").addEventListener("click", function () { $("pastePanel").hidden = !$("pastePanel").hidden; });
+  $("pasteCancel").addEventListener("click", function () { $("pastePanel").hidden = true; });
+  $("pasteAdd").addEventListener("click", function () { doPaste(false); });
+  $("pasteReplace").addEventListener("click", function () { doPaste(true); });
+  $("pasteText").addEventListener("input", function () {
+    var r = parse($("pasteText").value), nq = r.teams.reduce(function (s, t) { return s + t.questions.length; }, 0);
+    $("pasteErr").textContent = r.teams.length ? "Found " + r.teams.length + " team(s), " + nq + " question(s)" + (r.errors.length ? " · ⚠ " + r.errors.slice(0, 2).join("; ") : "") : "";
+  });
+
+  // ---- JSON
+  $("btnExport").addEventListener("click", function () {
+    var blob = new Blob([JSON.stringify(K, null, 2)], { type: "application/json" });
+    var a = el("a"); a.href = URL.createObjectURL(blob); a.download = "feud-answer-key.json";
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  $("btnImport").addEventListener("click", function () { $("file").click(); });
+  $("file").addEventListener("change", function () {
+    var f = this.files[0]; if (!f) return;
+    f.text().then(function (txt) {
+      var d = JSON.parse(txt);
+      if (!d || !Array.isArray(d.teams)) throw new Error("this isn't an answer-key export (no teams list)");
+      if (!confirm("Replace the current answer key with this file?")) return;
+      d.teams.forEach(function (t, i) {
+        if (!t || typeof t !== "object" || !Array.isArray(t.questions)) throw new Error("team " + (i + 1) + " has no questions list");
+        t.name = String(t.name == null ? "" : t.name);
+        t.questions.forEach(function (q, j) {
+          if (!q || typeof q !== "object" || !Array.isArray(q.answers)) throw new Error("team " + (i + 1) + " question " + (j + 1) + " has no answers list");
+          q.answers.forEach(function (a) { if (!a || typeof a !== "object") throw new Error("team " + (i + 1) + " question " + (j + 1) + " has a bad answer"); });
+        });
+      });
+      var nk = { surveySize: d.surveySize || K.surveySize, seconds: d.seconds || K.seconds, strikes: d.strikes || K.strikes, shuffle: d.shuffle !== false, teams: d.teams };
+      nk.teams.forEach(function (t) { t.questions.forEach(rank); });
+      K = nk;
+      setDirty(true); render(); Feud.toast("Imported. Press Save.");
+    }).catch(function (e) { Feud.toast("Couldn't read that file: " + e.message, true); });
+    this.value = "";
+  });
+
+  load();
+})();
+</script>
+</body>
+</html>

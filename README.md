@@ -1,0 +1,104 @@
+# Sasha's Family Is Feuding 👑
+**Movie Room Station · Sasha's Sweet 16 · black, purple & gold**
+
+A Family Feud–style station. **Each team plays alone**: **7 random questions** (at least 3 about Sasha), a **60-second clock** per question, **3 strikes**. Their total **points** go on the leaderboard, and the highest score wins. Questions come from the *Family Knows Best Director Guide* survey.
+
+| Screen | Device | Address |
+|---|---|---|
+| **Game board** | TV in the movie room (Mac browser, full screen) | `http://localhost:8765` |
+| **Connect your phone** | The Mac only (QR code setup) | `http://localhost:8765/setup` |
+| **Host controls** | The station host's phone | Scan the QR code (or `http://<mac-wifi-ip>:8765/host?pin=####`; iPhones can also use `http://<mac-name>.local:8765/...`) |
+| **Answer-key editor** | Laptop, before the party | `http://localhost:8765/editor?pin=####` |
+
+Terminal prints the exact addresses and the 4-digit PIN when the game starts. Everything runs on your Wi-Fi only: no internet, accounts or installs beyond Python 3, which comes with macOS.
+
+---
+
+## Start it (about 2 minutes)
+1. Double-click **`START_GAME.command`**. The first time, right-click it and choose **Open → Open**. If the Mac asks about incoming connections for Python, click **Allow**.
+2. The Mac opens the **Connect your phone** page. On the host phone (iPhone or Android), open the **Camera**, point it at the big QR code and tap the link. The host controls open **already unlocked**, and the Mac shows **✓ Phone connected**.
+   - The big code uses the Mac's Wi-Fi address. If it doesn't open, reload the setup page. On iPhone, you can also scan the **smaller backup code**, which uses the Mac's `.local` name.
+   - On iPhone, open the backup link in Safari and tap **Share → Add to Home Screen**. Next time, just tap the **Feud Host** icon.
+3. Click **Open the TV board →**. Press **F** for full screen and **click once** for sound.
+4. Keep the Terminal window open all party. **Control+C** stops the game.
+
+The connect page and the PIN only open **on the Mac itself**; guests' phones get "only opens on the Mac". It also has a **Print the day-of checklist** button. The printout has no QR code or PIN on it.
+
+**If the phone won't connect:** make sure it's on the **same Wi-Fi** as the Mac and that you clicked **Allow**. On guest or venue Wi-Fi, turn on the iPhone's **Personal Hotspot**, join the Mac to it, and reload the connect page; new codes appear.
+
+---
+
+## Test it on your Mac + iPhone (5 minutes, before the party)
+1. **Mac:** open Terminal and run `cd ~/Downloads/SashasFamilyIsFeuding && python3 -m unittest discover -s tests`. The test run should end with **OK**.
+2. **Mac:** double-click **`START_GAME.command`** (first time: right-click → **Open → Open**, then **Allow** incoming connections for Python). Terminal prints the PIN and addresses, and the **Connect your phone** page opens at `http://localhost:8765/setup`.
+3. **iPhone:** join the **same Wi-Fi** as the Mac, open **Camera**, scan the big QR code, tap the link. The host controls open, and the Mac shows **✓ Phone connected**.
+4. **Mac:** click **Open the TV board →**. **iPhone:** tap **Start ▶** on any team, start the clock, tap an answer and a strike. The board should flip the answer and show the X within a second.
+5. **Clean up:** press **Control+C** in Terminal, then run `python3 server.py --reset` so the test scores don't carry into the party.
+
+**Troubleshooting**
+- *"Address already in use"*: another copy is still running. Close the other Terminal window, or run on another port with `FEUD_PORT=8766 python3 server.py`.
+- *QR opens but the page won't load*: reload the connect page (the Wi-Fi address may have changed) and check you clicked **Allow** (System Settings → Network → Firewall). On an iPhone you can also scan the small backup code, which uses the Mac's `.local` name. Android can't open `.local` names, so the big code uses the Wi-Fi address.
+- *`START_GAME.command` won't open*: run `chmod +x START_GAME.command` in Terminal, then right-click → **Open**.
+
+---
+
+## Running the station (host phone)
+
+**Between teams** the TV shows the leaderboard. The phone lists every team with a **Start ▶** button.
+
+| Step | What you do | What the TV shows |
+|---|---|---|
+| 1. Team arrives | Tap **Start ▶** next to their name | "Now playing" banner, Q1 with a **READY** clock |
+| 2. Read the question | Read it aloud and say *"There are N answers on the board"* | Question and numbered panels |
+| 3. Go | Tap **▶ Start 60-second clock** | Gold countdown ring, red for the last 10 s with ticks |
+| 4. Guesses | Tap each **correct answer** (it flips and dings). Tap **✕ Strike** for a wrong one. A repeat of an answer already found is not a strike, so just ignore it. | Answer with its points, score climbs with a "+N" pop, big red X on strikes |
+| 5. Question ends | Happens by itself at **3 strikes**, **0:00**, or **all answers found** (or tap **End question**) | "Time's up!" / "Three strikes!" / "Board cleared!" |
+| 6. Wrap up | **Reveal the rest** (for fun, no points), then **Next question →** | Missed answers shown dimmed |
+| 7. After the last question | **Final score →** reveals it on the TV. Copy the breakdown onto the traveling scorecard, then tap **Done** | Big score, points per question, current rank, then the leaderboard |
+
+**Handy controls**
+- **⏸ Pause / ▶ Resume** for disputes.
+- **Undo** steps back one tap (an answer, a strike, end question…). If you undo while the clock was running, it comes back **paused**; tap Resume.
+- **Answer given right at the buzzer?** After time's up, tap it. The phone asks *"Did they say it before time ran out?"*: OK counts it, Cancel just shows it.
+- **Team options → Stop team** throws away a run in progress (for example, the team has to leave).
+- **Results & Setup → Reset** next to a finished team lets them replay. **New game** clears every score.
+- On a laptop: **Space** start/pause, **1–8** answer, **X** strike, **Z** undo.
+
+## Questions and scoring
+- All questions in the answer key form **one shared pool** (the team headings in the editor are just for organising). When a team starts, it draws **7 random questions in random order, at least 3 about Sasha** (category or question mentions Sasha, so the Blaze question counts). Questions no team has played yet come first, so **every question gets used**; after that, rounds can repeat questions. **New game** starts the pool over.
+- Points work like the TV show's "we surveyed 100 people": the 22-person survey is **scaled to 100**, so an answer is worth votes ÷ 22 × 100 points, rounded (Cranberry sauce, 5 of 22 → **23 points**). A team's score is the **total points** it finds. Because rounds are random, teams can have different maximums; the host phone and final screen show "points of possible".
+- The TV board plays the bundled clips for team intros, question transitions, clock starts, answer reveals, strikes, timeouts, cleared boards, and final scores. Open **Settings** on the TV board to play or stop any of the 14 clips manually.
+- **Ties share a rank.**
+- Unrevealed answers are never sent to the TV, and the TV never shows another team's questions.
+- On the host phone, unfound answers start **blurred** so nearby players can't peek. Tap **👁 Show answers** to read them; the phone remembers the choice. Tapping a blurred answer only un-blurs the list, it never scores.
+
+## The answer key
+Pre-loaded: 24 survey questions (6 about Sasha or Blaze): the 15 from the Director Guide plus 9 more from the same survey. 22 people surveyed, single-vote answers excluded. Questions are stored under the team headings only for organising.
+
+Open the **Answer-key editor** to change anything:
+- Survey size, seconds per question, and strikes.
+- Team names. Add, remove or reorder teams and their questions (up to 5 questions per team, 8 answers per question).
+- Answers and vote counts. Answers **rank themselves** by votes, and each shows how many **points** it's worth.
+- **"Also accept"** wordings for each answer. Only the host sees these.
+- **Paste** a whole key (format shown in the editor, starting each team with `Team:`), and **Export/Import JSON** to back it up.
+- Press **Save**. A team already playing keeps the version it started with.
+
+## Paper backup
+If anything fails, switch to the printed answer sheets. The host phone always shows **points found** and **strikes** for the current question, and the final screen lists points per question, so you can transfer mid-game as the guide describes.
+
+## Does progress survive a restart?
+**Yes.** Every tap is saved to `data/game_state.json`. Restart and the station picks up exactly where it was, including finished scores and the team in progress. To clear all scores, use **New game** or run `python3 server.py --reset`. The answer key is never touched by a reset.
+
+## Buzzers (optional)
+Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results & Setup → Buzzers** can learn them, and pressing one shows a fun "LEFT buzzer works ✓" on the TV.
+
+## Files
+| Path | What it is |
+|---|---|
+| `START_GAME.command` | Mac double-click launcher |
+| `server.py` | Local web server and clock (Python 3 standard library only) |
+| `engine.py` | All game rules and scoring |
+| `public/` | `board.html`, `host.html`, `editor.html`, `setup.html`, `theme.css`, `client.js`, `icon.png` |
+| `public/qrcode.js` | QR code generator by Kazuhiko Arase (MIT license, included so it works offline) |
+| `data/answer_key.json` | Teams, questions, answers and votes |
+| `tests/test_engine.py` | Rule tests: `python3 -m unittest discover -s tests` |

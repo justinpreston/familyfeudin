@@ -1,0 +1,60 @@
+/* Sasha's Family Is Feuding - shared theme: black, purple & gold */
+:root{
+  --black:#050407; --ink:#0c0910; --panel:#15101d; --line:#2a2135;
+  --plum-950:#12061f; --plum-900:#1c0b33; --plum-800:#2a1050; --plum-700:#3b1470; --plum-600:#4c1d95;
+  --plum-500:#6d28d9; --plum-400:#8b5cf6; --plum-300:#c4b5fd; --plum-200:#ddd6fe;
+  --gold-100:#fff6d6; --gold-200:#fdeaa8; --gold-300:#fcd96b; --gold-400:#f5c542; --gold-500:#d4a017;
+  --gold-600:#a97c0c; --gold-700:#6e4f05;
+  --text:#f6f1ff; --muted:#a99cc0;
+  --red:#ef233c; --green:#34d399; --amber:#fbbf24;
+  --gold-grad:linear-gradient(180deg,#fff6d6 0%,#fcd96b 30%,#f5c542 55%,#d4a017 80%,#8a6508 100%);
+  --gold-btn:linear-gradient(180deg,#fde68a,#f5c542 55%,#d4a017);
+  --plum-grad:linear-gradient(180deg,#4c1d95,#2a1050);
+  --font:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
+  --font-display:"Avenir Next Condensed","Avenir Next",-apple-system,BlinkMacSystemFont,"Arial Narrow","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--text);font-family:var(--font);background:var(--black);-webkit-font-smoothing:antialiased}
+button,select,input,textarea{font:inherit;color:inherit}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Buttons used by host + editor */
+.btn{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
+  min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid #3b2a52;background:#1b1325;color:var(--text);
+  font-weight:800;font-size:15px;line-height:1.15;cursor:pointer;text-align:center;transition:filter .12s,transform .08s}
+.btn small{font-size:11px;font-weight:700;opacity:.8}
+.btn:active:not(:disabled){transform:scale(.97);filter:brightness(1.15)}
+.btn:disabled{opacity:.35;cursor:not-allowed;filter:saturate(.3)}
+.btn.gold{background:var(--gold-btn);border-color:#fff1b8;color:#1a1005}
+.btn.plum{background:var(--plum-grad);border-color:var(--plum-400);color:#fff}
+.btn.red{background:linear-gradient(180deg,#ff5a6e,#c1121f);border-color:#ffb3bd;color:#fff}
+.btn.ghost{background:transparent;border-color:#3b2a52;color:var(--plum-200)}
+.btn.busy{opacity:.6}
+.btn.pulse{animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.6)}50%{box-shadow:0 0 0 8px rgba(245,197,66,0)}}
+
+.conn{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.conn .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.conn.ok .dot{background:var(--green);box-shadow:0 0 8px var(--green)}
+.conn.ok{color:#bdf5dc}.conn.bad{color:#ffd99a}
+.conn.bad .dot{animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+
+#toast{pointer-events:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);z-index:100;max-width:92vw;
+  transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:all .25s;
+  background:#120c1a;border:1.5px solid var(--gold-400);color:var(--gold-100);padding:11px 16px;border-radius:12px;
+  font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
+#toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+#toast.err{border-color:var(--red);color:#ffd0d6}
+
+.pin-gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(5,4,7,.97)}
+.pin-gate form{width:100%;max-width:340px;text-align:center}
+.pin-gate h1{margin:0 0 6px;font-size:26px}
+.pin-gate p{color:var(--muted);font-size:14px;line-height:1.45}
+.pin-gate input{width:100%;text-align:center;font-size:32px;letter-spacing:.4em;font-weight:900;padding:12px;border-radius:12px;
+  border:2px solid var(--gold-400);background:var(--panel);margin:10px 0}
+.pin-gate .err{color:#ffb3bd;min-height:20px;font-size:14px;font-weight:700}

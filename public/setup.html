@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Connect your phone · Sasha's Family Is Feuding</title>
+<link rel="stylesheet" href="/static/theme.css">
+<style>
+body{min-height:100vh;background:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(109,40,217,.5),transparent 70%) fixed,#050407}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 24px 40px}
+header{text-align:center}
+header small{display:block;font-size:13px;font-weight:800;letter-spacing:.45em;color:var(--plum-300);text-transform:uppercase}
+header h1{margin:6px 0 4px;font-family:var(--font-display);font-size:38px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+header p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:24px}
+.card{border-radius:20px;padding:22px;background:linear-gradient(180deg,#140e1d,#0c0912);border:1.5px solid #2a2135}
+.card.hero{border-color:var(--gold-500);background:linear-gradient(180deg,#24103f,#0e0818);text-align:center}
+.step{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-400)}
+.step b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold-btn);color:#1a1005;letter-spacing:0}
+h2{margin:8px 0 6px;font-size:24px}
+.qr{display:inline-block;margin:14px auto 6px;padding:18px;border-radius:18px;background:#fff;box-shadow:0 0 0 6px rgba(245,197,66,.55),0 0 40px rgba(245,197,66,.35)}
+.qr svg{display:block;width:240px;height:240px}
+.qr.small svg{width:120px;height:120px}
+.qr.small{padding:10px;box-shadow:0 0 0 3px rgba(139,92,246,.5)}
+.how{font-size:17px;font-weight:700;line-height:1.5;color:var(--plum-100,#ede9fe);margin:10px 0 0}
+.how b{color:var(--gold-300)}
+.url{display:block;margin-top:8px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px;color:var(--plum-200);word-break:break-all}
+.status{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:12px 16px;border-radius:14px;font-weight:900;font-size:17px;
+  background:#0c0912;border:1.5px solid #3b2a52;color:#ffd99a}
+.status .dot{width:12px;height:12px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);animation:blink 1s infinite}
+.status.ok{border-color:var(--green);color:#bdf5dc}.status.ok .dot{background:var(--green);box-shadow:0 0 10px var(--green);animation:none}
+@keyframes blink{50%{opacity:.25}}
+.alt{display:flex;gap:16px;align-items:center;text-align:left;margin-top:16px;padding-top:16px;border-top:1px solid #2a2135}
+.alt .qr{margin:0;flex:none}
+.alt p{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.alt p b{color:var(--plum-200)}
+.pin{font-family:var(--font-display);font-size:30px;font-weight:900;letter-spacing:.3em;color:var(--gold-300)}
+ol{margin:10px 0 0;padding-left:22px;line-height:1.6;font-size:15.5px;color:var(--plum-200)}
+ol b{color:#fff}
+.btn.go{width:100%;min-height:64px;font-size:20px;margin-top:14px}
+.tips{margin-top:20px}
+.tips h3{margin:0 0 6px;font-size:17px}
+.tips table{width:100%;border-collapse:collapse;font-size:14px}
+.tips td{padding:9px 8px;border-top:1px solid #2a2135;vertical-align:top;color:var(--plum-200)}
+.tips td:first-child{color:#fff;font-weight:800;width:38%}
+.print{margin-top:10px}
+#card{display:none}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff;color:#000}
+  .wrap > *:not(#card){display:none!important}
+  #card{display:block;color:#000;font-family:-apple-system,Helvetica,Arial,sans-serif}
+  #card h1{font-size:26px;margin:0 0 4px}#card h2{font-size:17px;margin:18px 0 6px}
+  #card li,#card p{font-size:14px;line-height:1.5}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <small>✦ Sasha's Sweet 16 · Movie Room ✦</small>
+    <h1 class="gold-text">Sasha's Family Is Feuding</h1>
+    <p>This page is only on the Mac — it's your private setup screen. The TV board comes next.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card hero">
+      <div class="step"><b>1</b>Connect the host phone</div>
+      <h2>Scan with the phone camera</h2>
+      <div class="qr" id="qrMain"></div>
+      <p class="how">Open the <b>Camera</b> (iPhone or Android), point it at the code, tap the <b>link</b> that pops up.<br>The host controls open — already unlocked.</p>
+      <span class="url" id="urlMain"></span>
+      <div class="status" id="status"><span class="dot"></span><span id="statusTxt">Waiting for the phone…</span></div>
+      <div class="alt" id="altBox" hidden>
+        <div class="qr small" id="qrAlt"></div>
+        <p><b>iPhone backup.</b> Uses the Mac's name, which stays the same if the Wi-Fi address changes, so it's nice for a Home Screen icon. <b>iPhone only</b> — Android phones can't open it.<span class="url" id="urlAlt"></span></p>
+      </div>
+    </section>
+
+    <div>
+      <section class="card">
+        <div class="step"><b>2</b>Save it on the phone</div>
+        <ol>
+          <li><b>iPhone:</b> in Safari tap <b>Share</b> (square with arrow) → <b>Add to Home Screen</b>.<br><b>Android:</b> in Chrome tap <b>⋮</b> → <b>Add to Home screen</b>.</li>
+          <li>Next time just tap the <b>Feud Host</b> icon.</li>
+          <li>Stop the screen locking for the party: iPhone <b>Settings → Display → Auto-Lock → Never</b>; Android <b>Settings → Display → Screen timeout</b> (longest).</li>
+        </ol>
+        <p class="muted" style="margin:12px 0 0">Host PIN (if the phone ever asks): <span class="pin" id="pin">····</span></p>
+      </section>
+
+      <section class="card" style="margin-top:20px">
+        <div class="step"><b>3</b>Put the board on the TV</div>
+        <ol>
+          <li>Connect the Mac to the TV (HDMI / AirPlay).</li>
+          <li>Open the board, press <b>F</b> for full screen, <b>click once</b> for sound.</li>
+        </ol>
+        <a class="btn gold go" href="/">Open the TV board →</a>
+        <p class="muted" style="margin:10px 0 0" id="gameInfo"></p>
+      </section>
+    </div>
+  </div>
+
+  <section class="card tips">
+    <h3>If the phone won't connect</h3>
+    <table>
+      <tr><td>Status stays “Waiting…”</td><td>Is the phone on the <b>same Wi-Fi</b> as this Mac (not cellular)? Did you click <b>Allow</b> when the Mac asked about incoming connections for Python? (System Settings → Network → Firewall → Options.)</td></tr>
+      <tr><td>Guest / venue Wi-Fi</td><td>These often block devices from seeing each other. Turn on the iPhone's <b>Personal Hotspot</b>, join this Mac to it, then reload this page — new codes appear.</td></tr>
+      <tr><td>Big code won't open</td><td>Reload this page (the Wi-Fi address may have changed). On an iPhone you can also try the <b>small backup code</b>.</td></tr>
+    </table>
+    <button class="btn ghost print" id="btnPrint">🖨 Print the day-of checklist</button>
+  </section>
+
+  <!-- printed only -->
+  <div id="card">
+    <h1>Sasha's Family Is Feuding — Day-of checklist</h1>
+    <p>Movie room station · one team at a time · random questions · timed rounds · strikes · score in points</p>
+    <h2>Before guests arrive</h2>
+    <ol>
+      <li>Mac plugged in, connected to the TV, Wi-Fi on. Display sleep set to Never.</li>
+      <li>Double-click START_GAME.command. Leave the Terminal window open all night.</li>
+      <li>On the setup page, scan the QR code with the host phone (or tap the Feud Host icon).</li>
+      <li>Open the TV board, press F (full screen), click once (sound).</li>
+      <li>Host phone → Results &amp; Setup → New game, so every score starts at 0.</li>
+      <li>Have the printed answer sheets, a pen and the scorecards nearby as backup.</li>
+    </ol>
+    <h2>For each team</h2>
+    <ol>
+      <li>Tap Start next to the team. Read the question and say how many answers are on the board.</li>
+      <li>Tap Start clock. Tap each correct answer; tap ✕ for wrong ones. A repeat is not a strike.</li>
+      <li>When the question ends: Reveal the rest → Next question.</li>
+      <li>After the last question: Final score → copy votes onto the scorecard → Done.</li>
+    </ol>
+    <h2>If something goes wrong</h2>
+    <ol>
+      <li>Wrong tap: Undo (if the clock was running it comes back paused — tap Resume).</li>
+      <li>Answer said right at the buzzer: tap it after time's up and choose OK to count it.</li>
+      <li>Phone lost connection: wait a few seconds — it reconnects by itself.</li>
+      <li>Terminal window closed: double-click START_GAME.command again. Scores are kept.</li>
+      <li>Total failure: switch to the paper answer sheets; carry over votes found so far.</li>
+    </ol>
+  </div>
+</div>
+
+<script src="/static/client.js"></script>
+<script src="/static/qrcode.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = Feud.$, shown = "";
+
+  // Draw a QR code as crisp SVG (dark purple on white so every phone camera reads it).
+  function drawQR(box, text) {
+    var qr = qrcode(0, "M");
+    qr.addData(text);
+    qr.make();
+    var n = qr.getModuleCount(), quiet = 2, size = n + quiet * 2, path = "";
+    for (var r = 0; r < n; r++) for (var c = 0; c < n; c++)
+      if (qr.isDark(r, c)) path += "M" + (c + quiet) + " " + (r + quiet) + "h1v1h-1z";
+    box.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + " " + size +
+      '" shape-rendering="crispEdges" role="img" aria-label="QR code for the host controls"><rect width="100%" height="100%" fill="#fff"/><path fill="#12061f" d="' + path + '"/></svg>';
+    box.dataset.text = text;
+  }
+
+  async function refresh() {
+    try {
+      var r = await fetch("/api/connect", { cache: "no-store" });
+      if (!r.ok) throw new Error(r.status === 403 ? "This page only works on the Mac running the game." : "HTTP " + r.status);
+      var d = await r.json();
+      // The Wi-Fi address works on every phone, so it's the main code. Android can't open
+      // ".local" names, so the Mac-name link is only an iPhone backup.
+      var byName = d.links.filter(function (l) { return l.kind === "name"; })[0];
+      var byIp = d.links.filter(function (l) { return l.kind === "ip"; })[0];
+      var main = byIp || byName, alt = byName && byIp ? byName : null;
+      var key = (main && main.url) + "|" + (alt && alt.url);
+      if (key !== shown) {
+        shown = key;
+        if (main) { drawQR($("qrMain"), main.url); $("urlMain").textContent = main.url; }
+        else { $("qrMain").textContent = "Couldn't find this Mac's network address — check Wi-Fi."; $("urlMain").textContent = ""; }
+        if (main && main.kind === "name") $("urlMain").textContent += "  (Android phones can't open .local links. Connect to Wi-Fi and reload this page.)";
+        $("altBox").hidden = !alt;
+        if (alt) { drawQR($("qrAlt"), alt.url); $("urlAlt").textContent = alt.url; }
+      }
+      $("pin").textContent = d.pin;
+      $("gameInfo").textContent = d.teams + " teams in the answer key · " + d.played + " played so far";
+      var ok = d.phoneSecondsAgo !== null && d.phoneSecondsAgo <= 12;
+      $("status").className = "status" + (ok ? " ok" : "");
+      $("statusTxt").textContent = ok ? "✓ Phone connected — you're good to go!" : (d.phoneSecondsAgo !== null ? "Phone not connected right now…" : "Waiting for the phone…");
+    } catch (e) {
+      $("status").className = "status";
+      $("statusTxt").textContent = e.message && e.message.indexOf("only works") >= 0 ? e.message : "Game server not reachable — is the Terminal window still open?";
+    }
+  }
+  $("btnPrint").addEventListener("click", function () { window.print(); });
+  refresh();
+  setInterval(refresh, 1500);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+data/game_state.json
+data/host_pin.txt
+data/*.tmp
+__pycache__/
+data/buzzers.json
+.DS_Store
