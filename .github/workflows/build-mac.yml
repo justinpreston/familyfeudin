@@ -7,36 +7,77 @@ on:
   pull_request:
     paths:
       - build_mac.sh
-      - server.py
       - launcher.py
+      - server.py
+      - packaging/macos/**
       - .github/workflows/build-mac.yml
 
 permissions:
-  contents: write  # only used to attach the zip to a release on tag pushes
+  contents: write  # only used to attach the files to a release on tag pushes
 
 jobs:
   build:
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     env:
       PY_VERSION: "3.12.8"
+      # Developer ID signing + notarization switch on when these repository secrets exist.
+      # See "Signing and notarizing the Mac app" in README.md.
+      MACOS_CERT_P12_BASE64: ${{ secrets.MACOS_CERT_P12_BASE64 }}
+      MACOS_CERT_PASSWORD: ${{ secrets.MACOS_CERT_PASSWORD }}
+      NOTARY_KEY_P8_BASE64: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
+      NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+      NOTARY_ISSUER: ${{ secrets.NOTARY_ISSUER }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0  # tags give the app its version number
 
       # python.org's installer is "universal2", so the app runs on Apple Silicon and Intel Macs.
       - name: Install universal2 Python
         run: |
-          curl -fsSLo python.pkg "https://www.python.org/ftp/python/${PY_VERSION}/python-${PY_VERSION}-macos11.pkg"
-          sudo installer -pkg python.pkg -target /
+          curl -fsSLo "$RUNNER_TEMP/python.pkg" "https://www.python.org/ftp/python/${PY_VERSION}/python-${PY_VERSION}-macos11.pkg"
+          sudo installer -pkg "$RUNNER_TEMP/python.pkg" -target /
           echo "PYTHON=/Library/Frameworks/Python.framework/Versions/${PY_VERSION%.*}/bin/python3" >> "$GITHUB_ENV"
 
-      - name: Build (runs the tests first)
-        run: ./build_mac.sh
-
-      - name: Smoke test the packaged app
+      - name: Import Developer ID certificate
+        if: env.MACOS_CERT_P12_BASE64 != ''
         run: |
-          BIN="dist/Family Feudin.app/Contents/MacOS/Family Feudin"
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD=$(openssl rand -hex 24)
+          echo "$MACOS_CERT_P12_BASE64" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/cert.p12" -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/cert.p12"
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)
+          test -n "$IDENTITY" || { echo "No Developer ID Application identity in the certificate"; exit 1; }
+          echo "SIGN_IDENTITY=$IDENTITY" >> "$GITHUB_ENV"
+
+      - name: Prepare notarization key
+        if: env.NOTARY_KEY_P8_BASE64 != ''
+        run: |
+          echo "$NOTARY_KEY_P8_BASE64" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          echo "NOTARY_KEY_PATH=$RUNNER_TEMP/notary.p8" >> "$GITHUB_ENV"
+
+      - name: Build, sign and package (runs the tests first)
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then export APP_VERSION="${GITHUB_REF_NAME#v}"; fi
+          BUILD_NUMBER="$GITHUB_RUN_NUMBER" ./build_mac.sh
+
+      - name: Check the packaged app
+        run: |
+          APP="dist/Family Feudin.app"
+          BIN="$APP/Contents/MacOS/Family Feudin"
           lipo -archs "$BIN" | grep -q "x86_64 arm64"
+          codesign --verify --deep --strict "$APP"
+          codesign -dv "$APP" 2>&1 | grep -q "flags=.*runtime"
+          plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist"
+          plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist"
+          hdiutil verify dist/FamilyFeudin-Mac.dmg
           FEUD_PORT=8799 "$BIN" &
           PID=$!
           for i in $(seq 1 30); do curl -fsS http://localhost:8799/ -o /dev/null && break; sleep 1; done
@@ -46,15 +87,23 @@ jobs:
           cat "$HOME/Library/Logs/Family Feudin/launcher.log" || true
           test -f "$HOME/Library/Application Support/Family Feudin/answer_key.json"
 
+      - name: Remove signing material
+        if: always()
+        run: |
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/notary.p8"
+
       - uses: actions/upload-artifact@v4
         with:
           name: FamilyFeudin-Mac
-          path: dist/FamilyFeudin-Mac.zip
+          path: |
+            dist/FamilyFeudin-Mac.dmg
+            dist/FamilyFeudin-Mac.zip
 
       - name: Attach to release
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "$GITHUB_REF_NAME" dist/FamilyFeudin-Mac.zip --clobber \
-            || gh release create "$GITHUB_REF_NAME" dist/FamilyFeudin-Mac.zip --title "Family Feudin' $GITHUB_REF_NAME"
+          gh release upload "$GITHUB_REF_NAME" dist/FamilyFeudin-Mac.dmg dist/FamilyFeudin-Mac.zip --clobber \
+            || gh release create "$GITHUB_REF_NAME" dist/FamilyFeudin-Mac.dmg dist/FamilyFeudin-Mac.zip --title "Family Feudin' $GITHUB_REF_NAME"
