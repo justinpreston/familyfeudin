@@ -8,7 +8,7 @@
 #
 # Optional environment:
 #   PYTHON               interpreter; a python.org "universal2" Python makes an Apple Silicon + Intel app
-#   APP_VERSION          e.g. 1.2.0 (default: latest v* git tag, else 1.0.0)
+#   APP_VERSION          e.g. 1.2.0 (default: highest v* git tag, else 1.0.0)
 #   BUILD_NUMBER         CFBundleVersion (default: 1)
 #   SIGN_IDENTITY        "Developer ID Application: Name (TEAMID)". Unset = ad-hoc signature, which runs
 #                        on this Mac but makes other Macs show the "Open Anyway" warning.
@@ -27,7 +27,7 @@ DMG="$DIST/FamilyFeudin-Mac.dmg"
 ZIP="$DIST/FamilyFeudin-Mac.zip"
 
 if [ -z "${APP_VERSION:-}" ]; then
-  APP_VERSION=$(git describe --tags --abbrev=0 --match 'v[0-9]*' 2>/dev/null | sed 's/^v//' || true)
+  APP_VERSION=$(git tag --list 'v[0-9]*' --sort=-v:refname 2>/dev/null | head -1 | sed 's/^v//' || true)
   APP_VERSION="${APP_VERSION:-1.0.0}"
 fi
 BUILD_NUMBER="${BUILD_NUMBER:-1}"
