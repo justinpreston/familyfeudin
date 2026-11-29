@@ -103,7 +103,9 @@ plutil -lint "$PLIST" >/dev/null
 if [ -n "$SIGN_IDENTITY" ]; then
   SIGN=(codesign --force --options runtime --timestamp --sign "$SIGN_IDENTITY")
 else
-  SIGN=(codesign --force --options runtime --sign -)
+  # No hardened runtime for ad-hoc: its library validation rejects the bundled Python dylibs,
+  # because ad-hoc signatures carry no Team ID, so the app would quit at launch.
+  SIGN=(codesign --force --sign -)
 fi
 while IFS= read -r -d '' f; do
   if file -b "$f" | grep -q "Mach-O"; then "${SIGN[@]}" "$f"; fi

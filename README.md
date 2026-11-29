@@ -110,7 +110,7 @@ Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results 
 - If the build was **not** signed (see below), macOS blocks it the first time: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
 
 ### Signing and notarizing the Mac app
-`build_mac.sh` follows Apple's guidance for apps distributed outside the Mac App Store: hardened runtime, every binary signed separately (no `--deep`), secure timestamps, notarization, and stapled tickets on the app and the DMG. Without credentials it falls back to an ad-hoc signature. That build runs, but other Macs show the security warning.
+`build_mac.sh` follows Apple's guidance for apps distributed outside the Mac App Store: hardened runtime, every binary signed separately (no `--deep`), secure timestamps, notarization, and stapled tickets on the app and the DMG. Without credentials it falls back to an ad-hoc signature without the hardened runtime (its library check would reject the bundled Python). That build runs, but other Macs show the security warning.
 
 To get builds that open with no warning, you need a paid [Apple Developer Program](https://developer.apple.com/programs/) membership. Add these five **repository secrets** (Settings → Secrets and variables → Actions):
 
