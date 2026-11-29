@@ -101,10 +101,40 @@ Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results 
 - Keep **Play Family Feudin** beside the `FamilyFeudin` folder when moving the package; the shortcut uses a relative path.
 - Saved games, the PIN and the answer key live in the `data` folder next to the `.exe`. Launcher logs are in `%LOCALAPPDATA%\SashasFamilyFeudin\logs`.
 
+## Mac app
+**Get it:** download `FamilyFeudin-Mac.dmg` from the GitHub release (or from the **Build Mac app** run under the repo's Actions tab), or build it yourself on a Mac with `./build_mac.sh`. It runs on Apple Silicon and Intel Macs with macOS 11 or later, and doesn't need Python.
+
+**Play:** open the DMG, drag **Family Feudin** onto **Applications**, then open it from Applications or Launchpad. The same launcher window as on Windows appears, with buttons for the TV board, phone setup and QR, host controls and the question editor. Keep it open while playing. Quit with the Quit button or Cmd+Q.
+- When macOS asks about incoming network connections or Local Network access, click **Allow** so the phone can connect.
+- Saved games, the PIN and the answer key live in `~/Library/Application Support/Family Feudin`. Launcher logs are in `~/Library/Logs/Family Feudin`.
+- If the build was **not** signed (see below), macOS blocks it the first time: open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+
+### Signing and notarizing the Mac app
+`build_mac.sh` follows Apple's guidance for apps distributed outside the Mac App Store: hardened runtime, every binary signed separately (no `--deep`), secure timestamps, notarization, and stapled tickets on the app and the DMG. Without credentials it falls back to an ad-hoc signature without the hardened runtime (its library check would reject the bundled Python). That build runs, but other Macs show the security warning.
+
+To get builds that open with no warning, you need a paid [Apple Developer Program](https://developer.apple.com/programs/) membership. Add these five **repository secrets** (Settings → Secrets and variables → Actions):
+
+| Secret | What it is |
+|---|---|
+| `MACOS_CERT_P12_BASE64` | Your **Developer ID Application** certificate and private key, exported from Keychain Access as a `.p12`, then `base64 -i cert.p12 \| pbcopy` |
+| `MACOS_CERT_PASSWORD` | The password you set when exporting the `.p12` |
+| `NOTARY_KEY_P8_BASE64` | An App Store Connect API key (Users and Access → Integrations → App Store Connect API, role **Developer**), `base64 -i AuthKey_XXXX.p8 \| pbcopy` |
+| `NOTARY_KEY_ID` | That key's Key ID |
+| `NOTARY_ISSUER` | The Issuer ID shown above the keys list |
+
+After that, every build is signed and notarized automatically. Pushing a tag such as `v1.1.0` makes a release with version 1.1.0 and attaches the DMG and zip to it. **Signing on your own Mac** (with Xcode signed in to your developer team): `./build_mac.sh` picks up the **Developer ID Application** certificate from your keychain automatically. If you don't have one yet, create it in Xcode → Settings → Accounts → Manage Certificates → **+** → Developer ID Application. To notarize too, save your credentials once with an [app-specific password](https://account.apple.com):
+```
+xcrun notarytool store-credentials familyfeudin --apple-id you@example.com --team-id YOURTEAMID
+NOTARY_PROFILE=familyfeudin ./build_mac.sh
+```
+The finished DMG in `dist/` then opens on any Mac with no warning.
+
 ## Files
 | Path | What it is |
 |---|---|
 | `START_GAME.command` | Mac double-click launcher |
+| `build_mac.sh` | Builds, signs and packages the Mac app (`dist/FamilyFeudin-Mac.dmg`); also run by GitHub Actions |
+| `packaging/macos/` | Mac code-signing entitlements |
 | `build_windows.ps1` | Builds the Windows app (`dist\FamilyFeudin-Windows.zip`) |
 | `server.py` | Local web server and clock (Python 3 standard library only) |
 | `engine.py` | All game rules and scoring |
