@@ -93,12 +93,13 @@ If anything fails, switch to the printed answer sheets. The host phone always sh
 Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results & Setup → Buzzers** can learn them, and pressing one shows a fun "LEFT buzzer works ✓" on the TV.
 
 ## Windows
-**Build** (on a Windows PC with Python 3): run `.\build_windows.ps1` in PowerShell. It runs the tests and creates `dist\FamilyFeudin-Windows.zip`.
+**Build** (on a Windows PC with Python 3): run `.\build_windows.ps1` in PowerShell. It runs the tests and creates `dist\FamilyFeudin-Windows.zip` with a desktop launcher and **Play Family Feudin** shortcut.
 
-**Play:** unzip the folder anywhere (e.g. Documents), open it and double-click **`FamilyFeudin.exe`**. The connect page opens in the browser; keep the black window open all party.
+**Play:** extract the complete ZIP folder and double-click **Play Family Feudin**. The launcher starts the game server without a terminal window and provides buttons for the TV board, phone QR setup, host controls and answer-key editor. Leave the launcher open while playing; **Quit** stops the server, and progress resumes next time.
 - Windows may say *"Windows protected your PC"* (the app isn't code-signed): click **More info → Run anyway**.
 - When Windows Firewall asks, allow **Private networks** so the phone can connect.
-- Saved games, the PIN and the answer key live in the `data` folder next to the `.exe`. Run `FamilyFeudin.exe --reset` from a terminal to clear scores.
+- Keep **Play Family Feudin** beside the `FamilyFeudin` folder when moving the package; the shortcut uses a relative path.
+- Saved games, the PIN and the answer key live in the `data` folder next to the `.exe`. Launcher logs are in `%LOCALAPPDATA%\SashasFamilyFeudin\logs`.
 
 ## Files
 | Path | What it is |
