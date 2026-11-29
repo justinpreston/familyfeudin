@@ -222,11 +222,14 @@ def view(role):
     return v
 
 
-def ticker():
+def ticker(stop_event=None):
     """Ends a question the moment its clock hits zero, even if nobody taps anything."""
     last_save = 0.0
     while True:
-        time.sleep(0.15)
+        if stop_event is None:
+            time.sleep(0.15)
+        elif stop_event.wait(0.15):
+            break
         with COND:
             if E.tick(STATE, now_ms()):
                 bump()
@@ -542,14 +545,25 @@ class QuietServer(ThreadingHTTPServer):
         super().handle_error(request, client_address)
 
 
-def main():
-    try:
-        server = QuietServer(("0.0.0.0", PORT), Handler)
-    except OSError as e:
-        print("\nCan't start on port %d (%s). Is the game already running in another window?\n" % (PORT, e))
-        _exit(1)
+def run_server(stop_event=None, on_ready=None, port=None):
+    stop_event = stop_event or threading.Event()
+    server = QuietServer(("0.0.0.0", PORT if port is None else port), Handler)
     server.daemon_threads = True
-    threading.Thread(target=ticker, daemon=True).start()
+    server.timeout = 0.25
+    threading.Thread(target=ticker, args=(stop_event,), daemon=True).start()
+    try:
+        if on_ready:
+            on_ready(server)
+        while not stop_event.is_set():
+            server.handle_request()
+    finally:
+        stop_event.set()
+        with COND:
+            COND.notify_all()
+        server.server_close()
+
+
+def main():
     ip = local_ip() or "YOUR-MAC-IP"
     bar = "=" * 66
     done = len(STATE["results"])
@@ -571,7 +585,10 @@ def main():
     if FROZEN and "--no-browser" not in sys.argv:
         threading.Timer(1.0, webbrowser.open, ["http://localhost:%d/setup" % PORT]).start()
     try:
-        server.serve_forever()
+        run_server()
+    except OSError as e:
+        print("\nCan't start on port %d (%s). Is the game already running in another window?\n" % (PORT, e))
+        _exit(1)
     except KeyboardInterrupt:
         print("\nStopped. Results saved.")
 
