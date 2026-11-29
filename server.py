@@ -19,16 +19,34 @@ import subprocess
 import sys
 import threading
 import time
+import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 import engine as E
 
 PORT = int(os.environ.get("FEUD_PORT", "8765"))
+FROZEN = getattr(sys, "frozen", False)  # running as a packaged .exe (PyInstaller)
 ROOT = pathlib.Path(__file__).resolve().parent
-PUBLIC = ROOT / "public"
-DATA = ROOT / "data"
+BUNDLE = pathlib.Path(getattr(sys, "_MEIPASS", ROOT))  # read-only files shipped inside the .exe
+PUBLIC = BUNDLE / "public"
+# Saved games and the answer key live next to the .exe so they survive restarts and can be edited.
+DATA = (pathlib.Path(sys.executable).resolve().parent if FROZEN else ROOT) / "data"
 KEY_FILE = DATA / "answer_key.json"
+
+
+def _exit(code):
+    if FROZEN:  # double-clicked console window would vanish before the message could be read
+        try:
+            input("Press Enter to close this window...")
+        except (EOFError, KeyboardInterrupt):
+            pass
+    sys.exit(code)
+
+
+if FROZEN and not KEY_FILE.exists() and (BUNDLE / "data" / "answer_key.json").exists():
+    DATA.mkdir(parents=True, exist_ok=True)
+    KEY_FILE.write_bytes((BUNDLE / "data" / "answer_key.json").read_bytes())
 STATE_FILE = DATA / "game_state.json"
 PIN_FILE = DATA / "host_pin.txt"
 BUZZ_FILE = DATA / "buzzers.json"
@@ -72,7 +90,7 @@ def load_key():
     except (ValueError, E.GameError) as e:
         print("!! data/answer_key.json has a problem: %s" % e)
     print("!! Restore it from the ZIP (or a JSON export from the editor) and restart.")
-    sys.exit(1)
+    _exit(1)
 
 
 def _pause_after_restart(st, saved_at):
@@ -418,6 +436,8 @@ def local_ip():
             return addr
     except OSError:
         pass
+    if sys.platform != "darwin":
+        return None
     for iface in ("en0", "en1", "en2"):
         try:
             out = subprocess.run(["ipconfig", "getifaddr", iface], capture_output=True,
@@ -431,6 +451,8 @@ def local_ip():
 
 def bonjour_name():
     """The Mac's stable network name (e.g. sashas-mac.local), which iPhones can open by name."""
+    if sys.platform != "darwin":
+        return None
     try:
         out = subprocess.run(["scutil", "--get", "LocalHostName"], capture_output=True, text=True, timeout=2).stdout.strip()
         if out:
@@ -466,7 +488,7 @@ def main():
         server = QuietServer(("0.0.0.0", PORT), Handler)
     except OSError as e:
         print("\nCan't start on port %d (%s). Is the game already running in another window?\n" % (PORT, e))
-        sys.exit(1)
+        _exit(1)
     server.daemon_threads = True
     threading.Thread(target=ticker, daemon=True).start()
     ip = local_ip() or "YOUR-MAC-IP"
@@ -487,6 +509,8 @@ def main():
     print("   %s" % ("Resumed: %d team(s) already played" % done if RESUMED else "New game: no teams have played yet"))
     print("   Results are saved after every tap and survive a restart.")
     print("\n   Leave this window open. Control+C to stop.\n" + bar + "\n", flush=True)
+    if FROZEN and "--no-browser" not in sys.argv:
+        threading.Timer(1.0, webbrowser.open, ["http://localhost:%d/setup" % PORT]).start()
     try:
         server.serve_forever()
     except KeyboardInterrupt:
