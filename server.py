@@ -32,8 +32,42 @@ FROZEN = getattr(sys, "frozen", False)  # running as a packaged .exe (PyInstalle
 ROOT = pathlib.Path(__file__).resolve().parent
 BUNDLE = pathlib.Path(getattr(sys, "_MEIPASS", ROOT))  # read-only files shipped inside the .exe
 PUBLIC = BUNDLE / "public"
-# Saved games and the answer key live next to the .exe so they survive restarts and can be edited.
-DATA = (pathlib.Path(sys.executable).resolve().parent if FROZEN else ROOT) / "data"
+
+
+def data_dir(frozen=FROZEN, platform=sys.platform, executable=sys.executable, root=ROOT, home=None):
+    """Where saved games, the PIN and the answer key live.
+
+    Source checkout: ./data. Windows .exe: a data folder next to the .exe.
+    Mac .app: ~/Library/Application Support/Family Feudin, because the inside of an .app
+    must not be written to (it breaks the app's signature and can be read-only).
+    """
+    if not frozen:
+        return pathlib.Path(root) / "data"
+    if platform == "darwin":
+        return pathlib.Path(home or pathlib.Path.home()) / "Library" / "Application Support" / "Family Feudin"
+    return pathlib.Path(executable).resolve().parent / "data"
+
+
+def mac_terminal_relaunch_needed(frozen=FROZEN, platform=sys.platform, stdin=sys.stdin, argv=sys.argv):
+    """True when the Mac app was double-clicked in Finder (no Terminal window to show the PIN in)."""
+    if not (frozen and platform == "darwin") or "--no-terminal" in argv:
+        return False
+    try:
+        return not (stdin and stdin.isatty())
+    except (AttributeError, ValueError, OSError):
+        return True
+
+
+# A double-clicked Mac app has no window. Reopen this same program in Terminal so the PIN and
+# links are visible and closing that window stops the game, just like the Windows console.
+if mac_terminal_relaunch_needed():
+    try:
+        subprocess.run(["open", "-a", "Terminal", sys.executable], check=True, timeout=15)
+        sys.exit(0)
+    except (OSError, subprocess.SubprocessError):
+        pass  # no Terminal: run without a window; the browser setup page still works
+
+DATA = data_dir()
 KEY_FILE = DATA / "answer_key.json"
 
 
@@ -581,6 +615,8 @@ def main():
         len(KEY["teams"]), KEY["surveySize"], KEY["seconds"], KEY["strikes"]))
     print("   %s" % ("Resumed: %d team(s) already played" % done if RESUMED else "New game: no teams have played yet"))
     print("   Results are saved after every tap and survive a restart.")
+    if FROZEN:
+        print("   Saved in: %s" % DATA)
     print("\n   Leave this window open. Control+C to stop.\n" + bar + "\n", flush=True)
     if FROZEN and "--no-browser" not in sys.argv:
         threading.Timer(1.0, webbrowser.open, ["http://localhost:%d/setup" % PORT]).start()

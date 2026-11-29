@@ -101,10 +101,19 @@ Not needed for station mode. If you plug in USB or Bluetooth buzzers, **Results 
 - Keep **Play Family Feudin** beside the `FamilyFeudin` folder when moving the package; the shortcut uses a relative path.
 - Saved games, the PIN and the answer key live in the `data` folder next to the `.exe`. Launcher logs are in `%LOCALAPPDATA%\SashasFamilyFeudin\logs`.
 
+## Mac app
+**Get it:** download `FamilyFeudin-Mac.zip` from the GitHub release (or the **Build Mac app** run under Actions), or build it yourself on a Mac with `./build_mac.sh`. It runs on Apple Silicon and Intel Macs and doesn't need Python.
+
+**Play:** double-click the zip, drag **Family Feudin** into Applications, and open it. A Terminal window opens with the PIN and links, and the connect page opens in the browser. Keep that Terminal window open all party; close it (or press Control+C) to stop.
+- The first time, macOS may say the app "can't be opened" because it isn't from the App Store or code-signed. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. If it still refuses, run `xattr -dr com.apple.quarantine "/Applications/Family Feudin.app"` once in Terminal.
+- When macOS asks whether to accept incoming network connections, click **Allow** so the phone can connect.
+- Saved games, the PIN and the answer key live in `~/Library/Application Support/Family Feudin`. Run `"/Applications/Family Feudin.app/Contents/MacOS/Family Feudin" --reset` in Terminal to clear scores.
+
 ## Files
 | Path | What it is |
 |---|---|
 | `START_GAME.command` | Mac double-click launcher |
+| `build_mac.sh` | Builds the Mac app (`dist/FamilyFeudin-Mac.zip`); also run by GitHub Actions |
 | `build_windows.ps1` | Builds the Windows app (`dist\FamilyFeudin-Windows.zip`) |
 | `server.py` | Local web server and clock (Python 3 standard library only) |
 | `engine.py` | All game rules and scoring |
