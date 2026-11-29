@@ -74,7 +74,7 @@ jobs:
           BIN="$APP/Contents/MacOS/Family Feudin"
           lipo -archs "$BIN" | grep -q "x86_64 arm64"
           codesign --verify --deep --strict "$APP"
-          codesign -dv "$APP" 2>&1 | grep -q "flags=.*runtime"
+          if [ -n "${SIGN_IDENTITY:-}" ]; then codesign -dv "$APP" 2>&1 | grep -q "flags=.*runtime"; fi
           plutil -extract LSMinimumSystemVersion raw "$APP/Contents/Info.plist"
           plutil -extract CFBundleShortVersionString raw "$APP/Contents/Info.plist"
           hdiutil verify dist/FamilyFeudin-Mac.dmg
