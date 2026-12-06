@@ -1,0 +1,537 @@
+{
+  "surveySize": 22,
+  "seconds": 60,
+  "strikes": 3,
+  "teams": [
+    {
+      "id": "team-blaze",
+      "name": "Team Blaze",
+      "questions": [
+        {
+          "text": "Name a Thanksgiving dish people pretend to like but secretly don't.",
+          "answers": [
+            {
+              "text": "Cranberry sauce",
+              "votes": 5
+            },
+            {
+              "text": "Turkey",
+              "votes": 4
+            },
+            {
+              "text": "Stuffing",
+              "votes": 4
+            },
+            {
+              "text": "Green bean casserole",
+              "votes": 2
+            }
+          ],
+          "category": "Thanksgiving"
+        },
+        {
+          "text": "Name something a teenager might do if their phone were taken away.",
+          "answers": [
+            {
+              "text": "Find another device",
+              "votes": 4
+            },
+            {
+              "text": "Cry",
+              "votes": 3
+            },
+            {
+              "text": "Pout / sulk",
+              "votes": 3
+            },
+            {
+              "text": "Crash out / yell",
+              "votes": 3
+            },
+            {
+              "text": "Complain",
+              "votes": 2
+            },
+            {
+              "text": "Slam doors",
+              "votes": 2
+            }
+          ],
+          "category": "Family & Generations"
+        },
+        {
+          "text": "Name something Blaze might do if left home alone.",
+          "answers": [
+            {
+              "text": "Chew / destroy things",
+              "votes": 8,
+              "accept": "shoes, furniture"
+            },
+            {
+              "text": "Sleep / rest",
+              "votes": 6
+            }
+          ],
+          "category": "Sasha & Family"
+        },
+        {
+          "text": "Name something people sneak into their leftovers containers.",
+          "category": "Thanksgiving",
+          "answers": [
+            {
+              "text": "Pie",
+              "votes": 4
+            },
+            {
+              "text": "Extra servings",
+              "votes": 2
+            },
+            {
+              "text": "Liquor",
+              "votes": 2
+            },
+            {
+              "text": "Dessert",
+              "votes": 2
+            }
+          ]
+        },
+        {
+          "text": "Name something you should never say to the person who cooked Thanksgiving dinner.",
+          "category": "Thanksgiving",
+          "answers": [
+            {
+              "text": "Food tastes bad",
+              "votes": 4
+            },
+            {
+              "text": "Comparing / criticizing the cooking",
+              "votes": 3
+            },
+            {
+              "text": "Too salty",
+              "votes": 2
+            },
+            {
+              "text": "Burned food",
+              "votes": 2
+            },
+            {
+              "text": "What is this? / Who made this?",
+              "votes": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-tzatziki-sauce",
+      "name": "Team Tzatziki Sauce",
+      "questions": [
+        {
+          "text": "Name something people do to avoid helping clean up after Thanksgiving dinner.",
+          "answers": [
+            {
+              "text": "Leave early",
+              "votes": 8
+            },
+            {
+              "text": "Sleep / nap",
+              "votes": 7
+            }
+          ],
+          "category": "Thanksgiving"
+        },
+        {
+          "text": "Name something parents do that embarrasses their teenagers.",
+          "answers": [
+            {
+              "text": "Dance",
+              "votes": 5
+            },
+            {
+              "text": "Show affection",
+              "votes": 3
+            },
+            {
+              "text": "How they dress",
+              "votes": 2
+            },
+            {
+              "text": "Share personal business / be nosy",
+              "votes": 2
+            }
+          ],
+          "category": "Family & Generations"
+        },
+        {
+          "text": "Name something Sasha would probably put tzatziki sauce on.",
+          "answers": [
+            {
+              "text": "Chicken / wings",
+              "votes": 5
+            },
+            {
+              "text": "Fries",
+              "votes": 3
+            },
+            {
+              "text": "Gyros",
+              "votes": 2
+            },
+            {
+              "text": "Steak / other meat",
+              "votes": 2
+            }
+          ],
+          "category": "Sasha & Family"
+        },
+        {
+          "text": "Name something teenagers would rather do than spend time with family.",
+          "category": "Family & Generations",
+          "answers": [
+            {
+              "text": "Hang out with friends",
+              "votes": 8
+            },
+            {
+              "text": "Use their phone",
+              "votes": 5
+            },
+            {
+              "text": "Anything else",
+              "votes": 3
+            },
+            {
+              "text": "Social media",
+              "votes": 2
+            },
+            {
+              "text": "Go to the movies",
+              "votes": 2
+            }
+          ]
+        },
+        {
+          "text": "Name something adults don't understand about teenagers.",
+          "category": "Family & Generations",
+          "answers": [
+            {
+              "text": "Teenage life",
+              "votes": 5
+            },
+            {
+              "text": "Teenage pressures",
+              "votes": 3
+            },
+            {
+              "text": "Technology / AI",
+              "votes": 2
+            },
+            {
+              "text": "Music",
+              "votes": 2
+            },
+            {
+              "text": "Math",
+              "votes": 2
+            },
+            {
+              "text": "Social media",
+              "votes": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-malcolm-todd",
+      "name": "Team Malcolm Todd",
+      "questions": [
+        {
+          "text": "Name something people argue about at Thanksgiving dinner.",
+          "answers": [
+            {
+              "text": "Politics",
+              "votes": 4
+            },
+            {
+              "text": "Sports / football",
+              "votes": 3
+            },
+            {
+              "text": "Who made the best food",
+              "votes": 2
+            },
+            {
+              "text": "Cleaning up",
+              "votes": 2
+            }
+          ],
+          "category": "Thanksgiving"
+        },
+        {
+          "text": "Name something a teenager would spend $1,000 on.",
+          "answers": [
+            {
+              "text": "Clothes / shoes",
+              "votes": 15
+            },
+            {
+              "text": "New phone",
+              "votes": 2
+            },
+            {
+              "text": "Video games / Roblox",
+              "votes": 2
+            }
+          ],
+          "category": "Family & Generations"
+        },
+        {
+          "text": "Name something Sasha might be famous for in 10 years.",
+          "answers": [
+            {
+              "text": "Basketball / sports",
+              "votes": 3
+            },
+            {
+              "text": "Modeling",
+              "votes": 2
+            },
+            {
+              "text": "Veterinarian",
+              "votes": 2
+            },
+            {
+              "text": "Fashion design",
+              "votes": 2
+            }
+          ],
+          "category": "Sasha & Family"
+        },
+        {
+          "text": "Name something teenagers do that annoys adults.",
+          "category": "Family & Generations",
+          "answers": [
+            {
+              "text": "Constantly use devices",
+              "votes": 8
+            },
+            {
+              "text": "Talk back",
+              "votes": 4
+            },
+            {
+              "text": "Annoying slang",
+              "votes": 3
+            }
+          ]
+        },
+        {
+          "text": "Name something Sasha would say \"Absolutely not!\" to.",
+          "category": "Sasha & Family",
+          "answers": [
+            {
+              "text": "Spending / lending her money",
+              "votes": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-anime",
+      "name": "Team Anime",
+      "questions": [
+        {
+          "text": "Name the first Thanksgiving food to disappear from the table.",
+          "answers": [
+            {
+              "text": "Mac and cheese",
+              "votes": 12
+            },
+            {
+              "text": "Stuffing",
+              "votes": 2
+            },
+            {
+              "text": "Potatoes",
+              "votes": 2
+            }
+          ],
+          "category": "Thanksgiving"
+        },
+        {
+          "text": "Name something parents say when they're about to lose their patience.",
+          "answers": [
+            {
+              "text": "Counting to three",
+              "votes": 3
+            },
+            {
+              "text": "All right now!",
+              "votes": 3
+            },
+            {
+              "text": "I'm not repeating myself",
+              "votes": 2
+            },
+            {
+              "text": "Go to your room",
+              "votes": 2
+            }
+          ],
+          "category": "Family & Generations"
+        },
+        {
+          "text": "Name something Sasha would want to do on her perfect birthday.",
+          "answers": [
+            {
+              "text": "Travel / vacation / cruise",
+              "votes": 5
+            },
+            {
+              "text": "Shopping",
+              "votes": 3
+            },
+            {
+              "text": "Receive money",
+              "votes": 3
+            },
+            {
+              "text": "Skydiving / adventure",
+              "votes": 2
+            }
+          ],
+          "category": "Sasha & Family"
+        },
+        {
+          "text": "Name something families argue about during game night.",
+          "category": "General Family Fun",
+          "answers": [
+            {
+              "text": "Cheating",
+              "votes": 9
+            },
+            {
+              "text": "Getting answers wrong",
+              "votes": 4
+            }
+          ]
+        },
+        {
+          "text": "Name something that always gets lost around the house.",
+          "category": "General Family Fun",
+          "answers": [
+            {
+              "text": "Keys",
+              "votes": 14
+            },
+            {
+              "text": "Phone",
+              "votes": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team-asmr",
+      "name": "Team ASMR",
+      "questions": [
+        {
+          "text": "Name something someone always does at Thanksgiving that gets on everybody's nerves.",
+          "answers": [
+            {
+              "text": "Politics",
+              "votes": 3
+            },
+            {
+              "text": "Talking loudly",
+              "votes": 2
+            },
+            {
+              "text": "Farting",
+              "votes": 2
+            },
+            {
+              "text": "Taking too many leftovers",
+              "votes": 2
+            },
+            {
+              "text": "Repeating stories",
+              "votes": 2
+            },
+            {
+              "text": "Not helping",
+              "votes": 2
+            }
+          ],
+          "category": "Thanksgiving"
+        },
+        {
+          "text": "Name something adults say that makes teenagers roll their eyes.",
+          "answers": [
+            {
+              "text": "Clean your room",
+              "votes": 4
+            },
+            {
+              "text": "Back in my day",
+              "votes": 3
+            },
+            {
+              "text": "Homework",
+              "votes": 2
+            },
+            {
+              "text": "Comments about their phone",
+              "votes": 2
+            }
+          ],
+          "category": "Family & Generations"
+        },
+        {
+          "text": "Name something Sasha would buy if she suddenly became a millionaire.",
+          "answers": [
+            {
+              "text": "Car / Maserati",
+              "votes": 7
+            },
+            {
+              "text": "Shoes",
+              "votes": 2
+            }
+          ],
+          "category": "Sasha & Family"
+        },
+        {
+          "text": "Name something someone gets caught doing secretly at Thanksgiving.",
+          "category": "Thanksgiving",
+          "answers": [
+            {
+              "text": "Sneaking / sampling food",
+              "votes": 4
+            },
+            {
+              "text": "Picking their nose",
+              "votes": 4
+            },
+            {
+              "text": "Sneaking dessert",
+              "votes": 3
+            },
+            {
+              "text": "Getting extra servings",
+              "votes": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "roundSize": 7,
+  "featuredMin": 3,
+  "votesArePoints": false
+}

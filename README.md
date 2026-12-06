@@ -1,11 +1,15 @@
-# Sasha's Family Is Feuding 👑
-**Movie Room Station · Sasha's Sweet 16 · black, purple & gold**
+# Neighborhood Family Feud 🏡
+**Neighborhood Party Edition · winter navy, ice blue & porch-light gold**
 
-A Family Feud–style station. **Each team plays alone**: **7 random questions** (at least 3 about Sasha), a **60-second clock** per question, **3 strikes**. Their total **points** go on the leaderboard, and the highest score wins. Questions come from the *Family Knows Best Director Guide* survey.
+A Family Feud–style station. **Each team plays alone**: **5 random questions** from the 15-question Neighborhood answer key (Family, Neighborhood, Kids, Everyday, Winter, Party), a **60-second clock** per question, **3 strikes**. Points come straight from the answer key (every board adds up to 100), totals go on the leaderboard, and the highest score wins.
+
+**Switching editions:** the live key is `data/answer_key.json`. Saved editions live in `data/editions/` (`neighborhood.json`, `sasha-sweet16.json`). To switch, open the Answer-key editor → **Import JSON** → pick the edition → **Save**. The Sasha's Sweet 16 look (purple & gold) is preserved on the `sasha-sweet16-edition` branch.
+
+**Answer-key settings:** `roundSize` (questions per team, also in the editor), `featuredMin` (minimum Sasha questions per round; 0 for Neighborhood), and `votesArePoints: true` (the key's numbers are already points, so the host phone hides "of N surveyed").
 
 | Screen | Device | Address |
 |---|---|---|
-| **Game board** | TV in the movie room (Mac browser, full screen) | `http://localhost:8765` |
+| **Game board** | TV at the party (Mac browser, full screen) | `http://localhost:8765` |
 | **Connect your phone** | The Mac only (QR code setup) | `http://localhost:8765/setup` |
 | **Host controls** | The station host's phone | Scan the QR code (or `http://<mac-wifi-ip>:8765/host?pin=######`; iPhones can also use `http://<mac-name>.local:8765/...`) |
 | **Answer-key editor** | Laptop, before the party | `http://localhost:8765/editor?pin=######` |
@@ -65,7 +69,7 @@ The connect page and the PIN only open **on the Mac itself**; guests' phones get
 - On a laptop: **Space** start/pause, **1–8** answer, **X** strike, **Z** undo.
 
 ## Questions and scoring
-- All questions in the answer key form **one shared pool** (the team headings in the editor are just for organising). When a team starts, it draws **7 random questions in random order, at least 3 about Sasha** (category or question mentions Sasha, so the Blaze question counts). Questions no team has played yet come first, so **every question gets used**; after that, rounds can repeat questions. **New game** starts the pool over.
+- All questions in the answer key form **one shared pool** (the team headings in the editor are just for organising). When a team starts, it draws **Questions per team** (5 for Neighborhood) random questions in random order (at least `featuredMin` about Sasha when the key has any). Questions no team has played yet come first, so **every question gets used**; after that, rounds can repeat questions. **New game** starts the pool over.
 - Points work like the TV show: **every question is worth 100 points**, split by each answer's share of the votes on that board and rounded so the board always adds up to exactly 100 (Cranberry sauce, 5 of the 15 votes on its board → **33 points**). More votes never earns fewer points; when answers tie, a leftover point goes to the one listed higher. The answer key keeps the raw vote counts, and points are worked out when a team starts. A team's score is the **total points** it finds, and every team has the same maximum (100 × questions), so a team can't win just by drawing a bigger question.
 - The TV board plays the bundled clips for team intros, question transitions, clock starts, answer reveals, strikes, timeouts, cleared boards, and final scores. Open **Settings** on the TV board to play or stop any of the 14 clips manually.
 - **Ties share a rank.**

@@ -1,0 +1,562 @@
+{
+  "surveySize": 100,
+  "seconds": 60,
+  "strikes": 3,
+  "shuffle": true,
+  "roundSize": 5,
+  "featuredMin": 0,
+  "votesArePoints": true,
+  "teams": [
+    {
+      "id": "the-porch-lights",
+      "name": "The Porch Lights",
+      "questions": [
+        {
+          "text": "Name something a child asks for after being tucked into bed.",
+          "category": "Family",
+          "answers": [
+            {
+              "text": "Water",
+              "votes": 35,
+              "accept": "drink, glass of water"
+            },
+            {
+              "text": "One more story",
+              "votes": 23,
+              "accept": "story, read a book"
+            },
+            {
+              "text": "A hug or kiss",
+              "votes": 15,
+              "accept": "hug, kiss, cuddle"
+            },
+            {
+              "text": "Bathroom trip",
+              "votes": 12,
+              "accept": "potty, bathroom, toilet"
+            },
+            {
+              "text": "A snack",
+              "votes": 9,
+              "accept": "food, something to eat"
+            },
+            {
+              "text": "A favorite toy",
+              "votes": 6,
+              "accept": "toy, stuffed animal, teddy bear"
+            }
+          ]
+        },
+        {
+          "text": "Name something that makes a family late leaving the house.",
+          "category": "Family",
+          "answers": [
+            {
+              "text": "Can't find shoes",
+              "votes": 28,
+              "accept": "shoes"
+            },
+            {
+              "text": "Kids not dressed",
+              "votes": 23,
+              "accept": "getting dressed, clothes"
+            },
+            {
+              "text": "Bathroom trip",
+              "votes": 17,
+              "accept": "potty, bathroom, toilet"
+            },
+            {
+              "text": "Can't find keys",
+              "votes": 13,
+              "accept": "keys"
+            },
+            {
+              "text": "Packing bags",
+              "votes": 11,
+              "accept": "packing, bags, diaper bag"
+            },
+            {
+              "text": "Traffic",
+              "votes": 8
+            }
+          ]
+        },
+        {
+          "text": "Name a food kids get excited to see on the dinner table.",
+          "category": "Family",
+          "answers": [
+            {
+              "text": "Pizza",
+              "votes": 34
+            },
+            {
+              "text": "Chicken nuggets",
+              "votes": 23,
+              "accept": "nuggets, chicken"
+            },
+            {
+              "text": "Mac and cheese",
+              "votes": 17,
+              "accept": "macaroni"
+            },
+            {
+              "text": "Spaghetti",
+              "votes": 12
+            },
+            {
+              "text": "Tacos",
+              "votes": 8
+            },
+            {
+              "text": "Burgers",
+              "votes": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-snow-shovelers",
+      "name": "The Snow Shovelers",
+      "questions": [
+        {
+          "text": "Name something you might borrow from a neighbor.",
+          "category": "Neighborhood",
+          "answers": [
+            {
+              "text": "Tools",
+              "votes": 29,
+              "accept": "drill, hammer, wrench"
+            },
+            {
+              "text": "Sugar",
+              "votes": 23
+            },
+            {
+              "text": "Ladder",
+              "votes": 18
+            },
+            {
+              "text": "Eggs",
+              "votes": 13
+            },
+            {
+              "text": "Lawn equipment",
+              "votes": 10,
+              "accept": "lawn mower, mower, leaf blower"
+            },
+            {
+              "text": "Garden hose",
+              "votes": 7,
+              "accept": "hose"
+            }
+          ]
+        },
+        {
+          "text": "Name something you see people doing around the neighborhood.",
+          "category": "Neighborhood",
+          "answers": [
+            {
+              "text": "Walking the dog",
+              "votes": 32,
+              "accept": "dog walking, dogs"
+            },
+            {
+              "text": "Walking or jogging",
+              "votes": 22,
+              "accept": "walking, jogging, running, exercising"
+            },
+            {
+              "text": "Mowing the lawn",
+              "votes": 16,
+              "accept": "mowing, cutting grass, yard work"
+            },
+            {
+              "text": "Playing outside",
+              "votes": 13,
+              "accept": "kids playing, riding bikes"
+            },
+            {
+              "text": "Working in the garden",
+              "votes": 10,
+              "accept": "gardening, planting"
+            },
+            {
+              "text": "Washing the car",
+              "votes": 7,
+              "accept": "car wash"
+            }
+          ]
+        },
+        {
+          "text": "Name a way a neighbor can help another neighbor.",
+          "category": "Neighborhood",
+          "answers": [
+            {
+              "text": "Bring in packages or mail",
+              "votes": 26,
+              "accept": "packages, mail, get the mail"
+            },
+            {
+              "text": "Watch pets",
+              "votes": 21,
+              "accept": "pet sit, feed pets, walk dog"
+            },
+            {
+              "text": "Shovel snow",
+              "votes": 17,
+              "accept": "snow, shoveling"
+            },
+            {
+              "text": "Bring food",
+              "votes": 15,
+              "accept": "cook, meal, casserole"
+            },
+            {
+              "text": "Help with yard work",
+              "votes": 12,
+              "accept": "yard work, rake leaves, mow"
+            },
+            {
+              "text": "Give a ride",
+              "votes": 9,
+              "accept": "ride, drive, carpool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cul-de-sacs",
+      "name": "The Cul-de-Sacs",
+      "questions": [
+        {
+          "text": "Name something kids love to do at a playground.",
+          "category": "Kids",
+          "answers": [
+            {
+              "text": "Go down the slide",
+              "votes": 32,
+              "accept": "slide"
+            },
+            {
+              "text": "Swing",
+              "votes": 28,
+              "accept": "swings"
+            },
+            {
+              "text": "Climb",
+              "votes": 17,
+              "accept": "monkey bars, jungle gym, climbing"
+            },
+            {
+              "text": "Run or play tag",
+              "votes": 12,
+              "accept": "run, tag, chase"
+            },
+            {
+              "text": "Play in the sandbox",
+              "votes": 7,
+              "accept": "sandbox, sand"
+            },
+            {
+              "text": "Use the seesaw",
+              "votes": 4,
+              "accept": "seesaw, teeter-totter"
+            }
+          ]
+        },
+        {
+          "text": "Name an animal that makes a loud noise.",
+          "category": "Kids",
+          "answers": [
+            {
+              "text": "Lion",
+              "votes": 29
+            },
+            {
+              "text": "Dog",
+              "votes": 24
+            },
+            {
+              "text": "Elephant",
+              "votes": 17
+            },
+            {
+              "text": "Rooster",
+              "votes": 13
+            },
+            {
+              "text": "Cow",
+              "votes": 10
+            },
+            {
+              "text": "Monkey",
+              "votes": 7
+            }
+          ]
+        },
+        {
+          "text": "Name something you might find in a child's backpack.",
+          "category": "Kids",
+          "answers": [
+            {
+              "text": "Books or notebooks",
+              "votes": 30,
+              "accept": "books, notebook"
+            },
+            {
+              "text": "Lunch or snack",
+              "votes": 24,
+              "accept": "lunch, snack, lunchbox"
+            },
+            {
+              "text": "Pencils or pens",
+              "votes": 18,
+              "accept": "pencil, pen, crayons, markers"
+            },
+            {
+              "text": "Water bottle",
+              "votes": 13,
+              "accept": "water, drink"
+            },
+            {
+              "text": "Folder or homework",
+              "votes": 10,
+              "accept": "folder, homework, papers"
+            },
+            {
+              "text": "Toy",
+              "votes": 5,
+              "accept": "toys, fidget"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-welcome-wagon",
+      "name": "The Welcome Wagon",
+      "questions": [
+        {
+          "text": "Name something people do just before company comes over.",
+          "category": "Everyday",
+          "answers": [
+            {
+              "text": "Clean up",
+              "votes": 39,
+              "accept": "clean, tidy, vacuum"
+            },
+            {
+              "text": "Cook or prepare food",
+              "votes": 24,
+              "accept": "cook, food, snacks"
+            },
+            {
+              "text": "Hide clutter",
+              "votes": 14,
+              "accept": "hide stuff, stuff in closet"
+            },
+            {
+              "text": "Clean the bathroom",
+              "votes": 10,
+              "accept": "bathroom, toilet"
+            },
+            {
+              "text": "Change clothes",
+              "votes": 7,
+              "accept": "get dressed, shower"
+            },
+            {
+              "text": "Put on music",
+              "votes": 6,
+              "accept": "music"
+            }
+          ]
+        },
+        {
+          "text": "Name something people look for when they're hungry between meals.",
+          "category": "Everyday",
+          "answers": [
+            {
+              "text": "Chips",
+              "votes": 27,
+              "accept": "potato chips"
+            },
+            {
+              "text": "Fruit",
+              "votes": 22
+            },
+            {
+              "text": "Cookies",
+              "votes": 19,
+              "accept": "cookie"
+            },
+            {
+              "text": "Crackers",
+              "votes": 12,
+              "accept": "cracker"
+            },
+            {
+              "text": "Yogurt",
+              "votes": 11
+            },
+            {
+              "text": "Nuts",
+              "votes": 9,
+              "accept": "peanuts, almonds"
+            }
+          ]
+        },
+        {
+          "text": "Name something you put on before going outside on a cold day.",
+          "category": "Winter",
+          "answers": [
+            {
+              "text": "Coat",
+              "votes": 35,
+              "accept": "jacket"
+            },
+            {
+              "text": "Hat",
+              "votes": 20
+            },
+            {
+              "text": "Gloves or mittens",
+              "votes": 18,
+              "accept": "gloves, mittens"
+            },
+            {
+              "text": "Scarf",
+              "votes": 13
+            },
+            {
+              "text": "Boots",
+              "votes": 9
+            },
+            {
+              "text": "Warm socks",
+              "votes": 5,
+              "accept": "socks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-block-party",
+      "name": "The Block Party",
+      "questions": [
+        {
+          "text": "Name something kids like to do when school is closed for snow.",
+          "category": "Winter",
+          "answers": [
+            {
+              "text": "Play in the snow",
+              "votes": 31,
+              "accept": "snow, snowball fight"
+            },
+            {
+              "text": "Go sledding",
+              "votes": 23,
+              "accept": "sled, sledding"
+            },
+            {
+              "text": "Build a snowman",
+              "votes": 18,
+              "accept": "snowman"
+            },
+            {
+              "text": "Watch TV or movies",
+              "votes": 12,
+              "accept": "TV, movies"
+            },
+            {
+              "text": "Play video games",
+              "votes": 10,
+              "accept": "video games, games"
+            },
+            {
+              "text": "Drink hot chocolate",
+              "votes": 6,
+              "accept": "hot chocolate, cocoa"
+            }
+          ]
+        },
+        {
+          "text": "Name something people do at a birthday party.",
+          "category": "Party",
+          "answers": [
+            {
+              "text": "Eat cake",
+              "votes": 33,
+              "accept": "cake, cupcakes"
+            },
+            {
+              "text": "Open presents",
+              "votes": 23,
+              "accept": "presents, gifts"
+            },
+            {
+              "text": "Sing Happy Birthday",
+              "votes": 17,
+              "accept": "sing, happy birthday"
+            },
+            {
+              "text": "Play games",
+              "votes": 13,
+              "accept": "games, pin the tail"
+            },
+            {
+              "text": "Dance",
+              "votes": 8,
+              "accept": "dancing"
+            },
+            {
+              "text": "Take pictures",
+              "votes": 6,
+              "accept": "pictures, photos"
+            }
+          ]
+        },
+        {
+          "text": "Name something people bring to a potluck.",
+          "category": "Party",
+          "answers": [
+            {
+              "text": "Dessert",
+              "votes": 25,
+              "accept": "cake, cookies, pie"
+            },
+            {
+              "text": "Salad",
+              "votes": 21,
+              "accept": "potato salad"
+            },
+            {
+              "text": "Mac and cheese",
+              "votes": 17,
+              "accept": "macaroni"
+            },
+            {
+              "text": "Chicken",
+              "votes": 15,
+              "accept": "fried chicken, wings"
+            },
+            {
+              "text": "Drinks",
+              "votes": 12,
+              "accept": "soda, juice"
+            },
+            {
+              "text": "Chips and dip",
+              "votes": 10,
+              "accept": "chips, dip"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

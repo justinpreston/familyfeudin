@@ -1,530 +1,558 @@
 {
-  "surveySize": 22,
+  "surveySize": 100,
   "seconds": 60,
   "strikes": 3,
+  "shuffle": true,
+  "roundSize": 5,
+  "featuredMin": 0,
+  "votesArePoints": true,
   "teams": [
     {
-      "id": "team-blaze",
-      "name": "Team Blaze",
+      "id": "the-porch-lights",
+      "name": "The Porch Lights",
       "questions": [
         {
-          "text": "Name a Thanksgiving dish people pretend to like but secretly don't.",
+          "text": "Name something a child asks for after being tucked into bed.",
+          "category": "Family",
           "answers": [
             {
-              "text": "Cranberry sauce",
-              "votes": 5
+              "text": "Water",
+              "votes": 35,
+              "accept": "drink, glass of water"
             },
             {
-              "text": "Turkey",
-              "votes": 4
+              "text": "One more story",
+              "votes": 23,
+              "accept": "story, read a book"
             },
             {
-              "text": "Stuffing",
-              "votes": 4
+              "text": "A hug or kiss",
+              "votes": 15,
+              "accept": "hug, kiss, cuddle"
             },
             {
-              "text": "Green bean casserole",
-              "votes": 2
-            }
-          ],
-          "category": "Thanksgiving"
-        },
-        {
-          "text": "Name something a teenager might do if their phone were taken away.",
-          "answers": [
-            {
-              "text": "Find another device",
-              "votes": 4
+              "text": "Bathroom trip",
+              "votes": 12,
+              "accept": "potty, bathroom, toilet"
             },
             {
-              "text": "Cry",
-              "votes": 3
+              "text": "A snack",
+              "votes": 9,
+              "accept": "food, something to eat"
             },
             {
-              "text": "Pout / sulk",
-              "votes": 3
-            },
-            {
-              "text": "Crash out / yell",
-              "votes": 3
-            },
-            {
-              "text": "Complain",
-              "votes": 2
-            },
-            {
-              "text": "Slam doors",
-              "votes": 2
-            }
-          ],
-          "category": "Family & Generations"
-        },
-        {
-          "text": "Name something Blaze might do if left home alone.",
-          "answers": [
-            {
-              "text": "Chew / destroy things",
-              "votes": 8,
-              "accept": "shoes, furniture"
-            },
-            {
-              "text": "Sleep / rest",
-              "votes": 6
-            }
-          ],
-          "category": "Sasha & Family"
-        },
-        {
-          "text": "Name something people sneak into their leftovers containers.",
-          "category": "Thanksgiving",
-          "answers": [
-            {
-              "text": "Pie",
-              "votes": 4
-            },
-            {
-              "text": "Extra servings",
-              "votes": 2
-            },
-            {
-              "text": "Liquor",
-              "votes": 2
-            },
-            {
-              "text": "Dessert",
-              "votes": 2
+              "text": "A favorite toy",
+              "votes": 6,
+              "accept": "toy, stuffed animal, teddy bear"
             }
           ]
         },
         {
-          "text": "Name something you should never say to the person who cooked Thanksgiving dinner.",
-          "category": "Thanksgiving",
+          "text": "Name something that makes a family late leaving the house.",
+          "category": "Family",
           "answers": [
             {
-              "text": "Food tastes bad",
-              "votes": 4
+              "text": "Can't find shoes",
+              "votes": 28,
+              "accept": "shoes"
             },
             {
-              "text": "Comparing / criticizing the cooking",
-              "votes": 3
+              "text": "Kids not dressed",
+              "votes": 23,
+              "accept": "getting dressed, clothes"
             },
             {
-              "text": "Too salty",
-              "votes": 2
+              "text": "Bathroom trip",
+              "votes": 17,
+              "accept": "potty, bathroom, toilet"
             },
             {
-              "text": "Burned food",
-              "votes": 2
+              "text": "Can't find keys",
+              "votes": 13,
+              "accept": "keys"
             },
             {
-              "text": "What is this? / Who made this?",
-              "votes": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "team-tzatziki-sauce",
-      "name": "Team Tzatziki Sauce",
-      "questions": [
-        {
-          "text": "Name something people do to avoid helping clean up after Thanksgiving dinner.",
-          "answers": [
+              "text": "Packing bags",
+              "votes": 11,
+              "accept": "packing, bags, diaper bag"
+            },
             {
-              "text": "Leave early",
+              "text": "Traffic",
               "votes": 8
-            },
-            {
-              "text": "Sleep / nap",
-              "votes": 7
-            }
-          ],
-          "category": "Thanksgiving"
-        },
-        {
-          "text": "Name something parents do that embarrasses their teenagers.",
-          "answers": [
-            {
-              "text": "Dance",
-              "votes": 5
-            },
-            {
-              "text": "Show affection",
-              "votes": 3
-            },
-            {
-              "text": "How they dress",
-              "votes": 2
-            },
-            {
-              "text": "Share personal business / be nosy",
-              "votes": 2
-            }
-          ],
-          "category": "Family & Generations"
-        },
-        {
-          "text": "Name something Sasha would probably put tzatziki sauce on.",
-          "answers": [
-            {
-              "text": "Chicken / wings",
-              "votes": 5
-            },
-            {
-              "text": "Fries",
-              "votes": 3
-            },
-            {
-              "text": "Gyros",
-              "votes": 2
-            },
-            {
-              "text": "Steak / other meat",
-              "votes": 2
-            }
-          ],
-          "category": "Sasha & Family"
-        },
-        {
-          "text": "Name something teenagers would rather do than spend time with family.",
-          "category": "Family & Generations",
-          "answers": [
-            {
-              "text": "Hang out with friends",
-              "votes": 8
-            },
-            {
-              "text": "Use their phone",
-              "votes": 5
-            },
-            {
-              "text": "Anything else",
-              "votes": 3
-            },
-            {
-              "text": "Social media",
-              "votes": 2
-            },
-            {
-              "text": "Go to the movies",
-              "votes": 2
             }
           ]
         },
         {
-          "text": "Name something adults don't understand about teenagers.",
-          "category": "Family & Generations",
+          "text": "Name a food kids get excited to see on the dinner table.",
+          "category": "Family",
           "answers": [
             {
-              "text": "Teenage life",
-              "votes": 5
+              "text": "Pizza",
+              "votes": 34
             },
             {
-              "text": "Teenage pressures",
-              "votes": 3
+              "text": "Chicken nuggets",
+              "votes": 23,
+              "accept": "nuggets, chicken"
             },
-            {
-              "text": "Technology / AI",
-              "votes": 2
-            },
-            {
-              "text": "Music",
-              "votes": 2
-            },
-            {
-              "text": "Math",
-              "votes": 2
-            },
-            {
-              "text": "Social media",
-              "votes": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "team-malcolm-todd",
-      "name": "Team Malcolm Todd",
-      "questions": [
-        {
-          "text": "Name something people argue about at Thanksgiving dinner.",
-          "answers": [
-            {
-              "text": "Politics",
-              "votes": 4
-            },
-            {
-              "text": "Sports / football",
-              "votes": 3
-            },
-            {
-              "text": "Who made the best food",
-              "votes": 2
-            },
-            {
-              "text": "Cleaning up",
-              "votes": 2
-            }
-          ],
-          "category": "Thanksgiving"
-        },
-        {
-          "text": "Name something a teenager would spend $1,000 on.",
-          "answers": [
-            {
-              "text": "Clothes / shoes",
-              "votes": 15
-            },
-            {
-              "text": "New phone",
-              "votes": 2
-            },
-            {
-              "text": "Video games / Roblox",
-              "votes": 2
-            }
-          ],
-          "category": "Family & Generations"
-        },
-        {
-          "text": "Name something Sasha might be famous for in 10 years.",
-          "answers": [
-            {
-              "text": "Basketball / sports",
-              "votes": 3
-            },
-            {
-              "text": "Modeling",
-              "votes": 2
-            },
-            {
-              "text": "Veterinarian",
-              "votes": 2
-            },
-            {
-              "text": "Fashion design",
-              "votes": 2
-            }
-          ],
-          "category": "Sasha & Family"
-        },
-        {
-          "text": "Name something teenagers do that annoys adults.",
-          "category": "Family & Generations",
-          "answers": [
-            {
-              "text": "Constantly use devices",
-              "votes": 8
-            },
-            {
-              "text": "Talk back",
-              "votes": 4
-            },
-            {
-              "text": "Annoying slang",
-              "votes": 3
-            }
-          ]
-        },
-        {
-          "text": "Name something Sasha would say \"Absolutely not!\" to.",
-          "category": "Sasha & Family",
-          "answers": [
-            {
-              "text": "Spending / lending her money",
-              "votes": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "team-anime",
-      "name": "Team Anime",
-      "questions": [
-        {
-          "text": "Name the first Thanksgiving food to disappear from the table.",
-          "answers": [
             {
               "text": "Mac and cheese",
+              "votes": 17,
+              "accept": "macaroni"
+            },
+            {
+              "text": "Spaghetti",
               "votes": 12
             },
             {
-              "text": "Stuffing",
-              "votes": 2
+              "text": "Tacos",
+              "votes": 8
             },
             {
-              "text": "Potatoes",
-              "votes": 2
-            }
-          ],
-          "category": "Thanksgiving"
-        },
-        {
-          "text": "Name something parents say when they're about to lose their patience.",
-          "answers": [
-            {
-              "text": "Counting to three",
-              "votes": 3
-            },
-            {
-              "text": "All right now!",
-              "votes": 3
-            },
-            {
-              "text": "I'm not repeating myself",
-              "votes": 2
-            },
-            {
-              "text": "Go to your room",
-              "votes": 2
-            }
-          ],
-          "category": "Family & Generations"
-        },
-        {
-          "text": "Name something Sasha would want to do on her perfect birthday.",
-          "answers": [
-            {
-              "text": "Travel / vacation / cruise",
-              "votes": 5
-            },
-            {
-              "text": "Shopping",
-              "votes": 3
-            },
-            {
-              "text": "Receive money",
-              "votes": 3
-            },
-            {
-              "text": "Skydiving / adventure",
-              "votes": 2
-            }
-          ],
-          "category": "Sasha & Family"
-        },
-        {
-          "text": "Name something families argue about during game night.",
-          "category": "General Family Fun",
-          "answers": [
-            {
-              "text": "Cheating",
-              "votes": 9
-            },
-            {
-              "text": "Getting answers wrong",
-              "votes": 4
-            }
-          ]
-        },
-        {
-          "text": "Name something that always gets lost around the house.",
-          "category": "General Family Fun",
-          "answers": [
-            {
-              "text": "Keys",
-              "votes": 14
-            },
-            {
-              "text": "Phone",
-              "votes": 2
+              "text": "Burgers",
+              "votes": 6
             }
           ]
         }
       ]
     },
     {
-      "id": "team-asmr",
-      "name": "Team ASMR",
+      "id": "the-snow-shovelers",
+      "name": "The Snow Shovelers",
       "questions": [
         {
-          "text": "Name something someone always does at Thanksgiving that gets on everybody's nerves.",
+          "text": "Name something you might borrow from a neighbor.",
+          "category": "Neighborhood",
           "answers": [
             {
-              "text": "Politics",
-              "votes": 3
+              "text": "Tools",
+              "votes": 29,
+              "accept": "drill, hammer, wrench"
             },
             {
-              "text": "Talking loudly",
-              "votes": 2
+              "text": "Sugar",
+              "votes": 23
             },
             {
-              "text": "Farting",
-              "votes": 2
+              "text": "Ladder",
+              "votes": 18
             },
             {
-              "text": "Taking too many leftovers",
-              "votes": 2
+              "text": "Eggs",
+              "votes": 13
             },
             {
-              "text": "Repeating stories",
-              "votes": 2
+              "text": "Lawn equipment",
+              "votes": 10,
+              "accept": "lawn mower, mower, leaf blower"
             },
             {
-              "text": "Not helping",
-              "votes": 2
+              "text": "Garden hose",
+              "votes": 7,
+              "accept": "hose"
             }
-          ],
-          "category": "Thanksgiving"
+          ]
         },
         {
-          "text": "Name something adults say that makes teenagers roll their eyes.",
+          "text": "Name something you see people doing around the neighborhood.",
+          "category": "Neighborhood",
           "answers": [
             {
-              "text": "Clean your room",
-              "votes": 4
+              "text": "Walking the dog",
+              "votes": 32,
+              "accept": "dog walking, dogs"
             },
             {
-              "text": "Back in my day",
-              "votes": 3
+              "text": "Walking or jogging",
+              "votes": 22,
+              "accept": "walking, jogging, running, exercising"
             },
             {
-              "text": "Homework",
-              "votes": 2
+              "text": "Mowing the lawn",
+              "votes": 16,
+              "accept": "mowing, cutting grass, yard work"
             },
             {
-              "text": "Comments about their phone",
-              "votes": 2
+              "text": "Playing outside",
+              "votes": 13,
+              "accept": "kids playing, riding bikes"
+            },
+            {
+              "text": "Working in the garden",
+              "votes": 10,
+              "accept": "gardening, planting"
+            },
+            {
+              "text": "Washing the car",
+              "votes": 7,
+              "accept": "car wash"
             }
-          ],
-          "category": "Family & Generations"
+          ]
         },
         {
-          "text": "Name something Sasha would buy if she suddenly became a millionaire.",
+          "text": "Name a way a neighbor can help another neighbor.",
+          "category": "Neighborhood",
           "answers": [
             {
-              "text": "Car / Maserati",
+              "text": "Bring in packages or mail",
+              "votes": 26,
+              "accept": "packages, mail, get the mail"
+            },
+            {
+              "text": "Watch pets",
+              "votes": 21,
+              "accept": "pet sit, feed pets, walk dog"
+            },
+            {
+              "text": "Shovel snow",
+              "votes": 17,
+              "accept": "snow, shoveling"
+            },
+            {
+              "text": "Bring food",
+              "votes": 15,
+              "accept": "cook, meal, casserole"
+            },
+            {
+              "text": "Help with yard work",
+              "votes": 12,
+              "accept": "yard work, rake leaves, mow"
+            },
+            {
+              "text": "Give a ride",
+              "votes": 9,
+              "accept": "ride, drive, carpool"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-cul-de-sacs",
+      "name": "The Cul-de-Sacs",
+      "questions": [
+        {
+          "text": "Name something kids love to do at a playground.",
+          "category": "Kids",
+          "answers": [
+            {
+              "text": "Go down the slide",
+              "votes": 32,
+              "accept": "slide"
+            },
+            {
+              "text": "Swing",
+              "votes": 28,
+              "accept": "swings"
+            },
+            {
+              "text": "Climb",
+              "votes": 17,
+              "accept": "monkey bars, jungle gym, climbing"
+            },
+            {
+              "text": "Run or play tag",
+              "votes": 12,
+              "accept": "run, tag, chase"
+            },
+            {
+              "text": "Play in the sandbox",
+              "votes": 7,
+              "accept": "sandbox, sand"
+            },
+            {
+              "text": "Use the seesaw",
+              "votes": 4,
+              "accept": "seesaw, teeter-totter"
+            }
+          ]
+        },
+        {
+          "text": "Name an animal that makes a loud noise.",
+          "category": "Kids",
+          "answers": [
+            {
+              "text": "Lion",
+              "votes": 29
+            },
+            {
+              "text": "Dog",
+              "votes": 24
+            },
+            {
+              "text": "Elephant",
+              "votes": 17
+            },
+            {
+              "text": "Rooster",
+              "votes": 13
+            },
+            {
+              "text": "Cow",
+              "votes": 10
+            },
+            {
+              "text": "Monkey",
               "votes": 7
-            },
-            {
-              "text": "Shoes",
-              "votes": 2
             }
-          ],
-          "category": "Sasha & Family"
+          ]
         },
         {
-          "text": "Name something someone gets caught doing secretly at Thanksgiving.",
-          "category": "Thanksgiving",
+          "text": "Name something you might find in a child's backpack.",
+          "category": "Kids",
           "answers": [
             {
-              "text": "Sneaking / sampling food",
-              "votes": 4
+              "text": "Books or notebooks",
+              "votes": 30,
+              "accept": "books, notebook"
             },
             {
-              "text": "Picking their nose",
-              "votes": 4
+              "text": "Lunch or snack",
+              "votes": 24,
+              "accept": "lunch, snack, lunchbox"
             },
             {
-              "text": "Sneaking dessert",
-              "votes": 3
+              "text": "Pencils or pens",
+              "votes": 18,
+              "accept": "pencil, pen, crayons, markers"
             },
             {
-              "text": "Getting extra servings",
-              "votes": 2
+              "text": "Water bottle",
+              "votes": 13,
+              "accept": "water, drink"
+            },
+            {
+              "text": "Folder or homework",
+              "votes": 10,
+              "accept": "folder, homework, papers"
+            },
+            {
+              "text": "Toy",
+              "votes": 5,
+              "accept": "toys, fidget"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-welcome-wagon",
+      "name": "The Welcome Wagon",
+      "questions": [
+        {
+          "text": "Name something people do just before company comes over.",
+          "category": "Everyday",
+          "answers": [
+            {
+              "text": "Clean up",
+              "votes": 39,
+              "accept": "clean, tidy, vacuum"
+            },
+            {
+              "text": "Cook or prepare food",
+              "votes": 24,
+              "accept": "cook, food, snacks"
+            },
+            {
+              "text": "Hide clutter",
+              "votes": 14,
+              "accept": "hide stuff, stuff in closet"
+            },
+            {
+              "text": "Clean the bathroom",
+              "votes": 10,
+              "accept": "bathroom, toilet"
+            },
+            {
+              "text": "Change clothes",
+              "votes": 7,
+              "accept": "get dressed, shower"
+            },
+            {
+              "text": "Put on music",
+              "votes": 6,
+              "accept": "music"
+            }
+          ]
+        },
+        {
+          "text": "Name something people look for when they're hungry between meals.",
+          "category": "Everyday",
+          "answers": [
+            {
+              "text": "Chips",
+              "votes": 27,
+              "accept": "potato chips"
+            },
+            {
+              "text": "Fruit",
+              "votes": 22
+            },
+            {
+              "text": "Cookies",
+              "votes": 19,
+              "accept": "cookie"
+            },
+            {
+              "text": "Crackers",
+              "votes": 12,
+              "accept": "cracker"
+            },
+            {
+              "text": "Yogurt",
+              "votes": 11
+            },
+            {
+              "text": "Nuts",
+              "votes": 9,
+              "accept": "peanuts, almonds"
+            }
+          ]
+        },
+        {
+          "text": "Name something you put on before going outside on a cold day.",
+          "category": "Winter",
+          "answers": [
+            {
+              "text": "Coat",
+              "votes": 35,
+              "accept": "jacket"
+            },
+            {
+              "text": "Hat",
+              "votes": 20
+            },
+            {
+              "text": "Gloves or mittens",
+              "votes": 18,
+              "accept": "gloves, mittens"
+            },
+            {
+              "text": "Scarf",
+              "votes": 13
+            },
+            {
+              "text": "Boots",
+              "votes": 9
+            },
+            {
+              "text": "Warm socks",
+              "votes": 5,
+              "accept": "socks"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-block-party",
+      "name": "The Block Party",
+      "questions": [
+        {
+          "text": "Name something kids like to do when school is closed for snow.",
+          "category": "Winter",
+          "answers": [
+            {
+              "text": "Play in the snow",
+              "votes": 31,
+              "accept": "snow, snowball fight"
+            },
+            {
+              "text": "Go sledding",
+              "votes": 23,
+              "accept": "sled, sledding"
+            },
+            {
+              "text": "Build a snowman",
+              "votes": 18,
+              "accept": "snowman"
+            },
+            {
+              "text": "Watch TV or movies",
+              "votes": 12,
+              "accept": "TV, movies"
+            },
+            {
+              "text": "Play video games",
+              "votes": 10,
+              "accept": "video games, games"
+            },
+            {
+              "text": "Drink hot chocolate",
+              "votes": 6,
+              "accept": "hot chocolate, cocoa"
+            }
+          ]
+        },
+        {
+          "text": "Name something people do at a birthday party.",
+          "category": "Party",
+          "answers": [
+            {
+              "text": "Eat cake",
+              "votes": 33,
+              "accept": "cake, cupcakes"
+            },
+            {
+              "text": "Open presents",
+              "votes": 23,
+              "accept": "presents, gifts"
+            },
+            {
+              "text": "Sing Happy Birthday",
+              "votes": 17,
+              "accept": "sing, happy birthday"
+            },
+            {
+              "text": "Play games",
+              "votes": 13,
+              "accept": "games, pin the tail"
+            },
+            {
+              "text": "Dance",
+              "votes": 8,
+              "accept": "dancing"
+            },
+            {
+              "text": "Take pictures",
+              "votes": 6,
+              "accept": "pictures, photos"
+            }
+          ]
+        },
+        {
+          "text": "Name something people bring to a potluck.",
+          "category": "Party",
+          "answers": [
+            {
+              "text": "Dessert",
+              "votes": 25,
+              "accept": "cake, cookies, pie"
+            },
+            {
+              "text": "Salad",
+              "votes": 21,
+              "accept": "potato salad"
+            },
+            {
+              "text": "Mac and cheese",
+              "votes": 17,
+              "accept": "macaroni"
+            },
+            {
+              "text": "Chicken",
+              "votes": 15,
+              "accept": "fried chicken, wings"
+            },
+            {
+              "text": "Drinks",
+              "votes": 12,
+              "accept": "soda, juice"
+            },
+            {
+              "text": "Chips and dip",
+              "votes": 10,
+              "accept": "chips, dip"
             }
           ]
         }

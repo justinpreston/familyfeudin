@@ -9,8 +9,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import engine as E  # noqa: E402
 
-with open(os.path.join(ROOT, "data", "answer_key.json"), encoding="utf-8") as f:
+# Rule tests use the Sasha's Sweet 16 key (it has Sasha questions, Team Blaze, etc.).
+with open(os.path.join(ROOT, "data", "editions", "sasha-sweet16.json"), encoding="utf-8") as f:
     RAW_KEY = json.load(f)
+with open(os.path.join(ROOT, "data", "answer_key.json"), encoding="utf-8") as f:
+    LIVE_KEY = json.load(f)
 SHUFFLED = E.normalize_key(RAW_KEY)                    # how the party runs: random rounds
 # Fixed rounds (each team's first 3 questions, the Director Guide set) so play tests are predictable.
 KEY = E.normalize_key(dict(RAW_KEY, shuffle=False,
@@ -474,3 +477,47 @@ class Fixes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NeighborhoodEdition(unittest.TestCase):
+    """The live key: 15 questions whose points already add up to 100 per board."""
+    K = E.normalize_key(LIVE_KEY)
+
+    def test_live_key_settings(self):
+        self.assertEqual(self.K["roundSize"], 5)
+        self.assertEqual(self.K["featuredMin"], 0)
+        self.assertTrue(self.K["votesArePoints"])
+        self.assertEqual(len(E.question_pool(self.K)), 15)
+
+    def test_points_match_the_spreadsheet(self):
+        for q in E.question_pool(self.K):
+            v = [a["votes"] for a in q["answers"]]
+            self.assertEqual(sum(v), 100, q["text"])
+            self.assertEqual(E.board_points(v), v, q["text"])
+
+    def test_round_uses_round_size_and_no_sasha(self):
+        s = E.new_state()
+        tid = self.K["teams"][0]["id"]
+        E.apply(s, self.K, "start_team", {"team": tid}, T0, random.Random(1))
+        self.assertEqual(len(s["run"]["questions"]), 5)
+
+    def test_three_teams_cover_all_15(self):
+        used, rng = [], random.Random(7)
+        for _ in range(3):
+            used += [q["text"] for q in E.pick_round(self.K, used, rng, size=5, sasha_min=0)]
+        self.assertEqual(len(set(u.lower() for u in used)), 15)
+
+    def test_host_view_exposes_settings(self):
+        v = E.host_view(E.new_state(), self.K, T0)
+        self.assertTrue(v["key"]["votesArePoints"])
+        self.assertEqual(v["pool"]["roundSize"], 5)
+        self.assertEqual(v["teams"][0]["questions"], 5)
+
+    def test_old_keys_keep_defaults(self):
+        self.assertEqual(KEY["roundSize"], E.ROUND_SIZE)
+        self.assertEqual(KEY["featuredMin"], E.SASHA_MIN)
+        self.assertFalse(KEY["votesArePoints"])
+
+    def test_bad_round_size_rejected(self):
+        with self.assertRaises(E.GameError):
+            E.normalize_key(dict(LIVE_KEY, roundSize=0))

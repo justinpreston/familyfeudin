@@ -1,4 +1,4 @@
-/* Sasha's Family Is Feuding - shared browser helpers.
+/* Neighborhood Family Feud - shared browser helpers.
    Feud.connect() long-polls the server: updates arrive as soon as anything
    changes, and the connection repairs itself after Wi-Fi blips or restarts. */
 (function () {

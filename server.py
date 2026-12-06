@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Sasha's Family Is Feuding - local game server (Python 3 standard library only).
+"""Neighborhood Family Feud - local game server (Python 3 standard library only).
 
-  /        Game board   (TV in the movie room)
+  /        Game board   (TV at the party)
   /host    Host controls (phone)
   /editor  Answer-key editor
 
@@ -568,7 +568,7 @@ def main():
     bar = "=" * 66
     done = len(STATE["results"])
     print("\n" + bar)
-    print("   SASHA'S FAMILY IS FEUDING  -  Movie Room Station")
+    print("   NEIGHBORHOOD FAMILY FEUD  -  Party Station")
     print(bar)
     print("\n   GAME BOARD (TV):        http://localhost:%d" % PORT)
     print("   CONNECT YOUR PHONE:     http://localhost:%d/setup   (scan the QR code)" % PORT)

@@ -1,11 +1,12 @@
-"""Sasha's Family Is Feuding - station-mode game engine.
+"""Family Feudin' - station-mode game engine (Neighborhood Family Feud edition).
 
 Each team plays alone: a countdown clock per question,
 up to 3 strikes. A question ends on 3 strikes, when time runs out, or when every
 answer is found. Remaining answers can then be revealed for no points.
 
 Questions: every team's questions form one shared pool. When a team starts, it
-draws ROUND_SIZE (7) random questions, at least SASHA_MIN (3) of them about Sasha,
+draws the key's "roundSize" (default ROUND_SIZE, 7) random questions, at least
+"featuredMin" (default SASHA_MIN, 3) of them about Sasha when the key has any,
 preferring questions no team has played yet this game, so the whole pool gets used.
 Rounds may repeat questions once the pool runs out of unplayed ones.
 (Set "shuffle": false in the key to give each team its own listed questions instead.)
@@ -104,6 +105,15 @@ def normalize_key(raw):
         raise GameError("Clock must be 10 to 600 seconds")
     if not 1 <= strikes <= 9:
         raise GameError("Strikes must be 1 to 9")
+    try:
+        round_size = int(raw.get("roundSize", ROUND_SIZE))
+        featured_min = int(raw.get("featuredMin", SASHA_MIN))
+    except (TypeError, ValueError):
+        raise GameError("Questions per team must be a whole number")
+    if not 1 <= round_size <= 20:
+        raise GameError("Questions per team must be 1 to 20")
+    if not 0 <= featured_min <= 20:
+        raise GameError("Featured questions per team must be 0 to 20")
     teams_in = raw.get("teams")
     if not isinstance(teams_in, list) or not teams_in:
         raise GameError("Add at least one team")
@@ -135,8 +145,12 @@ def normalize_key(raw):
             if sum(a["votes"] for a in q["answers"]) > survey:
                 raise GameError('%s: "%s" has more votes than people surveyed (%d)' % (name, q["text"][:40], survey))
         teams.append({"id": tid, "name": name, "questions": questions})
-    return {"surveySize": survey, "seconds": seconds, "strikes": strikes, "teams": teams,
-            "shuffle": raw.get("shuffle", True) is not False}
+    out = {"surveySize": survey, "seconds": seconds, "strikes": strikes, "teams": teams,
+           "shuffle": raw.get("shuffle", True) is not False,
+           "roundSize": round_size, "featuredMin": featured_min,
+           # True when the key's "votes" are already game points (each board adds up to 100).
+           "votesArePoints": raw.get("votesArePoints") is True}
+    return out
 
 
 def team_max(questions):
@@ -323,7 +337,9 @@ def apply(state, key, action, p, now, rng=None):
         if t["id"] in state["results"]:
             raise GameError("%s already played. Use Reset to let them play again." % t["name"])
         used = state.setdefault("used", [])
-        src = pick_round(key, used, rng) if key.get("shuffle", True) else t["questions"]
+        src = (pick_round(key, used, rng, size=key.get("roundSize", ROUND_SIZE),
+                          sasha_min=key.get("featuredMin", SASHA_MIN))
+               if key.get("shuffle", True) else t["questions"])
         qs = copy.deepcopy(src)  # later edits to the key don't change a running game
         for qq in qs:
             score_question(qq)
@@ -536,14 +552,16 @@ def host_view(state, key, now):
     shuffle = key.get("shuffle", True)
     pool = question_pool(key)
     v["teams"] = [{"id": t["id"], "name": t["name"],
-                   "questions": min(ROUND_SIZE, len(pool)) if shuffle else len(t["questions"]),
+                   "questions": min(key.get("roundSize", ROUND_SIZE), len(pool)) if shuffle else len(t["questions"]),
                    "max": None if shuffle else team_max(t["questions"]),
                    "played": t["id"] in state["results"]} for t in key["teams"]]
     v["pool"] = {"total": len(pool), "sasha": sum(1 for q in pool if is_sasha(q)),
                  "unplayed": sum(1 for q in pool if q["text"].lower() not in {u.lower() for u in state.get("used", [])}),
-                 "shuffle": shuffle, "roundSize": ROUND_SIZE, "sashaMin": SASHA_MIN}
+                 "shuffle": shuffle, "roundSize": key.get("roundSize", ROUND_SIZE),
+                 "sashaMin": key.get("featuredMin", SASHA_MIN)}
     v["results"] = state["results"]
-    v["key"] = {"surveySize": key["surveySize"], "seconds": key["seconds"], "strikes": key["strikes"]}
+    v["key"] = {"surveySize": key["surveySize"], "seconds": key["seconds"], "strikes": key["strikes"],
+                "votesArePoints": key.get("votesArePoints", False)}
     return v
 
 

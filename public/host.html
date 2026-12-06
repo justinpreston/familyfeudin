@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#050407">
+<meta name="theme-color" content="#040507">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-title" content="Feud Host">
 <link rel="apple-touch-icon" href="/static/icon.png">
 <link rel="icon" href="/static/icon.png">
-<title>Host · Sasha's Family Is Feuding</title>
+<title>Host · Neighborhood Family Feud</title>
 <link rel="stylesheet" href="/static/theme.css">
 <style>
-body{min-height:100vh;background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba(76,29,149,.55),transparent 70%) fixed,#050407;
+body{min-height:100vh;background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba(29,81,149,.55),transparent 70%) fixed,#040507;
   padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
 .wrap{max-width:640px;margin:0 auto;padding:0 12px 20px}
-.top{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;background:rgba(5,4,7,.92);
-  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2a2135}
+.top{position:sticky;top:0;z-index:20;padding:calc(env(safe-area-inset-top) + 8px) 12px 0;background:rgba(4,5,7,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #212a35}
 .top-in{max-width:640px;margin:0 auto}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #connTxt{min-width:13ch}
@@ -26,8 +26,8 @@ body{min-height:100vh;background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba
 .tabs{display:flex;gap:4px;margin-top:8px}
 .tab{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;padding:10px 4px;border:0;background:none;color:var(--muted);font-weight:800;font-size:14px;border-bottom:3px solid transparent;cursor:pointer;text-align:center;text-decoration:none}
 .tab.on{color:var(--gold-300);border-bottom-color:var(--gold-400)}
-.card{margin-top:12px;border-radius:16px;padding:14px;background:linear-gradient(180deg,#140e1d,#0c0912);border:1.5px solid #2a2135}
-.card.hero{border-color:var(--gold-500);background:linear-gradient(180deg,#24103f,#0e0818)}
+.card{margin-top:12px;border-radius:16px;padding:14px;background:linear-gradient(180deg,#0e141d,#090d12);border:1.5px solid #212a35}
+.card.hero{border-color:var(--gold-500);background:linear-gradient(180deg,#10243f,#080f18)}
 .eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--plum-300)}
 .eyebrow.gold{color:var(--gold-400)}
 h2{margin:4px 0 0;font-size:19px;line-height:1.3}
@@ -46,60 +46,60 @@ h3{margin:0 0 8px;font-size:16px}
 .clock.hurry{color:#ff6b7d}
 .clock.paused,.clock.ready{color:var(--plum-200)}
 .chips{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
-.chip{font-size:12px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#050407;border:1.5px solid var(--gold-500);color:var(--gold-300);white-space:nowrap}
+.chip{font-size:12px;font-weight:900;letter-spacing:.04em;padding:5px 10px;border-radius:999px;background:#040507;border:1.5px solid var(--gold-500);color:var(--gold-300);white-space:nowrap}
 .qread{font-size:20px;line-height:1.3;margin:10px 0 2px;font-weight:800}
 .now{margin:8px 0 0;font-size:15px;font-weight:700;line-height:1.4;color:var(--plum-200)}
 .now b{color:var(--gold-300)}
 .card.hero .row{margin-top:12px}
 .strikes{display:inline-flex;gap:5px;vertical-align:middle}
-.strikes i{width:22px;height:22px;border-radius:6px;border:1.5px solid #3b2a52;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;color:transparent}
+.strikes i{width:22px;height:22px;border-radius:6px;border:1.5px solid #2a3b52;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;color:transparent}
 .strikes i.on{background:var(--red);border-color:#ffb3bd;color:#fff}
 
 /* answers */
 .answers{display:grid;gap:7px;margin-top:8px}
 .ans{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 10px;border-radius:12px;text-align:left;cursor:pointer;
-  border:1.5px solid #4c1d95;background:linear-gradient(180deg,#2a1050,#1c0b33);color:#fff}
+  border:1.5px solid #1d5195;background:linear-gradient(180deg,#102c50,#0b1c33);color:#fff}
 .ans .k{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold-btn);color:#1a1005;font-weight:900}
 .ans .t{flex:1;font-size:16.5px;font-weight:750;line-height:1.2}
 .ans .t small{display:block;font-size:12px;font-weight:600;color:var(--plum-300);margin-top:2px}
 .ans .t small.acc{color:var(--gold-200);font-style:italic}
 .ans .v{flex:none;text-align:right;font-weight:900;font-size:18px;color:var(--gold-300);line-height:1.1;font-variant-numeric:tabular-nums}
 .ans .v small{display:block;font-size:10.5px;font-weight:700;color:var(--plum-300)}
-.ans.found{background:#0c0912;border-color:#2a2135;color:var(--muted)}
-.ans.found .k{background:#2a2135;color:var(--gold-300)}
+.ans.found{background:#090d12;border-color:#212a35;color:var(--muted)}
+.ans.found .k{background:#212a35;color:var(--gold-300)}
 .ans.found .t small{color:var(--gold-400);font-style:normal}
-.ans.shown{background:#0c0912;border-color:#2a2135;color:#6f6385}
-.ans.shown .k{background:#1b1325;color:#6f6385}
+.ans.shown{background:#090d12;border-color:#212a35;color:#637285}
+.ans.shown .k{background:#131b25;color:#637285}
 .ans:disabled{cursor:default}
 .ans:disabled:not(.found):not(.shown){opacity:.5}
 .ans:active:not(:disabled){transform:scale(.985);filter:brightness(1.2)}
-.peek{flex:none;min-height:44px;padding:4px 12px;border-radius:999px;border:1.5px solid #3b2a52;background:#0c0912;color:var(--plum-200);font-weight:900;font-size:13px;cursor:pointer}
+.peek{flex:none;min-height:44px;padding:4px 12px;border-radius:999px;border:1.5px solid #2a3b52;background:#090d12;color:var(--plum-200);font-weight:900;font-size:13px;cursor:pointer}
 .peek.on{border-color:var(--gold-500);color:var(--gold-300)}
 .answers.veiled .ans.hidden .t,.answers.veiled .ans.hidden .v{filter:blur(7px);-webkit-user-select:none;user-select:none}
 .veil-note{margin:6px 0 0;font-size:13px;color:var(--muted)}
 
 /* team list */
-.team{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#0c0912;border:1.5px solid #2a2135;margin-top:8px}
+.team{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:#090d12;border:1.5px solid #212a35;margin-top:8px}
 .team .n{font-weight:900;font-size:17px}
 .team .n small{display:block;font-weight:700;font-size:12.5px;color:var(--muted);margin-top:2px}
 .team .sc{font-family:var(--font-display);font-size:26px;font-weight:900;color:var(--gold-300);text-align:right}
 .team.done{opacity:.8}
 .team .btn{min-height:46px}
 .brk{display:grid;gap:6px;margin-top:10px}
-.brk div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#0c0912;font-size:14.5px;font-weight:700}
+.brk div{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:#090d12;font-size:14.5px;font-weight:700}
 .brk b{color:var(--gold-300);white-space:nowrap}
 .bigscore{font-family:var(--font-display);font-size:64px;font-weight:900;line-height:1;color:var(--gold-300)}
 .bigscore small{font-size:22px;color:var(--plum-300)}
 details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:15px;padding:4px 0}
-.buzz-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:#0c0912}
+.buzz-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:10px;padding:10px;border-radius:12px;background:#090d12}
 .buzz-row .lbl{font-weight:800}.buzz-row .lbl small{display:block;font-weight:700;font-size:12.5px;color:var(--muted)}
 .buzz-row .lbl small.set{color:var(--green)}
-.seg{display:flex;border-radius:12px;overflow:hidden;border:1.5px solid #3b2a52}
-.seg button{flex:1;min-height:42px;border:0;background:#0c0912;color:var(--muted);font-weight:900;cursor:pointer}
+.seg{display:flex;border-radius:12px;overflow:hidden;border:1.5px solid #2a3b52}
+.seg button{flex:1;min-height:42px;border:0;background:#090d12;color:var(--muted);font-weight:900;cursor:pointer}
 .seg button.on{background:var(--gold-btn);color:#1a1005}
 
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:8px 10px calc(env(safe-area-inset-bottom) + 8px);
-  background:rgba(5,4,7,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #3b2a52}
+  background:rgba(4,5,7,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid #2a3b52}
 .dock-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:8px}
 .dock .btn{min-height:62px;font-size:19px}
 .dock.no-wrong .dock-in{grid-template-columns:1fr}
@@ -111,7 +111,7 @@ details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:1
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="brand"><b class="gold-text">Sasha's Family Is Feuding</b><span class="conn bad" id="conn" role="status"><span class="dot"></span><span id="connTxt">Connecting</span></span></div>
+    <div class="brand"><b class="gold-text">Neighborhood Family Feud</b><span class="conn bad" id="conn" role="status"><span class="dot"></span><span id="connTxt">Connecting</span></span></div>
     <nav class="tabs">
       <button class="tab on" data-tab="game">Station</button>
       <button class="tab" data-tab="setup">Results &amp; Setup</button>
@@ -319,7 +319,7 @@ details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:1
               : a.accept ? "also: " + a.accept : "";
       if (sub) t.appendChild(el("small", a.state === "hidden" && a.accept ? "acc" : null, sub));
       b.appendChild(t);
-      var v = el("span", "v", a.points + (a.points === 1 ? " pt" : " pts")); v.appendChild(el("small", null, a.votes + " of " + S.key.surveySize + " surveyed"));
+      var v = el("span", "v", a.points + (a.points === 1 ? " pt" : " pts")); if (!S.key.votesArePoints) v.appendChild(el("small", null, a.votes + " of " + S.key.surveySize + " surveyed"));
       b.appendChild(v);
       b.disabled = !connected || a.state !== "hidden" || r.qphase === "ready";
       b.addEventListener("click", function () {
@@ -421,8 +421,8 @@ details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:1
 
     var g = card();
     g.appendChild(el("h3", null, "Game settings"));
-    g.appendChild(el("p", "muted", "Survey size: " + S.key.surveySize + " people · Clock: " + S.key.seconds + " seconds per question · " + S.key.strikes +
-      " strikes. Points are TV-show style: every question is worth 100 points, split by each answer's share of the votes. A team's score is its total points. " + (S.pool && S.pool.shuffle ? "Each team gets " + Math.min(S.pool.roundSize, S.pool.total) + " random questions (at least " + S.pool.sashaMin + " about Sasha) from " + S.pool.total + " in the answer key, unplayed ones first · " + S.pool.unplayed + " not played yet. " : "") + "Change settings and questions in the Answer key editor."));
+    g.appendChild(el("p", "muted", (S.key.votesArePoints ? "" : "Survey size: " + S.key.surveySize + " people · ") + "Clock: " + S.key.seconds + " seconds per question · " + S.key.strikes +
+      " strikes. Points are TV-show style: every question is worth 100 points, split by each answer's share of the board. A team's score is its total points. " + (S.pool && S.pool.shuffle ? "Each team gets " + Math.min(S.pool.roundSize, S.pool.total) + " random questions" + (S.pool.sashaMin && S.pool.sasha ? " (at least " + S.pool.sashaMin + " about Sasha)" : "") + " from " + S.pool.total + " in the answer key, unplayed ones first · " + S.pool.unplayed + " not played yet. " : "") + "Change settings and questions in the Answer key editor."));
     var ng = btn("New game (clear every team's score)", "red wide", function (b) {
       if (confirm((S.phase === "playing" ? S.run.name + " is playing right now - their game stops too.\n\n" : "") + "Clear EVERY team's score and start the station over? This can't be undone.")) send("new_game", {}, b);
     });
