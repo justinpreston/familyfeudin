@@ -17,6 +17,7 @@ import os
 import pathlib
 import random
 import socket
+import socketserver
 import subprocess
 import sys
 import threading
@@ -32,8 +33,23 @@ FROZEN = getattr(sys, "frozen", False)  # running as a packaged .exe (PyInstalle
 ROOT = pathlib.Path(__file__).resolve().parent
 BUNDLE = pathlib.Path(getattr(sys, "_MEIPASS", ROOT))  # read-only files shipped inside the .exe
 PUBLIC = BUNDLE / "public"
-# Saved games and the answer key live next to the .exe so they survive restarts and can be edited.
-DATA = (pathlib.Path(sys.executable).resolve().parent if FROZEN else ROOT) / "data"
+
+
+def data_dir(frozen=FROZEN, platform=sys.platform, executable=sys.executable, root=ROOT, home=None):
+    """Where saved games, the PIN and the answer key live.
+
+    Source checkout: ./data. Windows .exe: a data folder next to the .exe.
+    Mac .app: ~/Library/Application Support/Family Feudin, because the inside of an .app
+    must not be written to (it breaks the app's signature and can be read-only).
+    """
+    if not frozen:
+        return pathlib.Path(root) / "data"
+    if platform == "darwin":
+        return pathlib.Path(home or pathlib.Path.home()) / "Library" / "Application Support" / "Family Feudin"
+    return pathlib.Path(executable).resolve().parent / "data"
+
+
+DATA = data_dir()
 KEY_FILE = DATA / "answer_key.json"
 
 
@@ -539,6 +555,13 @@ def connect_info():
 
 
 class QuietServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer.server_bind looks up the machine's full DNS name, which can stall for
+        # several seconds on a Mac. Nothing here uses that name, so skip the lookup.
+        socketserver.TCPServer.server_bind(self)
+        host, port = self.server_address[:2]
+        self.server_name, self.server_port = host, port
+
     def handle_error(self, request, client_address):
         # A browser dropping a long-poll is normal: stay quiet. Anything else still prints.
         if isinstance(sys.exc_info()[1], (BrokenPipeError, ConnectionResetError, ConnectionAbortedError)):
@@ -582,6 +605,8 @@ def main():
         len(KEY["teams"]), KEY["surveySize"], KEY["seconds"], KEY["strikes"]))
     print("   %s" % ("Resumed: %d team(s) already played" % done if RESUMED else "New game: no teams have played yet"))
     print("   Results are saved after every tap and survive a restart.")
+    if FROZEN:
+        print("   Saved in: %s" % DATA)
     print("\n   Leave this window open. Control+C to stop.\n" + bar + "\n", flush=True)
     if FROZEN and "--no-browser" not in sys.argv:
         threading.Timer(1.0, webbrowser.open, ["http://localhost:%d/setup" % PORT]).start()

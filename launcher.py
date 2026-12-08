@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Windows desktop launcher for the Family Feudin game server."""
+"""Desktop launcher (Windows and Mac) for the Family Feudin game server."""
 import ctypes
 import hashlib
 import logging
 import os
 import queue
+import subprocess
 import sys
 import threading
 import time
@@ -18,7 +19,23 @@ from tkinter import messagebox, ttk
 PORT = int(os.environ.get("FEUD_PORT", "8765"))
 ROOT = Path(__file__).resolve().parent
 BUNDLE = Path(getattr(sys, "_MEIPASS", ROOT))
-LOG_DIR = Path(os.environ.get("LOCALAPPDATA", Path.home())) / "SashasFamilyFeudin" / "logs"
+IS_MAC = sys.platform == "darwin"
+
+
+def log_dir(platform=sys.platform, environ=os.environ, home=None):
+    home = Path(home or Path.home())
+    if platform == "darwin":
+        return home / "Library" / "Logs" / "Family Feudin"
+    return Path(environ.get("LOCALAPPDATA", home)) / "SashasFamilyFeudin" / "logs"
+
+
+LOG_DIR = log_dir()
+UI_FONT = "Helvetica Neue" if IS_MAC else "Segoe UI"
+
+
+def ui_font(size, *style):
+    # Tk on the Mac draws points smaller than on Windows, so scale up to match.
+    return (UI_FONT, round(size * 1.3) if IS_MAC else size) + style
 LOG_FILE = LOG_DIR / "launcher.log"
 
 
@@ -116,13 +133,18 @@ class Launcher:
         self.log_stream = None
         self._build_ui()
         self.root.protocol("WM_DELETE_WINDOW", self._close)
+        if IS_MAC:
+            # Cmd+Q and the Dock's Quit ask before stopping, like the window's close button;
+            # clicking the Dock icon brings the window back.
+            self.root.createcommand("::tk::mac::Quit", self._close)
+            self.root.createcommand("::tk::mac::ReopenApplication", self._show)
         self.root.after(100, self._poll)
         self._start_server()
 
     def _build_ui(self):
         self.root.title("Family Feudin")
-        self.root.geometry("570x420")
-        self.root.minsize(510, 390)
+        self.root.geometry("640x470" if IS_MAC else "570x420")
+        self.root.minsize(*((580, 440) if IS_MAC else (510, 390)))
         self.root.configure(bg="#17121f")
         icon = BUNDLE / "public" / "icon.png"
         if icon.exists():
@@ -131,18 +153,18 @@ class Launcher:
 
         style = ttk.Style(self.root)
         style.theme_use("clam")
-        style.configure(".", background="#17121f", foreground="#f1edf6", font=("Segoe UI", 10))
+        style.configure(".", background="#17121f", foreground="#f1edf6", font=ui_font(10))
         style.configure("TFrame", background="#17121f")
         style.configure("Title.TLabel", background="#17121f", foreground="#f2d57e",
-                        font=("Segoe UI", 19, "bold"))
+                        font=ui_font(19, "bold"))
         style.configure("Subtitle.TLabel", background="#17121f", foreground="#ded9e8",
-                        font=("Segoe UI", 10))
-        style.configure("Status.TLabel", background="#17121f", font=("Segoe UI", 11, "bold"))
+                        font=ui_font(10))
+        style.configure("Status.TLabel", background="#17121f", font=ui_font(11, "bold"))
         style.configure("TButton", background="#362944", foreground="#f7f3ff",
                         bordercolor="#6c5a7a", focuscolor="#f2d57e", padding=(9, 7))
         style.map("TButton", background=[("disabled", "#28212f"), ("active", "#503865")],
                   foreground=[("disabled", "#a99eaf")])
-        style.configure("Action.TButton", font=("Segoe UI", 10), padding=(10, 12))
+        style.configure("Action.TButton", font=ui_font(10), padding=(10, 12))
         style.configure("TSeparator", background="#574e62")
 
         frame = ttk.Frame(self.root, padding=(28, 22))
@@ -234,6 +256,11 @@ class Launcher:
             self.root.focus_force()
         self.root.after(150, self._poll)
 
+    def _show(self):
+        self.root.deiconify()
+        self.root.lift()
+        self.root.focus_force()
+
     def _pin(self):
         return self.server_module.HOST_PIN if self.server_module else ""
 
@@ -243,7 +270,7 @@ class Launcher:
         try:
             opened = webbrowser.open(f"http://localhost:{PORT}{path}", new=2)
             if not opened:
-                raise OSError("Windows could not open your default browser.")
+                raise OSError("Could not open your default browser.")
         except Exception as error:
             logging.exception("Could not open browser page %s", path)
             messagebox.showerror("Could not open page", f"{error}\n\nDetails are in:\n{LOG_FILE}",
@@ -251,8 +278,11 @@ class Launcher:
 
     def _open_logs(self):
         try:
-            os.startfile(str(LOG_DIR))
-        except OSError as error:
+            if IS_MAC:
+                subprocess.run(["open", str(LOG_DIR)], check=True, timeout=10)
+            else:
+                os.startfile(str(LOG_DIR))
+        except (OSError, subprocess.SubprocessError) as error:
             messagebox.showerror("Could not open logs", str(error), parent=self.root)
 
     def _close(self):
