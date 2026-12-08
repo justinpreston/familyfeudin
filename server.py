@@ -60,7 +60,8 @@ LOOPBACK = ("127.0.0.1", "::1", "::ffff:127.0.0.1")
 PAGES = {"/": "board.html", "/board": "board.html", "/host": "host.html", "/editor": "editor.html"}
 LOCAL_ONLY_PAGES = {"/setup": "setup.html"}  # shows the PIN, so only the Mac itself may open it
 STATIC = {"theme.css": "text/css; charset=utf-8", "client.js": "application/javascript; charset=utf-8",
-          "qrcode.js": "application/javascript; charset=utf-8", "icon.png": "image/png"}
+          "qrcode.js": "application/javascript; charset=utf-8", "theme.js": "application/javascript; charset=utf-8",
+          "icon.png": "image/png"}
 STATIC.update({f"sounds/{clip.name}": "audio/wav" for clip in (PUBLIC / "sounds").glob("*.wav")})
 
 COND = threading.Condition()

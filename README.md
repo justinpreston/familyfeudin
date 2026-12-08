@@ -87,6 +87,10 @@ Open the **Answer-key editor** to change anything:
 - **Paste** a whole key (format shown in the editor, starting each team with `Team:`), and **Export/Import JSON** to back it up.
 - Press **Save**. A team already playing keeps the version it started with.
 
+## Light or dark look
+
+Every screen starts in the usual dark winter-night look. To switch, tap the **Look** button (top of the host phone, setup page and answer-key editor) or pick **Look** in the TV board's **Settings**. It cycles **Dark → Light → Auto** (Auto follows the device's own light/dark setting). Each device remembers its own choice, and tabs on the same Mac follow along, so changing it on the setup page also changes the TV board.
+
 ## Paper backup
 If anything fails, switch to the printed answer sheets. The host phone always shows **points found** and **strikes** for the current question, and the final screen lists points per question, so you can transfer mid-game as the guide describes.
 

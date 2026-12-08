@@ -6,6 +6,7 @@
 <title>Neighborhood Family Feud</title>
 <link rel="icon" href="/static/icon.png">
 <link rel="stylesheet" href="/static/theme.css">
+<script src="/static/theme.js"></script>
 <style>
 html,body{height:100%;overflow:hidden}
 body{background:radial-gradient(ellipse 70% 55% at 50% -8%,rgba(40,117,217,.55),transparent 70%),
@@ -160,6 +161,38 @@ body.playing #play{display:grid}
 #loading{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:#040507;font-weight:800;font-size:3vh;color:var(--gold-300)}
 @media (max-aspect-ratio:1/1){.board{grid-template-columns:1fr;grid-auto-flow:row}.hdr{grid-template-columns:1fr 1fr}.timer{grid-column:1/-1;order:-1;margin:auto}.foot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* ---------- light look */
+html[data-theme=light] body{background:radial-gradient(ellipse 70% 55% at 50% -8%,rgba(92,159,246,.35),transparent 70%),radial-gradient(ellipse 60% 40% at 50% 110%,rgba(92,159,246,.25),transparent 70%),#eaf1fa}
+html[data-theme=light] #snow{opacity:.5;background-image:radial-gradient(circle,#9cc0ef 0 .18vh,transparent .3vh),radial-gradient(circle,#b5d4fd 0 .12vh,transparent .22vh),radial-gradient(circle,#9cc0ef 0 .25vh,transparent .38vh)}
+html[data-theme=light] .logo h1,html[data-theme=light] .bigt{filter:drop-shadow(0 .3vh 0 rgba(15,27,45,.15))}
+html[data-theme=light] .box{background:linear-gradient(180deg,#fff,#f3f7fc);border-color:#c5d2e2}
+html[data-theme=light] .box.team{background:linear-gradient(180deg,#fffaf0,#fff);box-shadow:0 0 3vh rgba(212,160,23,.25)}
+html[data-theme=light] .big,html[data-theme=light] .timer b,html[data-theme=light] .q h2,html[data-theme=light] .tname,html[data-theme=light] .rank,html[data-theme=light] .pip.now{color:var(--text)}
+html[data-theme=light] .timer{background:conic-gradient(var(--c) var(--p),#d5deea 0);box-shadow:0 0 3vh rgba(212,160,23,.25)}
+html[data-theme=light] .timer::before{background:radial-gradient(circle at 50% 30%,#fff,#e6eef8)}
+html[data-theme=light] .q{background:linear-gradient(180deg,#fff,#f3f7fc);border-color:#c5d2e2}
+html[data-theme=light] .board{background:linear-gradient(180deg,#f7faff,#e3ecf7);box-shadow:0 0 0 .5vh #b5d4fd,0 0 0 .8vh var(--gold-500),inset 0 0 3vh rgba(16,44,80,.12),0 0 5vh rgba(40,117,217,.2)}
+html[data-theme=light] .back{background:linear-gradient(180deg,#fff,#eaf1fa);box-shadow:inset 0 0 2vh rgba(40,117,217,.15)}
+html[data-theme=light] .back .txt{color:#0b1c33}
+html[data-theme=light] .slot.shown .back{border-color:#c5d2e2}
+html[data-theme=light] .slot.shown .back .txt{color:#6b7a8f}
+html[data-theme=light] .slot.shown .back .p{background:#dbe4ef;color:#56677d}
+html[data-theme=light] .slot.empty .front{background:#dfe7f1;border-color:#c9d5e3;box-shadow:none}
+html[data-theme=light] .xs span:not(.hit){background:#fff;border-color:#c5d2e2}
+html[data-theme=light] .pip,html[data-theme=light] .lr,html[data-theme=light] .brk div{background:#fff;border-color:#d5deea}
+html[data-theme=light] .pip.now{background:#fff7dc}
+html[data-theme=light] .lr.first,html[data-theme=light] .rank{background:linear-gradient(90deg,#fff3cc,#fff)}
+html[data-theme=light] #strikes{background:radial-gradient(circle,rgba(239,35,60,.25),rgba(238,243,249,.7))}
+html[data-theme=light] #banner{box-shadow:0 0 0 1vh rgba(15,27,45,.15),0 0 10vh rgba(212,160,23,.4)}
+html[data-theme=light] #banner .b1{color:#d6e7fe}
+html[data-theme=light] #banner .b2{background:linear-gradient(180deg,#fff6d6 0%,#fcd96b 30%,#f5c542 55%,#d4a017 80%,#8a6508 100%);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] #learn{background:radial-gradient(circle,#fff,#dbe8f7 70%)}
+html[data-theme=light] #ping,html[data-theme=light] #offline{background:#fff}
+html[data-theme=light] #offline{color:#9a5b00}
+html[data-theme=light] #loading{background:#eef3f9}
+html[data-theme=light] #boardSettings{color-scheme:light}
+html[data-theme=light] #boardSettings::backdrop{background:rgba(15,27,45,.4)}
 </style>
 </head>
 <body class="idle">
@@ -170,6 +203,8 @@ body.playing #play{display:grid}
   <h2 id="settingsTitle">Board settings</h2>
   <label for="soundClip">Sound clip</label>
   <select id="soundClip"></select>
+  <label for="themeSel">Look</label>
+  <select id="themeSel" data-theme-select></select>
   <form method="dialog">
     <button type="button" class="btn gold" id="playSound">Play</button>
     <button type="button" class="btn" id="stopSound">Stop</button>

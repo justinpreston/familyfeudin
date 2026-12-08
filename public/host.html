@@ -12,6 +12,7 @@
 <link rel="icon" href="/static/icon.png">
 <title>Host · Neighborhood Family Feud</title>
 <link rel="stylesheet" href="/static/theme.css">
+<script src="/static/theme.js"></script>
 <style>
 body{min-height:100vh;background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba(29,81,149,.55),transparent 70%) fixed,#040507;
   padding-bottom:calc(env(safe-area-inset-bottom) + 96px)}
@@ -21,6 +22,7 @@ body{min-height:100vh;background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba
 .top-in{max-width:640px;margin:0 auto}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:10px}
 #connTxt{min-width:13ch}
+.brand-r{display:flex;align-items:center;gap:10px}
 #conn.sending{color:var(--gold-300)}
 .brand b{font-family:var(--font-display);font-weight:900;font-size:17px;letter-spacing:.03em;text-transform:uppercase}
 .tabs{display:flex;gap:4px;margin-top:8px}
@@ -106,12 +108,36 @@ details summary{cursor:pointer;color:var(--plum-200);font-weight:800;font-size:1
 .kbd{display:none}
 @media (hover:hover) and (min-width:700px){.kbd{display:block}}
 #loading{text-align:center;padding:50px 0;color:var(--muted);font-weight:700}
+
+/* ---------- light look */
+html[data-theme=light] body{background:radial-gradient(ellipse 120% 50% at 50% 0%,rgba(92,159,246,.25),transparent 70%) fixed,#eef3f9}
+html[data-theme=light] .top{background:rgba(255,255,255,.92);border-bottom-color:#d5deea}
+html[data-theme=light] .card{background:#fff;border-color:#d5deea}
+html[data-theme=light] .card.hero{background:linear-gradient(180deg,#fffaf0,#fff)}
+html[data-theme=light] .clock{color:var(--text)}
+html[data-theme=light] .clock.hurry{color:#d0142c}
+html[data-theme=light] .chip{background:#fff}
+html[data-theme=light] .strikes i{border-color:#c5d2e2}
+html[data-theme=light] .ans{background:linear-gradient(180deg,#f5f9ff,#e6effb);border-color:#9cc0ef;color:var(--text)}
+html[data-theme=light] .ans.found{background:#f3f5f8;border-color:#d5deea;color:var(--muted)}
+html[data-theme=light] .ans.found .k{background:#d5deea}
+html[data-theme=light] .ans.shown{background:#f3f5f8;border-color:#d5deea;color:#98a5b5}
+html[data-theme=light] .ans.shown .k{background:#e6ebf1;color:#98a5b5}
+html[data-theme=light] .ans:active:not(:disabled){filter:brightness(.95)}
+html[data-theme=light] .peek{background:#fff;border-color:#c5d2e2}
+html[data-theme=light] .team{background:#fff;border-color:#d5deea}
+html[data-theme=light] .brk div,html[data-theme=light] .buzz-row{background:#f3f6fa}
+html[data-theme=light] .buzz-row .lbl small.set{color:#0f7a52}
+html[data-theme=light] .seg{border-color:#c5d2e2}
+html[data-theme=light] .seg button{background:#fff}
+html[data-theme=light] .seg button.on{background:var(--gold-btn)}
+html[data-theme=light] .dock{background:rgba(255,255,255,.95);border-top-color:#d5deea}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="top-in">
-    <div class="brand"><b class="gold-text">Neighborhood Family Feud</b><span class="conn bad" id="conn" role="status"><span class="dot"></span><span id="connTxt">Connecting</span></span></div>
+    <div class="brand"><b class="gold-text">Neighborhood Family Feud</b><span class="brand-r"><button type="button" class="theme-btn" data-theme-toggle>Look</button><span class="conn bad" id="conn" role="status"><span class="dot"></span><span id="connTxt">Connecting</span></span></span></div>
     <nav class="tabs">
       <button class="tab on" data-tab="game">Station</button>
       <button class="tab" data-tab="setup">Results &amp; Setup</button>

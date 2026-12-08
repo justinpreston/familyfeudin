@@ -6,9 +6,12 @@
 <meta name="robots" content="noindex">
 <title>Connect your phone · Neighborhood Family Feud</title>
 <link rel="stylesheet" href="/static/theme.css">
+<script src="/static/theme.js"></script>
 <style>
 body{min-height:100vh;background:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(40,117,217,.5),transparent 70%) fixed,#040507}
-.wrap{max-width:1100px;margin:0 auto;padding:20px 24px 40px}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:20px 24px 40px}
+.theme-corner{position:absolute;top:20px;right:24px}
+@media (max-width:600px){.theme-corner{position:static;margin-bottom:8px}}
 header{text-align:center}
 header small{display:block;font-size:13px;font-weight:800;letter-spacing:.45em;color:var(--plum-300);text-transform:uppercase}
 header h1{margin:6px 0 4px;font-family:var(--font-display);font-size:38px;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
@@ -54,11 +57,21 @@ ol b{color:#fff}
   #card h1{font-size:26px;margin:0 0 4px}#card h2{font-size:17px;margin:18px 0 6px}
   #card li,#card p{font-size:14px;line-height:1.5}
 }
+
+/* ---------- light look */
+html[data-theme=light] body{background:radial-gradient(ellipse 90% 50% at 50% 0%,rgba(92,159,246,.3),transparent 70%) fixed,#eef3f9}
+html[data-theme=light] .card{background:#fff;border-color:#d5deea}
+html[data-theme=light] .card.hero{background:linear-gradient(180deg,#fffaf0,#fff)}
+html[data-theme=light] .how,html[data-theme=light] ol b,html[data-theme=light] .tips td:first-child{color:var(--text)}
+html[data-theme=light] .status{background:#fff;border-color:#c5d2e2;color:#9a5b00}
+html[data-theme=light] .status.ok{color:#0f7a52}
+html[data-theme=light] .alt,html[data-theme=light] .tips td{border-top-color:#d5deea}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <button type="button" class="theme-btn theme-corner" data-theme-toggle>Look</button>
     <small>✦ Neighborhood Party Edition ✦</small>
     <h1 class="gold-text">Neighborhood Family Feud</h1>
     <p>This page is only on the Mac — it's your private setup screen. The TV board comes next.</p>
