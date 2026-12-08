@@ -58,3 +58,27 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pin-gate input{width:100%;text-align:center;font-size:32px;letter-spacing:.4em;font-weight:900;padding:12px;border-radius:12px;
   border:2px solid var(--gold-400);background:var(--panel);margin:10px 0}
 .pin-gate .err{color:#ffb3bd;min-height:20px;font-size:14px;font-weight:700}
+
+/* ---------- Light look (html[data-theme=light], set by theme.js; dark stays the default) */
+html{color-scheme:dark}
+html[data-theme=light]{color-scheme:light;
+  --black:#eef3f9; --ink:#ffffff; --panel:#ffffff; --line:#d5deea;
+  --plum-300:#2f5f9e; --plum-200:#1d4477;
+  --gold-100:#5c4204; --gold-200:#7d5a02; --gold-300:#8f6600; --gold-400:#b8860b;
+  --text:#0f1b2d; --muted:#56677d;
+  --gold-grad:linear-gradient(180deg,#d9a514 0%,#b8860b 45%,#8a6200 75%,#6b4c00 100%);
+}
+html[data-theme=light] .btn{background:#fff;border-color:#c5d2e2}
+html[data-theme=light] .btn.gold{background:var(--gold-btn);border-color:#d4a017;color:#1a1005}
+html[data-theme=light] .btn.plum{background:linear-gradient(180deg,#2875d9,#1d5195);border-color:#1d5195;color:#fff}
+html[data-theme=light] .btn.red{background:linear-gradient(180deg,#ff5a6e,#c1121f);border-color:#c1121f;color:#fff}
+html[data-theme=light] .btn.ghost{background:transparent;border-color:#c5d2e2;color:var(--plum-200)}
+html[data-theme=light] .conn.ok{color:#0f7a52}
+html[data-theme=light] .conn.bad{color:#9a5b00}
+html[data-theme=light] #toast{background:#fff;color:var(--text);box-shadow:0 10px 30px rgba(15,27,45,.2)}
+html[data-theme=light] #toast.err{color:#a10f1c}
+html[data-theme=light] .pin-gate{background:rgba(238,243,249,.97)}
+html[data-theme=light] .pin-gate .err{color:#c1121f}
+.theme-btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid #2a3b52;background:transparent;color:var(--plum-200);
+  font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+html[data-theme=light] .theme-btn{border-color:#c5d2e2}

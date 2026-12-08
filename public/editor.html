@@ -7,6 +7,7 @@
 <title>Answer Key · Neighborhood Family Feud</title>
 <link rel="icon" href="/static/icon.png">
 <link rel="stylesheet" href="/static/theme.css">
+<script src="/static/theme.js"></script>
 <style>
 body{min-height:100vh;background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(29,81,149,.5),transparent 70%) fixed,#040507;padding-bottom:60px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
@@ -65,12 +66,30 @@ td.pct{grid-row:2;grid-column:3;width:auto;min-width:48px}
 td.x{grid-row:2;grid-column:4;width:auto}
 }
 @media (max-width:640px){.settings{grid-template-columns:1fr}td.votes{width:64px}td.pct{width:48px;font-size:14px}td.rank{width:24px}}
+
+/* ---------- light look */
+html[data-theme=light] body{background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(92,159,246,.25),transparent 70%) fixed,#eef3f9}
+html[data-theme=light] .top{background:rgba(255,255,255,.93);border-bottom-color:#d5deea}
+html[data-theme=light] .card,html[data-theme=light] .q,html[data-theme=light] .panel{background:#fff;border-color:#d5deea}
+html[data-theme=light] .panel{border-color:var(--gold-500)}
+html[data-theme=light] .q.bad{border-color:var(--red)}
+html[data-theme=light] .team{background:linear-gradient(180deg,#f2f7ff,#fff);border-color:var(--gold-500)}
+html[data-theme=light] .badge{background:#e6ebf1}
+html[data-theme=light] .badge.gold{background:var(--gold-btn)}
+html[data-theme=light] .mini{background:#fff;border-color:#c5d2e2}
+html[data-theme=light] .mini.del{color:#c1121f}
+html[data-theme=light] textarea,html[data-theme=light] input[type=text],html[data-theme=light] input[type=number]{background:#fff;border-color:#c5d2e2}
+html[data-theme=light] input.accept{border-color:#d5deea}
+html[data-theme=light] td.pct{color:var(--text)}
+html[data-theme=light] .err{color:#c1121f}
+html[data-theme=light] .panel pre{background:#f3f6fa}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <h1 class="gold-text">Answer Key<small>Neighborhood Family Feud</small></h1>
+    <button type="button" class="btn ghost" data-theme-toggle>Look</button>
     <button class="btn ghost" id="btnPaste">Paste</button>
     <button class="btn ghost" id="btnImport">Import JSON</button>
     <button class="btn ghost" id="btnExport">Export JSON</button>
