@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Neighborhood Family Feud - local game server (Python 3 standard library only).
+"""Family Feudin' - local game server (Python 3 standard library only).
 
   /        Game board   (TV at the party)
   /host    Host controls (phone)
@@ -11,6 +11,7 @@ Usage:
 """
 import copy
 import hmac
+import html
 import ipaddress
 import json
 import os
@@ -51,6 +52,7 @@ def data_dir(frozen=FROZEN, platform=sys.platform, executable=sys.executable, ro
 
 DATA = data_dir()
 KEY_FILE = DATA / "answer_key.json"
+EDITIONS = BUNDLE / "data" / "editions"  # ready-made answer keys, offered in the editor
 
 
 def _exit(code):
@@ -75,7 +77,7 @@ LOOPBACK = ("127.0.0.1", "::1", "::ffff:127.0.0.1")
 
 PAGES = {"/": "board.html", "/board": "board.html", "/host": "host.html", "/editor": "editor.html"}
 LOCAL_ONLY_PAGES = {"/setup": "setup.html"}  # shows the PIN, so only the Mac itself may open it
-STATIC = {"theme.css": "text/css; charset=utf-8", "client.js": "application/javascript; charset=utf-8",
+STATIC = {"theme.css": "text/css; charset=utf-8", "skins.css": "text/css; charset=utf-8", "client.js": "application/javascript; charset=utf-8",
           "qrcode.js": "application/javascript; charset=utf-8", "theme.js": "application/javascript; charset=utf-8",
           "icon.png": "image/png"}
 STATIC.update({f"sounds/{clip.name}": "audio/wav" for clip in (PUBLIC / "sounds").glob("*.wav")})
@@ -220,6 +222,31 @@ def bump():
 
 if "--reset" in sys.argv:
     save_game()
+
+
+def edition_name(key):
+    return key["edition"]["title"] + " Family Feud"
+
+
+def render_page(name):
+    """A page with the live edition's name and skin filled in, so it paints right the first time."""
+    page = (PUBLIC / name).read_text(encoding="utf-8")
+    for token, value in KEY["edition"].items():
+        page = page.replace("{{%s}}" % token, html.escape(value))
+    return page.encode("utf-8")
+
+
+def saved_editions():
+    """Every ready-made answer key in data/editions (a broken file is skipped, not fatal)."""
+    out = []
+    for f in sorted(EDITIONS.glob("*.json")):
+        try:
+            key = E.normalize_key(json.loads(f.read_text(encoding="utf-8")))
+        except (OSError, ValueError, E.GameError) as e:
+            print("Skipping edition %s: %s" % (f.name, e))
+            continue
+        out.append({"id": f.stem, "name": edition_name(key), "key": key})
+    return out
 
 
 def view(role):
@@ -400,6 +427,10 @@ class Handler(BaseHTTPRequestHandler):
             with COND:
                 return self.send_json(200, {"key": KEY, "played": list(STATE["results"].keys()),
                                             "maxAnswers": E.MAX_ANSWERS, "maxQuestions": E.MAX_QUESTIONS})
+        if u.path == "/api/editions":
+            if not self.pin_ok(qs.get("pin")):
+                return
+            return self.send_json(200, {"editions": saved_editions()})
         if u.path == "/api/connect":
             if self.client_address[0] not in LOOPBACK:
                 return self.send_json(403, {"error": "Open this on the Mac running the game"})
@@ -407,7 +438,7 @@ class Handler(BaseHTTPRequestHandler):
         if u.path in LOCAL_ONLY_PAGES:
             if self.client_address[0] not in LOOPBACK:
                 return self.send_body(403, b"The setup page only opens on the Mac running the game.", "text/plain")
-            return self.send_body(200, (PUBLIC / LOCAL_ONLY_PAGES[u.path]).read_bytes(), "text/html; charset=utf-8")
+            return self.send_body(200, render_page(LOCAL_ONLY_PAGES[u.path]), "text/html; charset=utf-8")
         if u.path.startswith("/static/"):
             name = u.path[len("/static/"):]
             if name in STATIC:
@@ -415,7 +446,7 @@ class Handler(BaseHTTPRequestHandler):
         name = PAGES.get(u.path)
         if not name:
             return self.send_body(404, b"Not found", "text/plain")
-        self.send_body(200, (PUBLIC / name).read_bytes(), "text/html; charset=utf-8")
+        self.send_body(200, render_page(name), "text/html; charset=utf-8")
 
     def do_POST(self):
         global KEY, STATE
@@ -592,7 +623,7 @@ def main():
     bar = "=" * 66
     done = len(STATE["results"])
     print("\n" + bar)
-    print("   NEIGHBORHOOD FAMILY FEUD  -  Party Station")
+    print("   %s  -  Party Station" % edition_name(KEY).upper())
     print(bar)
     print("\n   GAME BOARD (TV):        http://localhost:%d" % PORT)
     print("   CONNECT YOUR PHONE:     http://localhost:%d/setup   (scan the QR code)" % PORT)

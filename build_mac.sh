@@ -80,6 +80,7 @@ iconutil -c icns "$ICONSET" -o build/AppIcon.icns
     --icon build/AppIcon.icns \
     --add-data "public:public" \
     --add-data "data/answer_key.json:data" \
+    --add-data "data/editions:data/editions" \
     launcher.py
 
 # --- 2. Info.plist ------------------------------------------------------------------------

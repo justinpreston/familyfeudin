@@ -1,4 +1,4 @@
-/* Neighborhood Family Feud - shared theme: winter night navy, ice blue & porch-light gold */
+/* Family Feudin' - shared theme. The base look is the Neighborhood edition: winter night navy, ice blue & porch-light gold */
 :root{
   --black:#040507; --ink:#090c10; --panel:#10161d; --line:#212a35;
   --plum-950:#06111f; --plum-900:#0b1c33; --plum-800:#102c50; --plum-700:#143c70; --plum-600:#1d5195;
@@ -12,6 +12,18 @@
   --plum-grad:linear-gradient(180deg,#1d5195,#102c50);
   --font:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Helvetica,Arial,sans-serif;
   --font-display:"Avenir Next Condensed","Avenir Next",-apple-system,BlinkMacSystemFont,"Arial Narrow","Segoe UI",sans-serif;
+  /* in-between shades used by the pages. plum-* = answer panels, night-* = dark surfaces (darkest first),
+     ice-* = light-look surfaces (lightest first). A skin (skins.css) recolors the game by redefining these. */
+  --plum-550:#2162b6; --plum-850:#0c274a; --plum-875:#10243f; --plum-890:#0f2138; --plum-925:#0b1a2e;
+  --night-1:#040507; --night-2:#070b10; --night-3:#080c12; --night-4:#090c10; --night-5:#070d16; --night-6:#080d14; --night-7:#090d12;
+  --night-8:#080f18; --night-9:#0b1118; --night-10:#0c121a; --night-11:#0e141d; --night-12:#10161d; --night-13:#101a28; --night-14:#131b25;
+  --night-15:#171f29; --night-16:#212a35; --night-17:#2a3b52; --night-18:#3a4a60; --night-19:#637285; --night-20:#9cacc0; --night-21:#adbcd0;
+  --ice-1:#f7faff; --ice-2:#f5f9ff; --ice-3:#f2f7ff; --ice-4:#f3f7fc; --ice-5:#f3f6fa; --ice-6:#f3f5f8; --ice-7:#eef3f9;
+  --ice-8:#eaf1fa; --ice-9:#e6effb; --ice-10:#e6eef8; --ice-11:#e3ecf7; --ice-12:#e6ebf1; --ice-13:#dbe8f7; --ice-14:#dfe7f1;
+  --ice-15:#d6e7fe; --ice-16:#dbe4ef; --ice-17:#d5deea; --ice-18:#c9d5e3; --ice-19:#c5d2e2; --ice-20:#b5d4fd; --ice-21:#9cc0ef;
+  --ice-22:#98a5b5; --ice-23:#6b7a8f; --ice-24:#56677d;
+  --glow-500:40,117,217; --glow-600:29,81,149; --glow-400:92,159,246; --night-rgb:4,5,7; --ice-rgb:238,243,249;
+  --snow-1:#fff; --snow-2:#e6f0ff;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -24,7 +36,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 /* Buttons used by host + editor */
 .btn{display:inline-flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;
-  min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid #2a3b52;background:#131b25;color:var(--text);
+  min-height:48px;padding:8px 14px;border-radius:12px;border:1.5px solid var(--night-17);background:var(--night-14);color:var(--text);
   font-weight:800;font-size:15px;line-height:1.15;cursor:pointer;text-align:center;transition:filter .12s,transform .08s}
 .btn small{font-size:11px;font-weight:700;opacity:.8}
 .btn:active:not(:disabled){transform:scale(.97);filter:brightness(1.15)}
@@ -32,7 +44,7 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .btn.gold{background:var(--gold-btn);border-color:#fff1b8;color:#1a1005}
 .btn.plum{background:var(--plum-grad);border-color:var(--plum-400);color:#fff}
 .btn.red{background:linear-gradient(180deg,#ff5a6e,#c1121f);border-color:#ffb3bd;color:#fff}
-.btn.ghost{background:transparent;border-color:#2a3b52;color:var(--plum-200)}
+.btn.ghost{background:transparent;border-color:var(--night-17);color:var(--plum-200)}
 .btn.busy{opacity:.6}
 .btn.pulse{animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,197,66,.6)}50%{box-shadow:0 0 0 8px rgba(245,197,66,0)}}
@@ -46,12 +58,12 @@ button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
 #toast{pointer-events:none;position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 110px);z-index:100;max-width:92vw;
   transform:translate(-50%,20px);opacity:0;visibility:hidden;transition:all .25s;
-  background:#0c121a;border:1.5px solid var(--gold-400);color:var(--gold-100);padding:11px 16px;border-radius:12px;
+  background:var(--night-10);border:1.5px solid var(--gold-400);color:var(--gold-100);padding:11px 16px;border-radius:12px;
   font-weight:700;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.7)}
 #toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
 #toast.err{border-color:var(--red);color:#ffd0d6}
 
-.pin-gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(4,5,7,.97)}
+.pin-gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;background:rgba(var(--night-rgb),.97)}
 .pin-gate form{width:100%;max-width:340px;text-align:center}
 .pin-gate h1{margin:0 0 6px;font-size:26px}
 .pin-gate p{color:var(--muted);font-size:14px;line-height:1.45}
@@ -68,17 +80,17 @@ html[data-theme=light]{color-scheme:light;
   --text:#0f1b2d; --muted:#56677d;
   --gold-grad:linear-gradient(180deg,#d9a514 0%,#b8860b 45%,#8a6200 75%,#6b4c00 100%);
 }
-html[data-theme=light] .btn{background:#fff;border-color:#c5d2e2}
+html[data-theme=light] .btn{background:#fff;border-color:var(--ice-19)}
 html[data-theme=light] .btn.gold{background:var(--gold-btn);border-color:#d4a017;color:#1a1005}
-html[data-theme=light] .btn.plum{background:linear-gradient(180deg,#2875d9,#1d5195);border-color:#1d5195;color:#fff}
+html[data-theme=light] .btn.plum{background:linear-gradient(180deg,var(--plum-500),var(--plum-600));border-color:var(--plum-600);color:#fff}
 html[data-theme=light] .btn.red{background:linear-gradient(180deg,#ff5a6e,#c1121f);border-color:#c1121f;color:#fff}
-html[data-theme=light] .btn.ghost{background:transparent;border-color:#c5d2e2;color:var(--plum-200)}
+html[data-theme=light] .btn.ghost{background:transparent;border-color:var(--ice-19);color:var(--plum-200)}
 html[data-theme=light] .conn.ok{color:#0f7a52}
 html[data-theme=light] .conn.bad{color:#9a5b00}
 html[data-theme=light] #toast{background:#fff;color:var(--text);box-shadow:0 10px 30px rgba(15,27,45,.2)}
 html[data-theme=light] #toast.err{color:#a10f1c}
-html[data-theme=light] .pin-gate{background:rgba(238,243,249,.97)}
+html[data-theme=light] .pin-gate{background:rgba(var(--ice-rgb),.97)}
 html[data-theme=light] .pin-gate .err{color:#c1121f}
-.theme-btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid #2a3b52;background:transparent;color:var(--plum-200);
+.theme-btn{min-height:36px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--night-17);background:transparent;color:var(--plum-200);
   font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
-html[data-theme=light] .theme-btn{border-color:#c5d2e2}
+html[data-theme=light] .theme-btn{border-color:var(--ice-19)}

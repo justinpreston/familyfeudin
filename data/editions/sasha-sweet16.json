@@ -2,6 +2,11 @@
   "surveySize": 22,
   "seconds": 60,
   "strikes": 3,
+  "edition": {
+    "skin": "neighborhood",
+    "title": "Sasha's Sweet 16",
+    "tagline": "Sweet 16 Edition"
+  },
   "teams": [
     {
       "id": "team-blaze",

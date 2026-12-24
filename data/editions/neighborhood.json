@@ -6,6 +6,11 @@
   "roundSize": 5,
   "featuredMin": 0,
   "votesArePoints": true,
+  "edition": {
+    "skin": "neighborhood",
+    "title": "Neighborhood",
+    "tagline": "Neighborhood Party Edition"
+  },
   "teams": [
     {
       "id": "the-porch-lights",

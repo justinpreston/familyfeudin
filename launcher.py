@@ -169,7 +169,7 @@ class Launcher:
 
         frame = ttk.Frame(self.root, padding=(28, 22))
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="NEIGHBORHOOD FAMILY FEUD", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(frame, text="FAMILY FEUDIN'", style="Title.TLabel").pack(anchor="w")
         ttk.Label(frame, text="Your game station is managed from here.", style="Subtitle.TLabel").pack(
             anchor="w", pady=(5, 16))
 

@@ -475,6 +475,41 @@ class Fixes(unittest.TestCase):
             self.assertEqual(p, {"state": "todo"})
 
 
+class Editions(unittest.TestCase):
+    """Every saved edition loads; Soulful Christmas has six full rounds of 100-point boards."""
+
+    @staticmethod
+    def load(name):
+        with open(os.path.join(ROOT, "data", "editions", name + ".json"), encoding="utf-8") as f:
+            return E.normalize_key(json.load(f))
+
+    def test_soulful_christmas_key(self):
+        k = self.load("soulful-christmas")
+        self.assertEqual(k["edition"], {"skin": "soulful-christmas", "title": "Soulful Christmas",
+                                        "tagline": "Holiday Edition"})
+        pool = E.question_pool(k)
+        self.assertEqual((len(k["teams"]), k["roundSize"], len(pool)), (6, 5, 30))
+        for q in pool:
+            v = [a["votes"] for a in q["answers"]]
+            self.assertEqual(sum(v), 100, q["text"])
+            names = [a["text"].lower() for a in q["answers"]]
+            self.assertEqual(len(set(names)), len(names), q["text"])
+
+    def test_key_without_edition_is_neighborhood(self):
+        k = E.normalize_key({x: y for x, y in LIVE_KEY.items() if x != "edition"})
+        self.assertEqual(k["edition"], E.DEFAULT_EDITION)
+        self.assertEqual(self.load("neighborhood")["edition"], E.DEFAULT_EDITION)
+
+    def test_edition_survives_a_save_and_reaches_the_screens(self):
+        k = E.normalize_key(self.load("soulful-christmas"))
+        self.assertEqual(E.board_view(E.new_state(), k, T0)["edition"]["title"], "Soulful Christmas")
+
+    def test_bad_edition_rejected(self):
+        for bad in ("x", {"skin": 'a"b'}):
+            with self.assertRaises(E.GameError):
+                E.normalize_key(dict(LIVE_KEY, edition=bad))
+
+
 if __name__ == "__main__":
     unittest.main()
 
