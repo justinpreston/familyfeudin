@@ -1,9 +1,13 @@
-# Neighborhood Family Feud 🏡
-**Neighborhood Party Edition · winter navy, ice blue & porch-light gold**
+# Family Feudin' 🏡
+**Neighborhood, Soulful Christmas and Sasha's Sweet 16 editions**
 
-A Family Feud–style station. **Each team plays alone**: **5 random questions** from the 15-question Neighborhood answer key (Family, Neighborhood, Kids, Everyday, Winter, Party), a **60-second clock** per question, **3 strikes**. Points come straight from the answer key (every board adds up to 100), totals go on the leaderboard, and the highest score wins.
+A Family Feud–style station. **Each team plays alone**: **5 random questions** from the live edition's answer key, a **60-second clock** per question, **3 strikes**. Points come straight from the answer key (every board adds up to 100), totals go on the leaderboard, and the highest score wins.
 
-**Switching editions:** the live key is `data/answer_key.json`. Saved editions live in `data/editions/` (`neighborhood.json`, `sasha-sweet16.json`). To switch, open the Answer-key editor → **Import JSON** → pick the edition → **Save**. The Sasha's Sweet 16 look (purple & gold) is preserved on the `sasha-sweet16-edition` branch.
+**Editions:** each edition is an answer key with its own questions, title and colors. Three are saved in `data/editions/`: `neighborhood.json`, `soulful-christmas.json` (30 questions for a Black family Christmas; cranberry, evergreen and gold) and `sasha-sweet16.json`.
+
+**Switching editions:** open the Answer-key editor → pick an **Edition** → **Load this edition** → **Save**. The TV board and host phone change over by themselves. Then tap **New game** on the host phone to clear scores from the last edition. Loading replaces the live key (`data/answer_key.json`), so **Export JSON** first if you changed it. The original Sasha's Sweet 16 look (purple & gold) is preserved on the `sasha-sweet16-edition` branch.
+
+**Making an edition:** copy a file in `data/editions/` and change its `edition` block: `title` (shown before "Family Feud"), `tagline`, and `skin` (a color set in `public/skins.css`; `neighborhood` is the base look).
 
 **Answer-key settings:** `roundSize` (questions per team, also in the editor), `featuredMin` (minimum Sasha questions per round; 0 for Neighborhood), and `votesArePoints: true` (the key's numbers are already points, so the host phone hides "of N surveyed").
 

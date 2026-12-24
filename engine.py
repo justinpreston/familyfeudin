@@ -1,4 +1,4 @@
-"""Family Feudin' - station-mode game engine (Neighborhood Family Feud edition).
+"""Family Feudin' - station-mode game engine (shared by every edition).
 
 Each team plays alone: a countdown clock per question,
 up to 3 strikes. A question ends on 3 strikes, when time runs out, or when every
@@ -31,6 +31,11 @@ DEFAULT_SECONDS = 60
 DEFAULT_STRIKES = 3
 ROUND_SIZE = 7
 SASHA_MIN = 3
+
+
+# How an edition looks and what it's called. "skin" picks the colors in public/skins.css
+# ("neighborhood" is the base look). Keys saved before editions had names get this one.
+DEFAULT_EDITION = {"skin": "neighborhood", "title": "Neighborhood", "tagline": "Neighborhood Party Edition"}
 
 
 class GameError(Exception):
@@ -86,6 +91,19 @@ def normalize_question(q, where):
     cat = clean_text(q.get("category"), 60)
     if cat:
         out["category"] = cat
+    return out
+
+
+def normalize_edition(raw):
+    if raw is None:
+        return dict(DEFAULT_EDITION)
+    if not isinstance(raw, dict):
+        raise GameError("Edition must be an object")
+    out = {"skin": clean_text(raw.get("skin"), 40) or DEFAULT_EDITION["skin"],
+           "title": clean_text(raw.get("title"), 30) or DEFAULT_EDITION["title"],
+           "tagline": clean_text(raw.get("tagline"), 40) or DEFAULT_EDITION["tagline"]}
+    if not re.fullmatch(r"[a-z0-9-]+", out["skin"]):
+        raise GameError("Edition skin may only use a-z, 0-9 and dashes")
     return out
 
 
@@ -149,7 +167,8 @@ def normalize_key(raw):
            "shuffle": raw.get("shuffle", True) is not False,
            "roundSize": round_size, "featuredMin": featured_min,
            # True when the key's "votes" are already game points (each board adds up to 100).
-           "votesArePoints": raw.get("votesArePoints") is True}
+           "votesArePoints": raw.get("votesArePoints") is True,
+           "edition": normalize_edition(raw.get("edition"))}
     return out
 
 
@@ -509,7 +528,7 @@ def leaderboard(state, key):
 def board_view(state, key, now):
     """What the TV may know: never an unrevealed answer, never another team's questions."""
     v = {"phase": state["phase"], "flash": state["flash"], "leaderboard": leaderboard(state, key),
-         "teamsTotal": len(key["teams"]), "seconds": key["seconds"], "run": None}
+         "edition": key.get("edition", DEFAULT_EDITION), "teamsTotal": len(key["teams"]), "seconds": key["seconds"], "run": None}
     run = state["run"]
     if run:
         qd = run["questions"][run["qi"]]

@@ -1,0 +1,34 @@
+/* Family Feudin' - edition skins. Loaded last on every page. The live answer key's
+   edition.skin becomes <html data-skin="...">; a skin mostly just redefines the colors
+   from theme.css. No block here = the base Neighborhood look. */
+
+/* ---------- Soulful Christmas: cranberry, evergreen & gold with a woven, kente-inspired trim */
+html[data-skin=soulful-christmas]{
+  --black:var(--night-1); --ink:var(--night-4); --panel:var(--night-12); --line:var(--night-16);
+  --plum-950:#04170f; --plum-900:#08281b; --plum-800:#0c3b29; --plum-700:#115239; --plum-600:#176c4b;
+  --plum-500:#1f9265; --plum-400:#4fc794; --plum-300:#ecd2a8; --plum-200:#f8e9cf;
+  --plum-550:#1a7a55; --plum-850:#0a3323; --plum-875:#3a1218; --plum-890:#0b2a1d; --plum-925:#2b0a0f;
+  --plum-grad:linear-gradient(180deg,#176c4b,#0c3b29);
+  --text:#fff8ee; --muted:#cdb3a6;
+  --night-1:#1d070b; --night-2:#24090c; --night-3:#26090c; --night-4:#26090e; --night-5:#28090e; --night-6:#28090e; --night-7:#27090c;
+  --night-8:#2a0a0f; --night-9:#290e11; --night-10:#2b0e12; --night-11:#2e0f14; --night-12:#2f1015; --night-13:#351216; --night-14:#351216;
+  --night-15:#3a1318; --night-16:#47181e; --night-17:#58242b; --night-18:#5e3c41; --night-19:#8e5a61; --night-20:#c09ca1; --night-21:#cdb0b4;
+  --ice-1:#fdfbf9; --ice-2:#fdfbf7; --ice-3:#fdf9f4; --ice-4:#fcf8f3; --ice-5:#fcf8f1; --ice-6:#fbf7f0; --ice-7:#fbf5ec;
+  --ice-8:#faf4ea; --ice-9:#f9f2e8; --ice-10:#f9f1e5; --ice-11:#f8efe2; --ice-12:#f8eedf; --ice-13:#f7ecdb; --ice-14:#f6ebda;
+  --ice-15:#f7eddd; --ice-16:#f5e8d5; --ice-17:#f3e3cc; --ice-18:#efdbbd; --ice-19:#eed9b9; --ice-20:#f1dec1; --ice-21:#d2c8b9;
+  --ice-22:#baaa93; --ice-23:#988362; --ice-24:#816e52;
+  --glow-500:196,30,58; --glow-600:150,22,44; --glow-400:214,120,90; --night-rgb:29,7,11; --ice-rgb:252,246,236;
+  --snow-1:#fcd96b; --snow-2:#fff1c9;
+}
+html[data-skin=soulful-christmas][data-theme=light]{
+  --black:var(--ice-7); --ink:#fff; --panel:#fff; --line:var(--ice-17);
+  --plum-300:#176c4b; --plum-200:#0c4a33;
+  --text:#2b0f12; --muted:#745a4c;
+}
+html[data-skin=soulful-christmas] .screen{padding-top:3.2vh}
+/* the woven trim replaces the marquee bulbs on the TV board */
+html[data-skin=soulful-christmas] body:has(#board)::before,html[data-skin=soulful-christmas] body:has(#board)::after{
+  height:1.8vh;animation:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='20' shape-rendering='crispEdges'%3E%3Crect width='160' height='20' fill='%23120506'/%3E%3Crect width='40' height='20' fill='%23c8102e'/%3E%3Cpath d='M0 0h40v4H0zM0 16h40v4H0zM16 4h8v12h-8z' fill='%23f5c542'/%3E%3Crect x='44' width='32' height='20' fill='%23f5c542'/%3E%3Cpath d='M44 0h8v5h-8zM68 0h8v5h-8zM52 5h16v5H52zM52 10h16v5H52zM44 15h8v5h-8zM68 15h8v5h-8z' fill='%230b3a28'/%3E%3Crect x='80' width='40' height='20' fill='%2316704d'/%3E%3Cpath d='M80 0h40v4H80zM80 16h40v4H80zM96 4h8v12h-8z' fill='%23f5c542'/%3E%3Crect x='124' width='32' height='20' fill='%23c8102e'/%3E%3Cpath d='M124 0h8v5h-8zM148 0h8v5h-8zM132 5h16v10h-16zM124 15h8v5h-8zM148 15h8v5h-8z' fill='%23120506'/%3E%3C/svg%3E") 50% 0/14.4vh 1.8vh repeat-x}
+html[data-skin=soulful-christmas] body:has(#board)::before{top:0}
+html[data-skin=soulful-christmas] body:has(#board)::after{bottom:0}
+html[data-skin=soulful-christmas][data-theme=light] #snow{background-image:radial-gradient(circle,#d4a017 0 .18vh,transparent .3vh),radial-gradient(circle,#e3bd5c 0 .12vh,transparent .22vh),radial-gradient(circle,#d4a017 0 .25vh,transparent .38vh)}

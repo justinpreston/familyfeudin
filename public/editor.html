@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-skin="{{skin}}" data-edition="{{skin}}|{{title}}|{{tagline}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Answer Key · Neighborhood Family Feud</title>
+<title>Answer Key · {{title}} Family Feud</title>
 <link rel="icon" href="/static/icon.png">
 <link rel="stylesheet" href="/static/theme.css">
 <script src="/static/theme.js"></script>
 <style>
-body{min-height:100vh;background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(29,81,149,.5),transparent 70%) fixed,#040507;padding-bottom:60px}
+body{min-height:100vh;background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(var(--glow-600),.5),transparent 70%) fixed,var(--night-1);padding-bottom:60px}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
-.top{position:sticky;top:0;z-index:20;background:rgba(4,5,7,.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #212a35}
+.top{position:sticky;top:0;z-index:20;background:rgba(var(--night-rgb),.93);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--night-16)}
 .top .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .top h1{margin:0;flex:1;min-width:220px;font-family:var(--font-display);font-size:22px;text-transform:uppercase}
 .top h1 small{display:block;font-family:var(--font);font-size:12px;letter-spacing:.12em;color:var(--plum-300)}
@@ -19,23 +19,25 @@ body{min-height:100vh;background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba
 .dirty{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--gold-400);margin-right:6px;box-shadow:0 0 8px var(--gold-400)}
 .intro{margin:16px 0 4px;color:var(--muted);font-size:14px;line-height:1.55}
 .intro b{color:var(--gold-300)}
-.card{margin-top:14px;border-radius:16px;padding:14px;background:linear-gradient(180deg,#0e141d,#090d12);border:1.5px solid #212a35}
+.card{margin-top:14px;border-radius:16px;padding:14px;background:linear-gradient(180deg,var(--night-11),var(--night-7));border:1.5px solid var(--night-16)}
 .settings{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .settings label span{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-300);margin-bottom:5px}
-.team{margin-top:18px;border-radius:18px;padding:14px;background:linear-gradient(180deg,#0b1c33,#090d12);border:2px solid var(--gold-600)}
+.edlbl{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--plum-300)}
+.edrow select{flex:1;min-width:0;padding:9px 11px;border-radius:10px;border:1.5px solid var(--night-17);background:var(--night-2);color:var(--text);font-weight:700}
+.team{margin-top:18px;border-radius:18px;padding:14px;background:linear-gradient(180deg,var(--plum-900),var(--night-7));border:2px solid var(--gold-600)}
 .thead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .thead .tname{flex:1;min-width:200px;font-family:var(--font-display);font-size:22px;font-weight:900;text-transform:uppercase}
-.badge{font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;background:#212a35;color:var(--plum-200);white-space:nowrap}
+.badge{font-size:11px;font-weight:800;letter-spacing:.08em;padding:4px 9px;border-radius:999px;background:var(--night-16);color:var(--plum-200);white-space:nowrap}
 .badge.gold{background:var(--gold-btn);color:#1a1005}
-.q{margin-top:12px;border-radius:14px;padding:12px;background:#090d12;border:1.5px solid #212a35}
+.q{margin-top:12px;border-radius:14px;padding:12px;background:var(--night-7);border:1.5px solid var(--night-16)}
 .q.bad{border-color:var(--red)}
 .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .num{font-family:var(--font-display);font-weight:900;font-size:18px;color:var(--gold-300);min-width:30px}
 .spacer{flex:1}
-.mini{min-height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1.5px solid #2a3b52;background:#090d12;color:var(--plum-200);font-weight:800;cursor:pointer}
+.mini{min-height:34px;min-width:34px;padding:0 10px;border-radius:10px;border:1.5px solid var(--night-17);background:var(--night-7);color:var(--plum-200);font-weight:800;cursor:pointer}
 .mini:disabled{opacity:.3;cursor:default}
 .mini.del{color:#ffb3bd}
-textarea,input[type=text],input[type=number]{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid #2a3b52;background:#070b10;font-size:15px;font-weight:600}
+textarea,input[type=text],input[type=number]{width:100%;padding:9px 11px;border-radius:10px;border:1.5px solid var(--night-17);background:var(--night-2);font-size:15px;font-weight:600}
 textarea:focus,input:focus{outline:none;border-color:var(--gold-400)}
 .qtext{margin-top:8px;font-size:17px;font-weight:700;resize:vertical;min-height:46px}
 .qcat{margin-top:6px;max-width:320px;font-size:13.5px}
@@ -46,12 +48,12 @@ td.rank{width:34px;text-align:center;font-family:var(--font-display);font-weight
 td.votes{width:90px}td.votes input{text-align:center}
 td.pct{width:76px;text-align:center;font-weight:900;font-size:17px;color:#fff;padding-top:9px;font-variant-numeric:tabular-nums}
 td.x{width:42px}
-input.accept{margin-top:4px;padding:6px 10px;font-size:13px;font-weight:500;font-style:italic;color:var(--gold-200);border-color:#212a35}
+input.accept{margin-top:4px;padding:6px 10px;font-size:13px;font-weight:500;font-style:italic;color:var(--gold-200);border-color:var(--night-16)}
 .qfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--muted)}
 .err{color:#ffb3bd;font-weight:700;font-size:13px;margin-top:6px}
-.panel{margin-top:16px;border-radius:16px;padding:16px;background:#0c121a;border:1.5px solid var(--gold-500)}
+.panel{margin-top:16px;border-radius:16px;padding:16px;background:var(--night-10);border:1.5px solid var(--gold-500)}
 .panel textarea{min-height:240px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5}
-.panel pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:#090d12;color:var(--plum-200);font-size:13px;overflow:auto}
+.panel pre{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--night-7);color:var(--plum-200);font-size:13px;overflow:auto}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 @media (max-width:600px){
 .top{position:static}
@@ -68,27 +70,29 @@ td.x{grid-row:2;grid-column:4;width:auto}
 @media (max-width:640px){.settings{grid-template-columns:1fr}td.votes{width:64px}td.pct{width:48px;font-size:14px}td.rank{width:24px}}
 
 /* ---------- light look */
-html[data-theme=light] body{background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(92,159,246,.25),transparent 70%) fixed,#eef3f9}
-html[data-theme=light] .top{background:rgba(255,255,255,.93);border-bottom-color:#d5deea}
-html[data-theme=light] .card,html[data-theme=light] .q,html[data-theme=light] .panel{background:#fff;border-color:#d5deea}
+html[data-theme=light] body{background:radial-gradient(ellipse 100% 40% at 50% 0%,rgba(var(--glow-400),.25),transparent 70%) fixed,var(--ice-7)}
+html[data-theme=light] .top{background:rgba(255,255,255,.93);border-bottom-color:var(--ice-17)}
+html[data-theme=light] .card,html[data-theme=light] .q,html[data-theme=light] .panel{background:#fff;border-color:var(--ice-17)}
 html[data-theme=light] .panel{border-color:var(--gold-500)}
 html[data-theme=light] .q.bad{border-color:var(--red)}
-html[data-theme=light] .team{background:linear-gradient(180deg,#f2f7ff,#fff);border-color:var(--gold-500)}
-html[data-theme=light] .badge{background:#e6ebf1}
+html[data-theme=light] .team{background:linear-gradient(180deg,var(--ice-3),#fff);border-color:var(--gold-500)}
+html[data-theme=light] .badge{background:var(--ice-12)}
 html[data-theme=light] .badge.gold{background:var(--gold-btn)}
-html[data-theme=light] .mini{background:#fff;border-color:#c5d2e2}
+html[data-theme=light] .mini{background:#fff;border-color:var(--ice-19)}
 html[data-theme=light] .mini.del{color:#c1121f}
-html[data-theme=light] textarea,html[data-theme=light] input[type=text],html[data-theme=light] input[type=number]{background:#fff;border-color:#c5d2e2}
-html[data-theme=light] input.accept{border-color:#d5deea}
+html[data-theme=light] .edrow select{background:#fff;border-color:var(--ice-19)}
+html[data-theme=light] textarea,html[data-theme=light] input[type=text],html[data-theme=light] input[type=number]{background:#fff;border-color:var(--ice-19)}
+html[data-theme=light] input.accept{border-color:var(--ice-17)}
 html[data-theme=light] td.pct{color:var(--text)}
 html[data-theme=light] .err{color:#c1121f}
-html[data-theme=light] .panel pre{background:#f3f6fa}
+html[data-theme=light] .panel pre{background:var(--ice-5)}
 </style>
+<link rel="stylesheet" href="/static/skins.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <h1 class="gold-text">Answer Key<small>Neighborhood Family Feud</small></h1>
+    <h1 class="gold-text">Answer Key<small>{{title}} Family Feud</small></h1>
     <button type="button" class="btn ghost" data-theme-toggle>Look</button>
     <button class="btn ghost" id="btnPaste">Paste</button>
     <button class="btn ghost" id="btnImport">Import JSON</button>
@@ -100,6 +104,14 @@ html[data-theme=light] .panel pre{background:#f3f6fa}
 
 <main class="wrap">
   <p class="intro">All the questions below form <b>one shared pool</b>: the team headings are just for organising. When a team starts, it gets <b>random questions</b> (set <b>Questions per team</b> below), with questions nobody has played yet coming first. For every answer enter its <b>points</b> (or how many people said it); answers rank themselves. Points work like the TV show: <b>every question is worth 100 points</b>, shared out by each answer's share of the votes on that board (5 of the 15 votes = <b>33 points</b>). The "Worth" column updates as you type. A team's score is the total points it finds. Press <b>Save</b> to send changes to the game; a team already playing keeps the version it started with.</p>
+
+  <section class="card">
+    <label for="edition" class="edlbl">Edition: questions, title and colors</label>
+    <div class="row edrow">
+      <select id="edition"></select>
+      <button type="button" class="btn plum" id="btnEdition">Load this edition</button>
+    </div>
+  </section>
 
   <section class="card settings">
     <label><span>People surveyed</span><input type="number" id="survey" min="1" inputmode="numeric"></label>
@@ -316,7 +328,7 @@ Team: Team ASMR
       }
     }
     var payload = { surveySize: int(K.surveySize), seconds: int(K.seconds), strikes: int(K.strikes), shuffle: K.shuffle !== false,
-      roundSize: int(K.roundSize || 7), featuredMin: K.featuredMin == null ? 3 : int(K.featuredMin), votesArePoints: K.votesArePoints === true,
+      roundSize: int(K.roundSize || 7), featuredMin: K.featuredMin == null ? 3 : int(K.featuredMin), votesArePoints: K.votesArePoints === true, edition: K.edition,
       teams: K.teams.map(function (t) {
         return { id: t.id, name: t.name, questions: t.questions.map(function (q) {
           return { text: q.text, category: q.category, answers: q.answers.filter(function (a) { return String(a.text || "").trim(); })
@@ -327,7 +339,10 @@ Team: Team ASMR
       var r = await fetch("/api/key", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pin: pin, key: payload }) });
       var d = await r.json();
       if (!r.ok) return Feud.toast(d.error || "Couldn't save", true);
-      K = d.key; setDirty(false); render(); Feud.toast("Saved ✓ " + K.teams.length + " teams");
+      K = d.key; setDirty(false);
+      var ed = K.edition;
+      if (document.documentElement.getAttribute("data-edition") !== [ed.skin, ed.title, ed.tagline].join("|")) { location.reload(); return; }
+      render(); Feud.toast("Saved ✓ " + K.teams.length + " teams");
     } catch (e) { Feud.toast("Couldn't reach the server - not saved", true); }
   });
   $("btnAddTeam").addEventListener("click", function () {
@@ -377,6 +392,28 @@ Team: Team ASMR
     $("pasteErr").textContent = r.teams.length ? "Found " + r.teams.length + " team(s), " + nq + " question(s)" + (r.errors.length ? " · ⚠ " + r.errors.slice(0, 2).join("; ") : "") : "";
   });
 
+  // ---- ready-made editions
+  var editions = [];
+  async function loadEditions() {
+    try {
+      var r = await fetch("/api/editions?pin=" + encodeURIComponent(pin), { cache: "no-store" });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      editions = (await r.json()).editions;
+    } catch (e) { Feud.toast("Couldn't load the list of editions. Reload the page to try again.", true); return; }
+    editions.forEach(function (x) {
+      var o = el("option", null, x.name); o.value = x.id;
+      o.selected = x.key.edition.title === K.edition.title;
+      $("edition").appendChild(o);
+    });
+  }
+  $("btnEdition").addEventListener("click", function () {
+    var x = editions.filter(function (e) { return e.id === $("edition").value; })[0];
+    if (!x) return;
+    if (!confirm("Load " + x.name + "?\n\nIt replaces the questions and teams in this editor. If you changed the current ones and want to keep them, press Cancel and Export JSON first.\n\nAfter you Save, tap New game on the host phone to clear scores from the last edition.")) return;
+    K = JSON.parse(JSON.stringify(x.key));
+    setDirty(true); render(); Feud.toast("Loaded " + x.name + ". Press Save.");
+  });
+
   // ---- JSON
   $("btnExport").addEventListener("click", function () {
     var blob = new Blob([JSON.stringify(K, null, 2)], { type: "application/json" });
@@ -400,7 +437,7 @@ Team: Team ASMR
       });
       var nk = { surveySize: d.surveySize || K.surveySize, seconds: d.seconds || K.seconds, strikes: d.strikes || K.strikes, shuffle: d.shuffle !== false,
         roundSize: d.roundSize || K.roundSize, featuredMin: d.featuredMin != null ? d.featuredMin : K.featuredMin,
-        votesArePoints: d.votesArePoints != null ? d.votesArePoints === true : K.votesArePoints, teams: d.teams };
+        votesArePoints: d.votesArePoints != null ? d.votesArePoints === true : K.votesArePoints, edition: d.edition, teams: d.teams };
       nk.teams.forEach(function (t) { t.questions.forEach(rank); });
       K = nk;
       setDirty(true); render(); Feud.toast("Imported. Press Save.");
@@ -408,7 +445,7 @@ Team: Team ASMR
     this.value = "";
   });
 
-  load();
+  load().then(loadEditions);
 })();
 </script>
 </body>

@@ -16,6 +16,7 @@ if ($LASTEXITCODE -ne 0) { throw "Tests failed" }
     --icon public\icon.png `
     --add-data "public;public" `
     --add-data "data\answer_key.json;data" `
+    --add-data "data\editions;data\editions" `
     launcher.py
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
 

@@ -1,4 +1,4 @@
-/* Neighborhood Family Feud - light / dark look.
+/* Family Feudin' - light / dark look.
    Loaded in <head> so the page paints in the right look straight away.
    The choice is remembered per device ("dark" is the default, "auto"
    follows the device's system setting). Any element with

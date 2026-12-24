@@ -25,6 +25,27 @@ class ThemeTests(unittest.TestCase):
             self.assertIn("html[data-theme=light]", html, page)
             self.assertTrue("data-theme-toggle" in html or "data-theme-select" in html, page)
 
+    def test_pages_are_filled_in_with_the_live_edition(self):
+        old = server.KEY
+        try:
+            server.KEY = dict(old, edition={"skin": "soulful-christmas", "title": "A & B", "tagline": "T"})
+            for page in PAGES:
+                html = server.render_page(page).decode("utf-8")
+                self.assertNotIn("{{", html, page)
+                self.assertIn('data-skin="soulful-christmas"', html, page)
+                self.assertIn("A &amp; B Family Feud", html, page)
+        finally:
+            server.KEY = old
+
+    def test_every_edition_is_offered_and_its_skin_exists(self):
+        editions = {e["id"]: e["key"]["edition"] for e in server.saved_editions()}
+        self.assertEqual(set(editions), {"neighborhood", "sasha-sweet16", "soulful-christmas"})
+        self.assertIn("skins.css", server.STATIC)
+        with open(os.path.join(PUBLIC, "skins.css"), encoding="utf-8") as f:
+            css = f.read()
+        for ed in editions.values():
+            self.assertTrue(ed["skin"] == "neighborhood" or "[data-skin=%s]{" % ed["skin"] in css, ed)
+
     def test_dark_stays_the_default(self):
         with open(os.path.join(PUBLIC, "theme.js"), encoding="utf-8") as f:
             js = f.read()

@@ -1,4 +1,4 @@
-/* Neighborhood Family Feud - shared browser helpers.
+/* Family Feudin' - shared browser helpers.
    Feud.connect() long-polls the server: updates arrive as soon as anything
    changes, and the connection repairs itself after Wi-Fi blips or restarts. */
 (function () {
@@ -75,6 +75,9 @@
         var sig = [s.phase, s.run && s.run.team, s.run && s.run.qi, s.run && s.run.qphase].join("|");
         if (sig !== lastSig) { lastSig = sig; sigAt = Date.now(); }
         boot = s.boot; ver = s.version; state = s;
+        // The answer key was switched to another edition: reload to pick up its name and colors.
+        var ed = s.edition, mine = document.documentElement.getAttribute("data-edition");
+        if (ed && mine && mine !== [ed.skin, ed.title, ed.tagline].join("|")) { location.reload(); return; }
         opts.onState(s);
       }
     }
