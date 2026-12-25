@@ -495,6 +495,9 @@ class Editions(unittest.TestCase):
             names = [a["text"].lower() for a in q["answers"]]
             self.assertEqual(len(set(names)), len(names), q["text"])
 
+    def test_live_key_is_soulful_christmas(self):
+        self.assertEqual(E.normalize_key(LIVE_KEY), self.load("soulful-christmas"))
+
     def test_key_without_edition_is_neighborhood(self):
         k = E.normalize_key({x: y for x, y in LIVE_KEY.items() if x != "edition"})
         self.assertEqual(k["edition"], E.DEFAULT_EDITION)
@@ -515,10 +518,10 @@ if __name__ == "__main__":
 
 
 class NeighborhoodEdition(unittest.TestCase):
-    """The live key: 15 questions whose points already add up to 100 per board."""
-    K = E.normalize_key(LIVE_KEY)
+    """The Neighborhood key: 15 questions whose points already add up to 100 per board."""
+    K = Editions.load("neighborhood")
 
-    def test_live_key_settings(self):
+    def test_neighborhood_key_settings(self):
         self.assertEqual(self.K["roundSize"], 5)
         self.assertEqual(self.K["featuredMin"], 0)
         self.assertTrue(self.K["votesArePoints"])
