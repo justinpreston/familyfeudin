@@ -3,7 +3,7 @@
 
 A Family Feud–style station. **Each team plays alone**: **5 random questions** from the live edition's answer key, a **60-second clock** per question, **3 strikes**. Points come straight from the answer key (every board adds up to 100), totals go on the leaderboard, and the highest score wins.
 
-**Editions:** each edition is an answer key with its own questions, title and colors. Three are saved in `data/editions/`: `neighborhood.json`, `soulful-christmas.json` (30 questions for a Black family Christmas; cranberry, evergreen and gold) and `sasha-sweet16.json`.
+**Editions:** each edition is an answer key with its own questions, title and colors. Three are saved in `data/editions/`: `neighborhood.json`, `soulful-christmas.json` (30 questions for a Black family Christmas; cranberry, evergreen and gold) and `sasha-sweet16.json`. A fresh copy of the game starts on Soulful Christmas.
 
 **Switching editions:** open the Answer-key editor → pick an **Edition** → **Load this edition** → **Save**. The TV board and host phone change over by themselves. Then tap **New game** on the host phone to clear scores from the last edition. Loading replaces the live key (`data/answer_key.json`), so **Export JSON** first if you changed it. The original Sasha's Sweet 16 look (purple & gold) is preserved on the `sasha-sweet16-edition` branch.
 

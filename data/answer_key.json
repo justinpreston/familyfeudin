@@ -1,562 +1,1328 @@
 {
-  "surveySize": 100,
-  "seconds": 60,
-  "strikes": 3,
-  "shuffle": true,
-  "roundSize": 5,
-  "featuredMin": 0,
-  "votesArePoints": true,
-  "teams": [
+ "surveySize": 100,
+ "seconds": 60,
+ "strikes": 3,
+ "teams": [
+  {
+   "id": "the-tree-trimmers",
+   "name": "The Tree Trimmers",
+   "questions": [
     {
-      "id": "the-porch-lights",
-      "name": "The Porch Lights",
-      "questions": [
-        {
-          "text": "Name something a child asks for after being tucked into bed.",
-          "category": "Family",
-          "answers": [
-            {
-              "text": "Water",
-              "votes": 35,
-              "accept": "drink, glass of water"
-            },
-            {
-              "text": "One more story",
-              "votes": 23,
-              "accept": "story, read a book"
-            },
-            {
-              "text": "A hug or kiss",
-              "votes": 15,
-              "accept": "hug, kiss, cuddle"
-            },
-            {
-              "text": "Bathroom trip",
-              "votes": 12,
-              "accept": "potty, bathroom, toilet"
-            },
-            {
-              "text": "A snack",
-              "votes": 9,
-              "accept": "food, something to eat"
-            },
-            {
-              "text": "A favorite toy",
-              "votes": 6,
-              "accept": "toy, stuffed animal, teddy bear"
-            }
-          ]
-        },
-        {
-          "text": "Name something that makes a family late leaving the house.",
-          "category": "Family",
-          "answers": [
-            {
-              "text": "Can't find shoes",
-              "votes": 28,
-              "accept": "shoes"
-            },
-            {
-              "text": "Kids not dressed",
-              "votes": 23,
-              "accept": "getting dressed, clothes"
-            },
-            {
-              "text": "Bathroom trip",
-              "votes": 17,
-              "accept": "potty, bathroom, toilet"
-            },
-            {
-              "text": "Can't find keys",
-              "votes": 13,
-              "accept": "keys"
-            },
-            {
-              "text": "Packing bags",
-              "votes": 11,
-              "accept": "packing, bags, diaper bag"
-            },
-            {
-              "text": "Traffic",
-              "votes": 8
-            }
-          ]
-        },
-        {
-          "text": "Name a food kids get excited to see on the dinner table.",
-          "category": "Family",
-          "answers": [
-            {
-              "text": "Pizza",
-              "votes": 34
-            },
-            {
-              "text": "Chicken nuggets",
-              "votes": 23,
-              "accept": "nuggets, chicken"
-            },
-            {
-              "text": "Mac and cheese",
-              "votes": 17,
-              "accept": "macaroni"
-            },
-            {
-              "text": "Spaghetti",
-              "votes": 12
-            },
-            {
-              "text": "Tacos",
-              "votes": 8
-            },
-            {
-              "text": "Burgers",
-              "votes": 6
-            }
-          ]
-        }
-      ]
+     "text": "Name a Christmas song that has to get played before the day is over.",
+     "answers": [
+      {
+       "text": "This Christmas",
+       "votes": 30,
+       "accept": "Donny Hathaway, Chris Brown"
+      },
+      {
+       "text": "Silent Night",
+       "votes": 20,
+       "accept": "The Temptations version"
+      },
+      {
+       "text": "All I Want for Christmas",
+       "votes": 16,
+       "accept": "Mariah Carey"
+      },
+      {
+       "text": "Chestnuts Roasting",
+       "votes": 9,
+       "accept": "The Christmas Song, Nat King Cole"
+      },
+      {
+       "text": "Someday at Christmas",
+       "votes": 8,
+       "accept": "Stevie Wonder"
+      },
+      {
+       "text": "Let It Snow",
+       "votes": 7,
+       "accept": "Boyz II Men, Brian McKnight"
+      },
+      {
+       "text": "Santa Baby",
+       "votes": 6,
+       "accept": "Eartha Kitt, Faith Evans"
+      },
+      {
+       "text": "Give Love on Christmas Day",
+       "votes": 4,
+       "accept": "Jackson 5, Johnny Gill, Give Love"
+      }
+     ],
+     "category": "Christmas"
     },
     {
-      "id": "the-snow-shovelers",
-      "name": "The Snow Shovelers",
-      "questions": [
-        {
-          "text": "Name something you might borrow from a neighbor.",
-          "category": "Neighborhood",
-          "answers": [
-            {
-              "text": "Tools",
-              "votes": 29,
-              "accept": "drill, hammer, wrench"
-            },
-            {
-              "text": "Sugar",
-              "votes": 23
-            },
-            {
-              "text": "Ladder",
-              "votes": 18
-            },
-            {
-              "text": "Eggs",
-              "votes": 13
-            },
-            {
-              "text": "Lawn equipment",
-              "votes": 10,
-              "accept": "lawn mower, mower, leaf blower"
-            },
-            {
-              "text": "Garden hose",
-              "votes": 7,
-              "accept": "hose"
-            }
-          ]
-        },
-        {
-          "text": "Name something you see people doing around the neighborhood.",
-          "category": "Neighborhood",
-          "answers": [
-            {
-              "text": "Walking the dog",
-              "votes": 32,
-              "accept": "dog walking, dogs"
-            },
-            {
-              "text": "Walking or jogging",
-              "votes": 22,
-              "accept": "walking, jogging, running, exercising"
-            },
-            {
-              "text": "Mowing the lawn",
-              "votes": 16,
-              "accept": "mowing, cutting grass, yard work"
-            },
-            {
-              "text": "Playing outside",
-              "votes": 13,
-              "accept": "kids playing, riding bikes"
-            },
-            {
-              "text": "Working in the garden",
-              "votes": 10,
-              "accept": "gardening, planting"
-            },
-            {
-              "text": "Washing the car",
-              "votes": 7,
-              "accept": "car wash"
-            }
-          ]
-        },
-        {
-          "text": "Name a way a neighbor can help another neighbor.",
-          "category": "Neighborhood",
-          "answers": [
-            {
-              "text": "Bring in packages or mail",
-              "votes": 26,
-              "accept": "packages, mail, get the mail"
-            },
-            {
-              "text": "Watch pets",
-              "votes": 21,
-              "accept": "pet sit, feed pets, walk dog"
-            },
-            {
-              "text": "Shovel snow",
-              "votes": 17,
-              "accept": "snow, shoveling"
-            },
-            {
-              "text": "Bring food",
-              "votes": 15,
-              "accept": "cook, meal, casserole"
-            },
-            {
-              "text": "Help with yard work",
-              "votes": 12,
-              "accept": "yard work, rake leaves, mow"
-            },
-            {
-              "text": "Give a ride",
-              "votes": 9,
-              "accept": "ride, drive, carpool"
-            }
-          ]
-        }
-      ]
+     "text": "Name a holiday movie with a Black star or cast that families love to watch.",
+     "answers": [
+      {
+       "text": "The Preacher's Wife",
+       "votes": 22,
+       "accept": "Whitney and Denzel"
+      },
+      {
+       "text": "This Christmas",
+       "votes": 21,
+       "accept": "Chris Brown, Loretta Devine"
+      },
+      {
+       "text": "Friday After Next",
+       "votes": 17,
+       "accept": "Friday"
+      },
+      {
+       "text": "The Best Man Holiday",
+       "votes": 15,
+       "accept": "Best Man"
+      },
+      {
+       "text": "Almost Christmas",
+       "votes": 8
+      },
+      {
+       "text": "A Madea Christmas",
+       "votes": 7,
+       "accept": "Madea"
+      },
+      {
+       "text": "The Gospel of Christmas",
+       "votes": 6,
+       "accept": "Fantasia, new Tyler Perry movie"
+      },
+      {
+       "text": "Last Holiday",
+       "votes": 4,
+       "accept": "Queen Latifah"
+      }
+     ],
+     "category": "Christmas"
     },
     {
-      "id": "the-cul-de-sacs",
-      "name": "The Cul-de-Sacs",
-      "questions": [
-        {
-          "text": "Name something kids love to do at a playground.",
-          "category": "Kids",
-          "answers": [
-            {
-              "text": "Go down the slide",
-              "votes": 32,
-              "accept": "slide"
-            },
-            {
-              "text": "Swing",
-              "votes": 28,
-              "accept": "swings"
-            },
-            {
-              "text": "Climb",
-              "votes": 17,
-              "accept": "monkey bars, jungle gym, climbing"
-            },
-            {
-              "text": "Run or play tag",
-              "votes": 12,
-              "accept": "run, tag, chase"
-            },
-            {
-              "text": "Play in the sandbox",
-              "votes": 7,
-              "accept": "sandbox, sand"
-            },
-            {
-              "text": "Use the seesaw",
-              "votes": 4,
-              "accept": "seesaw, teeter-totter"
-            }
-          ]
-        },
-        {
-          "text": "Name an animal that makes a loud noise.",
-          "category": "Kids",
-          "answers": [
-            {
-              "text": "Lion",
-              "votes": 29
-            },
-            {
-              "text": "Dog",
-              "votes": 24
-            },
-            {
-              "text": "Elephant",
-              "votes": 17
-            },
-            {
-              "text": "Rooster",
-              "votes": 13
-            },
-            {
-              "text": "Cow",
-              "votes": 10
-            },
-            {
-              "text": "Monkey",
-              "votes": 7
-            }
-          ]
-        },
-        {
-          "text": "Name something you might find in a child's backpack.",
-          "category": "Kids",
-          "answers": [
-            {
-              "text": "Books or notebooks",
-              "votes": 30,
-              "accept": "books, notebook"
-            },
-            {
-              "text": "Lunch or snack",
-              "votes": 24,
-              "accept": "lunch, snack, lunchbox"
-            },
-            {
-              "text": "Pencils or pens",
-              "votes": 18,
-              "accept": "pencil, pen, crayons, markers"
-            },
-            {
-              "text": "Water bottle",
-              "votes": 13,
-              "accept": "water, drink"
-            },
-            {
-              "text": "Folder or homework",
-              "votes": 10,
-              "accept": "folder, homework, papers"
-            },
-            {
-              "text": "Toy",
-              "votes": 5,
-              "accept": "toys, fidget"
-            }
-          ]
-        }
-      ]
+     "text": "Name something everybody does at Grandma's house on Christmas Day.",
+     "answers": [
+      {
+       "text": "Eat",
+       "votes": 29,
+       "accept": "breakfast, dinner, eat too much"
+      },
+      {
+       "text": "Open presents",
+       "votes": 25,
+       "accept": "gifts, unwrap"
+      },
+      {
+       "text": "Pray",
+       "votes": 14,
+       "accept": "say grace, read the Bible, church"
+      },
+      {
+       "text": "Watch movies or the game",
+       "votes": 11,
+       "accept": "TV, football, basketball"
+      },
+      {
+       "text": "Cook",
+       "votes": 8,
+       "accept": "help in the kitchen"
+      },
+      {
+       "text": "Take family pictures",
+       "votes": 6,
+       "accept": "photos, pictures"
+      },
+      {
+       "text": "Play music",
+       "votes": 4,
+       "accept": "sing, dance"
+      },
+      {
+       "text": "Take a nap",
+       "votes": 3,
+       "accept": "sleep, fall asleep on the couch"
+      }
+     ],
+     "category": "Christmas"
     },
     {
-      "id": "the-welcome-wagon",
-      "name": "The Welcome Wagon",
-      "questions": [
-        {
-          "text": "Name something people do just before company comes over.",
-          "category": "Everyday",
-          "answers": [
-            {
-              "text": "Clean up",
-              "votes": 39,
-              "accept": "clean, tidy, vacuum"
-            },
-            {
-              "text": "Cook or prepare food",
-              "votes": 24,
-              "accept": "cook, food, snacks"
-            },
-            {
-              "text": "Hide clutter",
-              "votes": 14,
-              "accept": "hide stuff, stuff in closet"
-            },
-            {
-              "text": "Clean the bathroom",
-              "votes": 10,
-              "accept": "bathroom, toilet"
-            },
-            {
-              "text": "Change clothes",
-              "votes": 7,
-              "accept": "get dressed, shower"
-            },
-            {
-              "text": "Put on music",
-              "votes": 6,
-              "accept": "music"
-            }
-          ]
-        },
-        {
-          "text": "Name something people look for when they're hungry between meals.",
-          "category": "Everyday",
-          "answers": [
-            {
-              "text": "Chips",
-              "votes": 27,
-              "accept": "potato chips"
-            },
-            {
-              "text": "Fruit",
-              "votes": 22
-            },
-            {
-              "text": "Cookies",
-              "votes": 19,
-              "accept": "cookie"
-            },
-            {
-              "text": "Crackers",
-              "votes": 12,
-              "accept": "cracker"
-            },
-            {
-              "text": "Yogurt",
-              "votes": 11
-            },
-            {
-              "text": "Nuts",
-              "votes": 9,
-              "accept": "peanuts, almonds"
-            }
-          ]
-        },
-        {
-          "text": "Name something you put on before going outside on a cold day.",
-          "category": "Winter",
-          "answers": [
-            {
-              "text": "Coat",
-              "votes": 35,
-              "accept": "jacket"
-            },
-            {
-              "text": "Hat",
-              "votes": 20
-            },
-            {
-              "text": "Gloves or mittens",
-              "votes": 18,
-              "accept": "gloves, mittens"
-            },
-            {
-              "text": "Scarf",
-              "votes": 13
-            },
-            {
-              "text": "Boots",
-              "votes": 9
-            },
-            {
-              "text": "Warm socks",
-              "votes": 5,
-              "accept": "socks"
-            }
-          ]
-        }
-      ]
+     "text": "Name something your auntie gives you for Christmas.",
+     "answers": [
+      {
+       "text": "Money or a gift card",
+       "votes": 27,
+       "accept": "cash, card with money"
+      },
+      {
+       "text": "Socks or underwear",
+       "votes": 21,
+       "accept": "socks, drawers"
+      },
+      {
+       "text": "Pajamas",
+       "votes": 16,
+       "accept": "matching pajamas, PJs"
+      },
+      {
+       "text": "Clothes",
+       "votes": 13,
+       "accept": "sweater, outfit, shirt"
+      },
+      {
+       "text": "Perfume or lotion",
+       "votes": 10,
+       "accept": "bath set, cologne, body wash"
+      },
+      {
+       "text": "A plate to go",
+       "votes": 7,
+       "accept": "food, cake, pie"
+      },
+      {
+       "text": "Advice",
+       "votes": 6,
+       "accept": "a talking-to, a lecture"
+      }
+     ],
+     "category": "Christmas"
     },
     {
-      "id": "the-block-party",
-      "name": "The Block Party",
-      "questions": [
-        {
-          "text": "Name something kids like to do when school is closed for snow.",
-          "category": "Winter",
-          "answers": [
-            {
-              "text": "Play in the snow",
-              "votes": 31,
-              "accept": "snow, snowball fight"
-            },
-            {
-              "text": "Go sledding",
-              "votes": 23,
-              "accept": "sled, sledding"
-            },
-            {
-              "text": "Build a snowman",
-              "votes": 18,
-              "accept": "snowman"
-            },
-            {
-              "text": "Watch TV or movies",
-              "votes": 12,
-              "accept": "TV, movies"
-            },
-            {
-              "text": "Play video games",
-              "votes": 10,
-              "accept": "video games, games"
-            },
-            {
-              "text": "Drink hot chocolate",
-              "votes": 6,
-              "accept": "hot chocolate, cocoa"
-            }
-          ]
-        },
-        {
-          "text": "Name something people do at a birthday party.",
-          "category": "Party",
-          "answers": [
-            {
-              "text": "Eat cake",
-              "votes": 33,
-              "accept": "cake, cupcakes"
-            },
-            {
-              "text": "Open presents",
-              "votes": 23,
-              "accept": "presents, gifts"
-            },
-            {
-              "text": "Sing Happy Birthday",
-              "votes": 17,
-              "accept": "sing, happy birthday"
-            },
-            {
-              "text": "Play games",
-              "votes": 13,
-              "accept": "games, pin the tail"
-            },
-            {
-              "text": "Dance",
-              "votes": 8,
-              "accept": "dancing"
-            },
-            {
-              "text": "Take pictures",
-              "votes": 6,
-              "accept": "pictures, photos"
-            }
-          ]
-        },
-        {
-          "text": "Name something people bring to a potluck.",
-          "category": "Party",
-          "answers": [
-            {
-              "text": "Dessert",
-              "votes": 25,
-              "accept": "cake, cookies, pie"
-            },
-            {
-              "text": "Salad",
-              "votes": 21,
-              "accept": "potato salad"
-            },
-            {
-              "text": "Mac and cheese",
-              "votes": 17,
-              "accept": "macaroni"
-            },
-            {
-              "text": "Chicken",
-              "votes": 15,
-              "accept": "fried chicken, wings"
-            },
-            {
-              "text": "Drinks",
-              "votes": 12,
-              "accept": "soda, juice"
-            },
-            {
-              "text": "Chips and dip",
-              "votes": 10,
-              "accept": "chips, dip"
-            }
-          ]
-        }
-      ]
+     "text": "Name a Christmas decoration you'd see at Grandma's house.",
+     "answers": [
+      {
+       "text": "Christmas tree",
+       "votes": 28,
+       "accept": "tree, ornaments"
+      },
+      {
+       "text": "Black Santa",
+       "votes": 22,
+       "accept": "Santa Claus"
+      },
+      {
+       "text": "Lights",
+       "votes": 16,
+       "accept": "candles in the window"
+      },
+      {
+       "text": "Stockings",
+       "votes": 12
+      },
+      {
+       "text": "Angel",
+       "votes": 10,
+       "accept": "Black angel, tree topper"
+      },
+      {
+       "text": "Nativity scene",
+       "votes": 7,
+       "accept": "baby Jesus, manger"
+      },
+      {
+       "text": "Wreath",
+       "votes": 5,
+       "accept": "garland, bow on the door"
+      }
+     ],
+     "category": "Christmas"
     }
-  ]
+   ]
+  },
+  {
+   "id": "the-mac-and-cheese-committee",
+   "name": "The Mac & Cheese Committee",
+   "questions": [
+    {
+     "text": "Name a dish that better be on the holiday table.",
+     "answers": [
+      {
+       "text": "Mac and cheese",
+       "votes": 27,
+       "accept": "macaroni"
+      },
+      {
+       "text": "Collard greens",
+       "votes": 20,
+       "accept": "greens"
+      },
+      {
+       "text": "Dressing",
+       "votes": 14,
+       "accept": "stuffing, cornbread dressing"
+      },
+      {
+       "text": "Ham",
+       "votes": 11
+      },
+      {
+       "text": "Turkey",
+       "votes": 10,
+       "accept": "fried turkey"
+      },
+      {
+       "text": "Candied yams",
+       "votes": 9,
+       "accept": "yams, sweet potatoes"
+      },
+      {
+       "text": "Potato salad",
+       "votes": 6
+      },
+      {
+       "text": "Fried chicken",
+       "votes": 3,
+       "accept": "chicken"
+      }
+     ],
+     "category": "Kitchen"
+    },
+    {
+     "text": "Name a dessert somebody in the family is famous for.",
+     "answers": [
+      {
+       "text": "Sweet potato pie",
+       "votes": 34
+      },
+      {
+       "text": "Peach cobbler",
+       "votes": 19,
+       "accept": "cobbler"
+      },
+      {
+       "text": "Pound cake",
+       "votes": 17,
+       "accept": "7-Up cake"
+      },
+      {
+       "text": "Banana pudding",
+       "votes": 13
+      },
+      {
+       "text": "Red velvet cake",
+       "votes": 8,
+       "accept": "red velvet"
+      },
+      {
+       "text": "Caramel cake",
+       "votes": 6
+      },
+      {
+       "text": "Pecan pie",
+       "votes": 3
+      }
+     ],
+     "category": "Kitchen"
+    },
+    {
+     "text": "Name something that does NOT belong in potato salad.",
+     "answers": [
+      {
+       "text": "Raisins",
+       "votes": 41
+      },
+      {
+       "text": "Apples or grapes",
+       "votes": 15,
+       "accept": "pineapple, cranberries, any other fruit"
+      },
+      {
+       "text": "Nuts",
+       "votes": 12,
+       "accept": "walnuts, pecans"
+      },
+      {
+       "text": "Peas",
+       "votes": 11
+      },
+      {
+       "text": "Carrots",
+       "votes": 8
+      },
+      {
+       "text": "Sugar",
+       "votes": 7,
+       "accept": "too much sugar"
+      },
+      {
+       "text": "Cheese",
+       "votes": 6,
+       "accept": "blue cheese"
+      }
+     ],
+     "category": "Kitchen"
+    },
+    {
+     "text": "Name something Grandma puts in her greens.",
+     "answers": [
+      {
+       "text": "Smoked turkey",
+       "votes": 27,
+       "accept": "turkey neck, turkey wing, turkey leg"
+      },
+      {
+       "text": "Ham hocks",
+       "votes": 25,
+       "accept": "pork, pork neck bones, bacon, salt pork"
+      },
+      {
+       "text": "Onion",
+       "votes": 11
+      },
+      {
+       "text": "Vinegar",
+       "votes": 10,
+       "accept": "apple cider vinegar"
+      },
+      {
+       "text": "Hot peppers",
+       "votes": 9,
+       "accept": "hot sauce, red pepper flakes"
+      },
+      {
+       "text": "Garlic",
+       "votes": 7
+      },
+      {
+       "text": "Seasoned salt",
+       "votes": 6,
+       "accept": "Lawry's, salt, seasoning"
+      },
+      {
+       "text": "Sugar",
+       "votes": 5,
+       "accept": "honey, a pinch of sugar"
+      }
+     ],
+     "category": "Kitchen"
+    },
+    {
+     "text": "Name something you need to fix yourself a to-go plate.",
+     "answers": [
+      {
+       "text": "Foil",
+       "votes": 34,
+       "accept": "aluminum foil"
+      },
+      {
+       "text": "Paper plate",
+       "votes": 22,
+       "accept": "styrofoam plate"
+      },
+      {
+       "text": "Plastic container",
+       "votes": 17,
+       "accept": "Tupperware, takeout container"
+      },
+      {
+       "text": "Old butter tub",
+       "votes": 12,
+       "accept": "Country Crock, Cool Whip bowl"
+      },
+      {
+       "text": "Ziploc bag",
+       "votes": 8,
+       "accept": "sandwich bag"
+      },
+      {
+       "text": "Grocery bag",
+       "votes": 7,
+       "accept": "plastic bag"
+      }
+     ],
+     "category": "Kitchen"
+    }
+   ]
+  },
+  {
+   "id": "the-kinara-crew",
+   "name": "The Kinara Crew",
+   "questions": [
+    {
+     "text": "Name something you'd see on a Kwanzaa table.",
+     "answers": [
+      {
+       "text": "Candles",
+       "votes": 27,
+       "accept": "red, black and green candles, mishumaa saba"
+      },
+      {
+       "text": "Kinara",
+       "votes": 23,
+       "accept": "candle holder"
+      },
+      {
+       "text": "Fruits and vegetables",
+       "votes": 14,
+       "accept": "crops, fruit, food, mazao"
+      },
+      {
+       "text": "Corn",
+       "votes": 12,
+       "accept": "ears of corn, muhindi, vibunzi"
+      },
+      {
+       "text": "Unity cup",
+       "votes": 11,
+       "accept": "cup, kikombe cha umoja"
+      },
+      {
+       "text": "Straw mat",
+       "votes": 7,
+       "accept": "mat, mkeka"
+      },
+      {
+       "text": "Gifts",
+       "votes": 6,
+       "accept": "zawadi, books"
+      }
+     ],
+     "category": "Kwanzaa"
+    },
+    {
+     "text": "Name one of the seven principles of Kwanzaa.",
+     "answers": [
+      {
+       "text": "Unity",
+       "votes": 31,
+       "accept": "Umoja"
+      },
+      {
+       "text": "Faith",
+       "votes": 18,
+       "accept": "Imani"
+      },
+      {
+       "text": "Self-determination",
+       "votes": 14,
+       "accept": "Kujichagulia"
+      },
+      {
+       "text": "Creativity",
+       "votes": 12,
+       "accept": "Kuumba"
+      },
+      {
+       "text": "Purpose",
+       "votes": 11,
+       "accept": "Nia"
+      },
+      {
+       "text": "Collective work",
+       "votes": 8,
+       "accept": "Ujima, responsibility"
+      },
+      {
+       "text": "Cooperative economics",
+       "votes": 6,
+       "accept": "Ujamaa, Black business"
+      }
+     ],
+     "category": "Kwanzaa"
+    },
+    {
+     "text": "Name something families do to celebrate Kwanzaa.",
+     "answers": [
+      {
+       "text": "Light the candles",
+       "votes": 33,
+       "accept": "kinara, candles"
+      },
+      {
+       "text": "Have a feast",
+       "votes": 20,
+       "accept": "Karamu, eat, cook"
+      },
+      {
+       "text": "Give gifts",
+       "votes": 13,
+       "accept": "handmade gifts, zawadi"
+      },
+      {
+       "text": "Talk about the principles",
+       "votes": 12,
+       "accept": "discuss, teach the kids"
+      },
+      {
+       "text": "Play drums or music",
+       "votes": 9,
+       "accept": "drumming, sing"
+      },
+      {
+       "text": "Dance",
+       "votes": 7,
+       "accept": "African dance"
+      },
+      {
+       "text": "Honor the ancestors",
+       "votes": 6,
+       "accept": "libation, tell stories"
+      }
+     ],
+     "category": "Kwanzaa"
+    },
+    {
+     "text": "Name something you'd hear or see at a Watch Night service.",
+     "answers": [
+      {
+       "text": "Praying",
+       "votes": 28,
+       "accept": "prayer, on their knees, kneeling"
+      },
+      {
+       "text": "Singing",
+       "votes": 22,
+       "accept": "choir, hymns"
+      },
+      {
+       "text": "Preaching",
+       "votes": 17,
+       "accept": "sermon, pastor, scripture"
+      },
+      {
+       "text": "Midnight countdown",
+       "votes": 13,
+       "accept": "Happy New Year, clock, watchman"
+      },
+      {
+       "text": "Testimonies",
+       "votes": 9,
+       "accept": "testifying"
+      },
+      {
+       "text": "Praise dancing",
+       "votes": 6,
+       "accept": "shouting, ring shout, holy dance"
+      },
+      {
+       "text": "Communion",
+       "votes": 5,
+       "accept": "Lord's Supper"
+      }
+     ],
+     "category": "New Year"
+    },
+    {
+     "text": "Name a food folks eat on New Year's Day.",
+     "answers": [
+      {
+       "text": "Black-eyed peas",
+       "votes": 35,
+       "accept": "Hoppin' John, peas"
+      },
+      {
+       "text": "Greens",
+       "votes": 26,
+       "accept": "collard greens, mustard greens"
+      },
+      {
+       "text": "Cornbread",
+       "votes": 13
+      },
+      {
+       "text": "Pork",
+       "votes": 11,
+       "accept": "ham, hog jowl, chitlins, pork chops"
+      },
+      {
+       "text": "Rice",
+       "votes": 5
+      },
+      {
+       "text": "Cabbage",
+       "votes": 4
+      },
+      {
+       "text": "Mac and cheese",
+       "votes": 3,
+       "accept": "macaroni"
+      },
+      {
+       "text": "Candied yams",
+       "votes": 3,
+       "accept": "yams, sweet potatoes"
+      }
+     ],
+     "category": "New Year"
+    }
+   ]
+  },
+  {
+   "id": "the-choir-stand",
+   "name": "The Choir Stand",
+   "questions": [
+    {
+     "text": "Name a singer whose voice can take you straight to church.",
+     "answers": [
+      {
+       "text": "Aretha Franklin",
+       "votes": 30,
+       "accept": "Aretha"
+      },
+      {
+       "text": "Whitney Houston",
+       "votes": 20,
+       "accept": "Whitney"
+      },
+      {
+       "text": "Fantasia",
+       "votes": 12,
+       "accept": "Fantasia Barrino"
+      },
+      {
+       "text": "Mahalia Jackson",
+       "votes": 11,
+       "accept": "Mahalia"
+      },
+      {
+       "text": "CeCe Winans",
+       "votes": 9,
+       "accept": "CeCe, BeBe and CeCe"
+      },
+      {
+       "text": "Yolanda Adams",
+       "votes": 8,
+       "accept": "Yolanda"
+      },
+      {
+       "text": "Patti LaBelle",
+       "votes": 6,
+       "accept": "Patti"
+      },
+      {
+       "text": "Shirley Caesar",
+       "votes": 4,
+       "accept": "Pastor Shirley Caesar"
+      }
+     ],
+     "category": "Music & TV"
+    },
+    {
+     "text": "Name a classic Black sitcom people can quote by heart.",
+     "answers": [
+      {
+       "text": "The Fresh Prince",
+       "votes": 24,
+       "accept": "Fresh Prince of Bel-Air"
+      },
+      {
+       "text": "Martin",
+       "votes": 22
+      },
+      {
+       "text": "Good Times",
+       "votes": 13,
+       "accept": "J.J., Dy-no-mite"
+      },
+      {
+       "text": "Family Matters",
+       "votes": 11,
+       "accept": "Urkel"
+      },
+      {
+       "text": "A Different World",
+       "votes": 9,
+       "accept": "Hillman"
+      },
+      {
+       "text": "The Jeffersons",
+       "votes": 8,
+       "accept": "George and Weezy"
+      },
+      {
+       "text": "Living Single",
+       "votes": 7
+      },
+      {
+       "text": "Sanford and Son",
+       "votes": 6,
+       "accept": "Fred Sanford"
+      }
+     ],
+     "category": "Music & TV"
+    },
+    {
+     "text": "Name a song or line dance that fills the floor at a family party.",
+     "answers": [
+      {
+       "text": "Electric Slide",
+       "votes": 28,
+       "accept": "Electric Boogie"
+      },
+      {
+       "text": "Cupid Shuffle",
+       "votes": 20,
+       "accept": "Cupid"
+      },
+      {
+       "text": "Boots on the Ground",
+       "votes": 14,
+       "accept": "803Fresh, the fan dance, where them fans at"
+      },
+      {
+       "text": "Before I Let Go",
+       "votes": 12,
+       "accept": "Frankie Beverly, Maze, Beyonce"
+      },
+      {
+       "text": "Wobble",
+       "votes": 9,
+       "accept": "V.I.C."
+      },
+      {
+       "text": "Cha Cha Slide",
+       "votes": 8,
+       "accept": "DJ Casper, Mr. C"
+      },
+      {
+       "text": "Can't Get Enough",
+       "votes": 5,
+       "accept": "Tamia"
+      },
+      {
+       "text": "Candy",
+       "votes": 4,
+       "accept": "Cameo"
+      }
+     ],
+     "category": "Music & TV"
+    },
+    {
+     "text": "Name a Motown legend.",
+     "answers": [
+      {
+       "text": "Stevie Wonder",
+       "votes": 22,
+       "accept": "Stevie"
+      },
+      {
+       "text": "Michael Jackson",
+       "votes": 19,
+       "accept": "Jackson 5"
+      },
+      {
+       "text": "Diana Ross",
+       "votes": 17,
+       "accept": "The Supremes"
+      },
+      {
+       "text": "Marvin Gaye",
+       "votes": 14
+      },
+      {
+       "text": "The Temptations",
+       "votes": 12,
+       "accept": "Temps, David Ruffin"
+      },
+      {
+       "text": "Smokey Robinson",
+       "votes": 8,
+       "accept": "The Miracles"
+      },
+      {
+       "text": "The Four Tops",
+       "votes": 4,
+       "accept": "Levi Stubbs"
+      },
+      {
+       "text": "Gladys Knight",
+       "votes": 4,
+       "accept": "Gladys Knight and the Pips"
+      }
+     ],
+     "category": "Music & TV"
+    },
+    {
+     "text": "Name something you'd see or hear when the choir gets going.",
+     "answers": [
+      {
+       "text": "Clapping",
+       "votes": 25,
+       "accept": "hand claps"
+      },
+      {
+       "text": "Shouting",
+       "votes": 16,
+       "accept": "amen, hallelujah, praise dancing"
+      },
+      {
+       "text": "Hands in the air",
+       "votes": 15,
+       "accept": "waving, raised hands"
+      },
+      {
+       "text": "The organ",
+       "votes": 13,
+       "accept": "Hammond organ, piano, keys"
+      },
+      {
+       "text": "Tambourine",
+       "votes": 9
+      },
+      {
+       "text": "Drums",
+       "votes": 9
+      },
+      {
+       "text": "Swaying",
+       "votes": 7,
+       "accept": "rocking, robes"
+      },
+      {
+       "text": "On their feet",
+       "votes": 6,
+       "accept": "standing up, everybody stands"
+      }
+     ],
+     "category": "Music & TV"
+    }
+   ]
+  },
+  {
+   "id": "the-spades-table",
+   "name": "The Spades Table",
+   "questions": [
+    {
+     "text": "Name a game the family plays after holiday dinner.",
+     "answers": [
+      {
+       "text": "Spades",
+       "votes": 34
+      },
+      {
+       "text": "Dominoes",
+       "votes": 21,
+       "accept": "bones"
+      },
+      {
+       "text": "Uno",
+       "votes": 18
+      },
+      {
+       "text": "Bid whist",
+       "votes": 8,
+       "accept": "whist"
+      },
+      {
+       "text": "Monopoly",
+       "votes": 6
+      },
+      {
+       "text": "Black Card Revoked",
+       "votes": 5
+      },
+      {
+       "text": "Taboo",
+       "votes": 4,
+       "accept": "Tabu for the Culture"
+      },
+      {
+       "text": "Charades",
+       "votes": 4
+      }
+     ],
+     "category": "Family"
+    },
+    {
+     "text": "Name something that'll get you put out of the spades game.",
+     "answers": [
+      {
+       "text": "Reneging",
+       "votes": 34,
+       "accept": "renege"
+      },
+      {
+       "text": "Bad bidding",
+       "votes": 15,
+       "accept": "overbidding, underbidding"
+      },
+      {
+       "text": "Talking across the table",
+       "votes": 14,
+       "accept": "table talk, talking across the board"
+      },
+      {
+       "text": "Losing",
+       "votes": 10,
+       "accept": "getting set"
+      },
+      {
+       "text": "Can't play",
+       "votes": 9,
+       "accept": "doesn't know the rules"
+      },
+      {
+       "text": "Cutting your partner",
+       "votes": 7,
+       "accept": "trumping your partner"
+      },
+      {
+       "text": "Not paying attention",
+       "votes": 6,
+       "accept": "on your phone, playing too slow"
+      },
+      {
+       "text": "Being a sore loser",
+       "votes": 5,
+       "accept": "attitude, arguing"
+      }
+     ],
+     "category": "Family"
+    },
+    {
+     "text": "Name something Grandma always has in her purse.",
+     "answers": [
+      {
+       "text": "Peppermints",
+       "votes": 32,
+       "accept": "mints, candy, butterscotch, strawberry candy"
+      },
+      {
+       "text": "Tissues",
+       "votes": 21,
+       "accept": "napkins, Kleenex"
+      },
+      {
+       "text": "Gum",
+       "votes": 10,
+       "accept": "Juicy Fruit, half a stick"
+      },
+      {
+       "text": "Bible",
+       "votes": 10,
+       "accept": "prayer book"
+      },
+      {
+       "text": "Cash",
+       "votes": 10,
+       "accept": "money, coin purse, wallet, church offering"
+      },
+      {
+       "text": "Lotion",
+       "votes": 6,
+       "accept": "Vaseline, hand cream"
+      },
+      {
+       "text": "Medicine",
+       "votes": 6,
+       "accept": "pills, Tylenol, aspirin"
+      },
+      {
+       "text": "Reading glasses",
+       "votes": 5,
+       "accept": "glasses"
+      }
+     ],
+     "category": "Family"
+    },
+    {
+     "text": "Name a place where you catch up on all the neighborhood news.",
+     "answers": [
+      {
+       "text": "Barbershop",
+       "votes": 28,
+       "accept": "barber"
+      },
+      {
+       "text": "Hair salon",
+       "votes": 25,
+       "accept": "beauty shop, braider, nail shop"
+      },
+      {
+       "text": "Church",
+       "votes": 18
+      },
+      {
+       "text": "The cookout",
+       "votes": 8,
+       "accept": "family reunion"
+      },
+      {
+       "text": "Grandma's porch",
+       "votes": 8,
+       "accept": "porch, stoop"
+      },
+      {
+       "text": "Social media",
+       "votes": 8,
+       "accept": "Facebook, group chat, Nextdoor"
+      },
+      {
+       "text": "Grocery store",
+       "votes": 5,
+       "accept": "corner store"
+      }
+     ],
+     "category": "Family"
+    },
+    {
+     "text": "Name something you'll always find at a family reunion.",
+     "answers": [
+      {
+       "text": "Matching T-shirts",
+       "votes": 28,
+       "accept": "shirts"
+      },
+      {
+       "text": "Barbecue",
+       "votes": 22,
+       "accept": "food, ribs, the grill"
+      },
+      {
+       "text": "Music",
+       "votes": 14,
+       "accept": "DJ, old-school music"
+      },
+      {
+       "text": "Card games",
+       "votes": 12,
+       "accept": "spades, games"
+      },
+      {
+       "text": "Line dancing",
+       "votes": 10,
+       "accept": "dancing, Electric Slide"
+      },
+      {
+       "text": "Old family photos",
+       "votes": 8,
+       "accept": "photos, family tree"
+      },
+      {
+       "text": "Cousins you never met",
+       "votes": 6,
+       "accept": "cousins, new relatives"
+      }
+     ],
+     "category": "Family"
+    }
+   ]
+  },
+  {
+   "id": "the-homecoming-court",
+   "name": "The Homecoming Court",
+   "questions": [
+    {
+     "text": "Name one of the most famous HBCUs.",
+     "answers": [
+      {
+       "text": "Howard",
+       "votes": 25
+      },
+      {
+       "text": "Morehouse",
+       "votes": 16
+      },
+      {
+       "text": "Spelman",
+       "votes": 15
+      },
+      {
+       "text": "Florida A&M",
+       "votes": 12,
+       "accept": "FAMU"
+      },
+      {
+       "text": "North Carolina A&T",
+       "votes": 10,
+       "accept": "A&T, NC A&T, Aggies"
+      },
+      {
+       "text": "Hampton",
+       "votes": 8
+      },
+      {
+       "text": "Tuskegee",
+       "votes": 7
+      },
+      {
+       "text": "Southern",
+       "votes": 7,
+       "accept": "Southern University"
+      }
+     ],
+     "category": "History"
+    },
+    {
+     "text": "Name a Black American hero every kid should know.",
+     "answers": [
+      {
+       "text": "Martin Luther King Jr.",
+       "votes": 27,
+       "accept": "MLK, Dr. King"
+      },
+      {
+       "text": "Rosa Parks",
+       "votes": 20
+      },
+      {
+       "text": "Harriet Tubman",
+       "votes": 18
+      },
+      {
+       "text": "Malcolm X",
+       "votes": 11
+      },
+      {
+       "text": "Barack Obama",
+       "votes": 10,
+       "accept": "President Obama"
+      },
+      {
+       "text": "Frederick Douglass",
+       "votes": 8
+      },
+      {
+       "text": "Jackie Robinson",
+       "votes": 6
+      }
+     ],
+     "category": "History"
+    },
+    {
+     "text": "Name a way people celebrate Juneteenth.",
+     "answers": [
+      {
+       "text": "Cookout",
+       "votes": 30,
+       "accept": "barbecue, grilling, eat"
+      },
+      {
+       "text": "Parade or festival",
+       "votes": 17,
+       "accept": "parade, block party"
+      },
+      {
+       "text": "Family time",
+       "votes": 12,
+       "accept": "reunion, family gathering, day off"
+      },
+      {
+       "text": "Music or a concert",
+       "votes": 11,
+       "accept": "music, dancing"
+      },
+      {
+       "text": "Support Black business",
+       "votes": 9,
+       "accept": "buy Black, shop Black-owned"
+      },
+      {
+       "text": "Red food and drinks",
+       "votes": 8,
+       "accept": "red soda, red velvet, strawberry, watermelon, hibiscus tea"
+      },
+      {
+       "text": "Learn the history",
+       "votes": 7,
+       "accept": "museum, read, teach"
+      },
+      {
+       "text": "Wear the colors",
+       "votes": 6,
+       "accept": "Juneteenth shirt, wave the flag, red black and green"
+      }
+     ],
+     "category": "History"
+    },
+    {
+     "text": "Name something you'd see at an HBCU homecoming.",
+     "answers": [
+      {
+       "text": "Marching band",
+       "votes": 29,
+       "accept": "band, drumline, halftime"
+      },
+      {
+       "text": "Step show",
+       "votes": 18,
+       "accept": "stepping, strolling"
+      },
+      {
+       "text": "Football game",
+       "votes": 15,
+       "accept": "football"
+      },
+      {
+       "text": "Tailgating",
+       "votes": 13,
+       "accept": "food, grilling"
+      },
+      {
+       "text": "Greek letters",
+       "votes": 9,
+       "accept": "Divine Nine, fraternities, sororities"
+      },
+      {
+       "text": "Alumni",
+       "votes": 7,
+       "accept": "old classmates"
+      },
+      {
+       "text": "Parade",
+       "votes": 5,
+       "accept": "floats, homecoming queen"
+      },
+      {
+       "text": "School colors",
+       "votes": 4,
+       "accept": "sweatshirts, letterman jacket"
+      }
+     ],
+     "category": "History"
+    },
+    {
+     "text": "Name a Black athlete who changed the game.",
+     "answers": [
+      {
+       "text": "Michael Jordan",
+       "votes": 22,
+       "accept": "MJ, Jordan"
+      },
+      {
+       "text": "Muhammad Ali",
+       "votes": 17,
+       "accept": "Ali"
+      },
+      {
+       "text": "Serena Williams",
+       "votes": 16,
+       "accept": "Serena"
+      },
+      {
+       "text": "Jackie Robinson",
+       "votes": 13
+      },
+      {
+       "text": "LeBron James",
+       "votes": 11,
+       "accept": "LeBron"
+      },
+      {
+       "text": "Kobe Bryant",
+       "votes": 8,
+       "accept": "Kobe"
+      },
+      {
+       "text": "Simone Biles",
+       "votes": 7,
+       "accept": "Simone"
+      },
+      {
+       "text": "Jesse Owens",
+       "votes": 6
+      }
+     ],
+     "category": "History"
+    }
+   ]
+  }
+ ],
+ "shuffle": true,
+ "roundSize": 5,
+ "featuredMin": 0,
+ "votesArePoints": true,
+ "edition": {
+  "skin": "soulful-christmas",
+  "title": "Soulful Christmas",
+  "tagline": "Holiday Edition"
+ }
 }
